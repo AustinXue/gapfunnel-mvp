@@ -1,17 +1,16 @@
-/* GapFunnel v1.2 — Impeccable Editorial Academic Workbench
- * Distilled · Clarified · Flat Hierarchy (Zero Nested Cards) · WCAG AA >= 5.5:1
+/* GapFunnel v1.3 — Impeccable Editorial Academic Workbench with Persistent Left Workspace Rail
+ * Zero Nested Cards · Zero Left Void · WCAG AA >= 6.3:1 · Full Reduced-Motion Guard
  */
 
 :root {
   --bg: #fafaf9;
   --surface: #ffffff;
   --surface-subtle: #f3f4f6;
-  --surface-tint: #eef3f8;
   --border: #e5e7eb;
   --border-strong: #cbd5e1;
   --text: #111827;
   --text-secondary: #334155;
-  --text-muted: #475569; /* >= 6.3:1 on #eef3f8 and #f3f4f6 (WCAG AA+) */
+  --text-muted: #475569; /* >= 6.3:1 on #eef3f8 and #f3f4f6 */
 
   --primary: #1b3b6f;
   --primary-hover: #142c54;
@@ -34,6 +33,7 @@
   --violet-soft: #f5f3ff;
   --violet-border: #ddd6fe;
 
+  --sidebar-w: 268px;
   --radius: 10px;
   --radius-sm: 6px;
   --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
@@ -59,7 +59,6 @@ body {
   color: var(--text);
   font-size: 14.5px;
   line-height: 1.6;
-  padding-bottom: 88px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -99,33 +98,45 @@ button:disabled {
   }
 }
 
-/* Header — clean, restrained, quiet chrome */
-.app-header {
+/* App Shell: Left Workspace Sidebar + Right Editorial Main Canvas */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
   position: sticky;
   top: 0;
-  z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 32px;
-  height: 60px;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  padding: 20px 16px 18px;
+  z-index: 30;
+}
+
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  min-width: 0;
+  padding: 2px 4px;
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
   background: var(--primary);
   color: #ffffff;
   font-weight: 700;
@@ -136,6 +147,12 @@ button:disabled {
   flex-shrink: 0;
 }
 
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .brand-title {
   font-weight: 700;
   font-size: 16px;
@@ -144,30 +161,163 @@ button:disabled {
 }
 
 .brand-sub {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-muted);
-  margin-left: 8px;
+  display: block;
+  margin-top: 1px;
 }
 
 .mvp-pill {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 2px 8px;
+  padding: 1px 7px;
   border-radius: 999px;
   background: var(--primary-soft);
   color: var(--primary);
   border: 1px solid var(--primary-border);
 }
 
-.header-actions {
+.side-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+  padding: 0 6px;
+  margin-bottom: 6px;
+}
+
+/* Vertical 4-step research funnel */
+.side-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.step-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: var(--text-secondary);
+  transition: background-color 0.14s, color 0.14s, border-color 0.14s;
+}
+
+.step-item.clickable {
+  cursor: pointer;
+}
+
+.step-item.clickable:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.step-item.active {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.step-item.done {
+  color: var(--text);
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 11.5px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-item.active .step-num {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.step-item.done .step-num {
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+.step-title {
+  font-weight: 600;
+  font-size: 13.5px;
   display: flex;
   align-items: center;
+  gap: 6px;
+  line-height: 1.35;
+}
+
+.step-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+.stale-dot {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+  font-weight: 600;
+}
+
+/* Sidebar live study summary (flat hairline dividers, no nested cards) */
+.side-section {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.side-corpus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 6px;
+  margin-top: 6px;
+}
+
+.doc-mini {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+.side-export-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.sidebar-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  flex-shrink: 0;
 }
 
 .mode-switch {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   background: var(--surface-subtle);
   padding: 3px;
   border-radius: 8px;
@@ -177,12 +327,13 @@ button:disabled {
 .mode-btn {
   border: none;
   background: transparent;
-  padding: 5px 12px;
+  padding: 6px 6px;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: background-color 0.15s, color 0.15s;
+  transition: background-color 0.14s, color 0.14s;
+  white-space: nowrap;
 }
 
 .mode-btn.active {
@@ -192,7 +343,28 @@ button:disabled {
   box-shadow: var(--shadow-sm);
 }
 
-/* Buttons — clear 3-level hierarchy */
+.side-bottom-row {
+  display: flex;
+  gap: 6px;
+}
+
+/* Main Workspace Canvas */
+.workspace-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 84px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 28px 36px 24px;
+}
+
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -242,6 +414,11 @@ button:disabled {
   font-size: 12.5px;
 }
 
+.btn-block {
+  width: 100%;
+  justify-content: flex-start;
+}
+
 .btn-ghost {
   border-color: transparent;
   background: transparent;
@@ -253,151 +430,9 @@ button:disabled {
   color: var(--text);
 }
 
-/* Dropdown */
-.dropdown {
-  position: relative;
-}
-
-.dropdown-menu {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  width: 260px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-  padding: 6px;
-  display: none;
-  z-index: 50;
-}
-
-.dropdown-menu.open {
-  display: block;
-}
-
-.dropdown-item {
-  width: 100%;
-  text-align: left;
-  background: transparent;
-  border: none;
-  padding: 9px 11px;
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  color: var(--text);
-}
-
-.dropdown-item:hover:not(:disabled) {
-  background: var(--surface-subtle);
-}
-
-.dropdown-item small {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-/* Stepper — ultra-clear plain-language horizontal progress track */
-.stepper-wrap {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 0 32px;
-}
-
-.stepper {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.step-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 12px;
-  border: none;
-  border-bottom: 2.5px solid transparent;
-  background: transparent;
-  text-align: left;
-  color: var(--text-muted);
-  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
-}
-
-.step-item.clickable {
-  cursor: pointer;
-}
-
-.step-item.clickable:hover {
-  color: var(--text);
-  background: var(--bg);
-}
-
-.step-item.active {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
-}
-
-.step-item.done {
-  color: var(--text);
-}
-
-.step-num {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 12px;
-  background: var(--surface-subtle);
-  color: var(--text-secondary);
-  flex-shrink: 0;
-}
-
-.step-item.active .step-num {
-  background: var(--primary);
-  color: #ffffff;
-}
-
-.step-item.done .step-num {
-  background: var(--emerald);
-  color: #ffffff;
-}
-
-.step-title {
-  font-weight: 600;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.step-desc {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.stale-dot {
-  font-size: 11px;
-  padding: 1px 7px;
-  border-radius: 999px;
-  background: var(--amber-soft);
-  color: var(--amber);
-  border: 1px solid var(--amber-border);
-  font-weight: 600;
-}
-
-/* Main Stage — open editorial canvas (NO outer card wrapping inner cards) */
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 28px 32px 24px;
-}
-
+/* Stage Headers & Plain-language Guides */
 .stage-intro {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -417,7 +452,7 @@ button:disabled {
   font-size: 14px;
   color: var(--text-secondary);
   margin: 5px 0 0;
-  max-width: 760px;
+  max-width: 740px;
 }
 
 .guide-strip {
@@ -427,7 +462,7 @@ button:disabled {
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   font-size: 13.5px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -439,7 +474,6 @@ button:disabled {
   color: var(--primary);
 }
 
-/* Flat section dividers instead of nested boxes */
 .flat-section {
   padding-top: 20px;
   margin-top: 24px;
@@ -476,7 +510,7 @@ button:disabled {
   color: var(--rose);
 }
 
-/* Source Switcher Tabs in Step 1 (Progressive Disclosure) */
+/* Source Tabs in Step 1 */
 .source-tabs {
   display: flex;
   align-items: center;
@@ -523,17 +557,17 @@ button:disabled {
   color: var(--primary);
 }
 
-/* Preset Pack Cards — single-level clean cards directly on canvas */
+/* Preset Pack Cards */
 .pack-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: 16px;
 }
 
 .pack-card {
   border: 1.5px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 18px 20px;
   background: var(--surface);
   display: flex;
   flex-direction: column;
@@ -565,7 +599,7 @@ button:disabled {
 
 .pack-name {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 15.5px;
   color: var(--text);
   margin: 0 0 8px;
   line-height: 1.4;
@@ -587,7 +621,7 @@ button:disabled {
   border-top: 1px solid var(--border);
 }
 
-/* Badges — WCAG AA verified high-contrast pairings */
+/* Badges */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -669,7 +703,7 @@ button:disabled {
   background: #6ee7b7;
 }
 
-/* Upload Dropzone (directly on canvas, flat) */
+/* Upload Zone */
 .upload-zone {
   border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius);
@@ -705,7 +739,7 @@ button:disabled {
   font-size: 13.5px;
 }
 
-/* Filters & Inputs */
+/* Toolbar & Inputs */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -766,7 +800,7 @@ textarea:focus {
   box-shadow: var(--shadow-sm);
 }
 
-/* Tables — crisp surface, generous line height */
+/* Tables */
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);
@@ -833,7 +867,7 @@ tr.disabled-row {
   font-size: 12px;
 }
 
-/* Collapsible Constraints (flat row, zero card nesting) */
+/* Collapsible Constraints */
 .collapse-bar {
   display: flex;
   align-items: center;
@@ -876,7 +910,7 @@ tr.disabled-row {
   font-weight: 600;
 }
 
-/* Step 3 Gap Cards — clean single-level cards on canvas */
+/* Step 3 Gap Cards */
 .gap-list {
   display: flex;
   flex-direction: column;
@@ -946,7 +980,7 @@ tr.disabled-row {
   color: var(--text);
 }
 
-/* Step 4 Topic Cards — FLAT editorial layout (NO nested module cards, NO side-tab stripe!) */
+/* Step 4 Topic Cards */
 .topic-grid {
   display: flex;
   flex-direction: column;
@@ -1001,7 +1035,6 @@ tr.disabled-row {
   color: var(--primary);
 }
 
-/* Editorial two-column layout inside topic card — hairline divider only, zero nested boxes */
 .topic-columns {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -1017,7 +1050,6 @@ tr.disabled-row {
   font-weight: 700;
   color: var(--primary);
   margin: 0 0 10px;
-  letter-spacing: 0.2px;
 }
 
 .kv-row {
@@ -1030,22 +1062,22 @@ tr.disabled-row {
   color: var(--text);
 }
 
-/* Sticky Bottom Action Bar */
+/* Sticky Bottom Action Bar aligned with main workspace */
 .bottom-bar {
   position: fixed;
   bottom: 0;
-  left: 0;
+  left: var(--sidebar-w);
   right: 0;
-  z-index: 35;
+  z-index: 25;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--border);
-  padding: 13px 32px;
+  padding: 13px 36px;
   box-shadow: 0 -4px 16px rgba(17, 24, 39, 0.05);
 }
 
 .bottom-bar-inner {
-  max-width: 1280px;
+  max-width: 1088px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -1061,6 +1093,30 @@ tr.disabled-row {
 .gate-hint.warn {
   color: var(--amber);
   font-weight: 600;
+}
+
+/* Responsive fallback when viewport < 1024px */
+@media (max-width: 1023px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .bottom-bar {
+    left: 0;
+    padding: 12px 18px;
+  }
+  .container {
+    padding: 20px 18px;
+  }
+  .pack-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Drawers & Modals */
@@ -1225,7 +1281,7 @@ tr.disabled-row {
 /* Toast */
 .toast-wrap {
   position: fixed;
-  top: 72px;
+  top: 20px;
   right: 24px;
   z-index: 90;
   display: flex;

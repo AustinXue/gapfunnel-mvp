@@ -2074,11 +2074,31 @@ function render(): void {
   const root = document.getElementById('app');
   if (!root) return;
 
+  const activeDocs = getActiveDocIds();
   const steps = [
-    { num: 1 as const, title: '1. 挑文献', desc: '选主题包或传 PDF' },
-    { num: 2 as const, title: '2. 看对比表', desc: '核对变量方法与结论' },
-    { num: 3 as const, title: '3. 找研究缺口', desc: '挑 1–3 个创新切口' },
-    { num: 4 as const, title: '4. 拿选题方案', desc: '实证设计与一键导出' },
+    {
+      num: 1 as const,
+      title: '1. 挑文献',
+      desc: activeDocs.length > 0 ? `已选 ${activeDocs.length} 篇文献` : '选主题包或上传 PDF',
+    },
+    {
+      num: 2 as const,
+      title: '2. 看对比表',
+      desc: state.maxCompletedStep >= 2 ? `已纳入 ${state.matrixCheckedIds.size} 篇对比` : '变量、方法与核心结论',
+    },
+    {
+      num: 3 as const,
+      title: '3. 找研究缺口',
+      desc: state.maxCompletedStep >= 3 ? `已勾选 ${state.selectedGapIds.size} 个缺口` : '挑 1–3 个创新切口',
+    },
+    {
+      num: 4 as const,
+      title: '4. 拿选题方案',
+      desc:
+        state.maxCompletedStep >= 4
+          ? `${state.displayedTopicIds.length} 个方案 · 收藏 ${state.starredTopicIds.size}`
+          : '实证设计与一键导出',
+    },
   ];
 
   const mainHtml =
@@ -2092,6 +2112,8 @@ function render(): void {
 
   const csvDisabled = state.maxCompletedStep < 2 || state.matrixCheckedIds.size === 0;
   const mdDisabled = state.maxCompletedStep < 4;
+  const previewIds = activeDocs.slice(0, 12);
+  const moreCount = Math.max(0, activeDocs.length - previewIds.length);
 
   root.innerHTML = `
     <div class="narrow-banner ${state.narrowDismissed ? '' : 'active'}">
@@ -2099,63 +2121,86 @@ function render(): void {
       <button class="btn btn-sm" data-action="dismiss-narrow">知道了</button>
     </div>
 
-    <header class="app-header">
-      <div class="brand">
-        <div class="brand-mark">GF</div>
-        <div>
-          <span class="brand-title">GapFunnel</span>
-          <span class="brand-sub">经管论文缺口与开题选题助手</span>
-        </div>
-        <span class="mvp-pill">v1.2</span>
-      </div>
-      <div class="header-actions">
-        <div class="mode-switch" role="group" aria-label="使用模式">
-          <button class="mode-btn ${state.mode === 'demo' ? 'active' : ''}" data-action="switch-mode" data-val="demo" ${state.isBusy ? 'disabled' : ''}>免配置体验</button>
-          <button class="mode-btn ${state.mode === 'byok' ? 'active' : ''}" data-action="switch-mode" data-val="byok" ${state.isBusy ? 'disabled' : ''}>用自己的 PDF (API)</button>
-        </div>
-        <button class="btn btn-sm" data-action="open-settings">⚙ 模型设置${state.byok.apiKey ? ' · 已配' : ''}</button>
-        <div class="dropdown">
-          <button class="btn btn-sm" data-action="toggle-quick-export">导出 ▾</button>
-          <div class="dropdown-menu ${state.quickExportOpen ? 'open' : ''}">
-            <button class="dropdown-item" data-action="export-csv" ${csvDisabled ? 'disabled' : ''}>
-              <strong>导出 Excel 文献对比表 (.csv)</strong>
-              <small>${csvDisabled ? '完成第 2 步后可导出' : '含全部 9 项字段与页码汇总'}</small>
-            </button>
-            <button class="dropdown-item" data-action="export-md" ${mdDisabled ? 'disabled' : ''}>
-              <strong>导出开题研究备忘录 (.md)</strong>
-              <small>${mdDisabled ? '完成第 4 步生成选题后可导出' : '含缺口、实证设计与原文引证附录'}</small>
-            </button>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="研究工作台导航">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-mark">GF</div>
+            <div>
+              <div class="brand-row">
+                <span class="brand-title">GapFunnel</span>
+                <span class="mvp-pill">v1.3</span>
+              </div>
+              <span class="brand-sub">经管论文缺口与选题助手</span>
+            </div>
+          </div>
+
+          <nav aria-label="四步研究流程">
+            <div class="side-label">四步研究漏斗</div>
+            <div class="side-steps">
+              ${steps
+                .map((s) => {
+                  const isActive = state.step === s.num;
+                  const isDone = state.maxCompletedStep >= s.num && !isActive;
+                  const canClick = (s.num <= state.maxCompletedStep || s.num === 1) && !state.isBusy;
+                  const isStale = s.num >= 2 ? state.stale[s.num as 2 | 3 | 4] : false;
+                  return `
+                    <button class="step-item ${isActive ? 'active' : ''} ${isDone ? 'done' : ''} ${canClick ? 'clickable' : ''}"
+                      data-action="jump-step" data-val="${s.num}" ${canClick ? '' : 'disabled'}>
+                      <span class="step-num">${isDone ? '✓' : s.num}</span>
+                      <div>
+                        <div class="step-title">${s.title} ${isStale ? '<span class="stale-dot">需刷新</span>' : ''}</div>
+                        <div class="step-desc">${s.desc}</div>
+                      </div>
+                    </button>`;
+                })
+                .join('')}
+            </div>
+          </nav>
+
+          <div class="side-section">
+            <div class="side-label">当前已选文献（${activeDocs.length} 篇）</div>
+            ${
+              activeDocs.length === 0
+                ? `<div style="padding:0 6px;font-size:12.5px;color:var(--text-muted);">尚未选定文献，请在右侧点选推荐文献包或自选论文。</div>`
+                : `<div class="side-corpus-chips">
+                    ${previewIds.map((id) => `<span class="doc-mini">${escapeHtml(id)}</span>`).join('')}
+                    ${moreCount > 0 ? `<span class="doc-mini">+${moreCount}</span>` : ''}
+                  </div>`
+            }
+          </div>
+
+          <div class="side-section">
+            <div class="side-label">成果一键导出</div>
+            <div class="side-export-list">
+              <button class="btn btn-sm btn-block" data-action="export-csv" ${csvDisabled ? 'disabled' : ''}>
+                导出 Excel 对比表 (.csv)
+              </button>
+              <button class="btn btn-sm btn-block" data-action="export-md" ${mdDisabled ? 'disabled' : ''}>
+                导出开题备忘录 (.md)
+              </button>
+            </div>
           </div>
         </div>
-        <button class="btn btn-sm btn-ghost" data-action="confirm-reset" ${state.isBusy ? 'disabled' : ''}>重置</button>
+
+        <div class="sidebar-bottom">
+          <div class="side-label" style="margin-bottom:2px;">运行模式</div>
+          <div class="mode-switch" role="group" aria-label="使用模式">
+            <button class="mode-btn ${state.mode === 'demo' ? 'active' : ''}" data-action="switch-mode" data-val="demo" ${state.isBusy ? 'disabled' : ''}>免配置体验</button>
+            <button class="mode-btn ${state.mode === 'byok' ? 'active' : ''}" data-action="switch-mode" data-val="byok" ${state.isBusy ? 'disabled' : ''}>自备 API</button>
+          </div>
+          <div class="side-bottom-row">
+            <button class="btn btn-sm" style="flex:1;" data-action="open-settings">⚙ 模型设置${state.byok.apiKey ? ' · 已配' : ''}</button>
+            <button class="btn btn-sm btn-ghost" data-action="confirm-reset" ${state.isBusy ? 'disabled' : ''}>重置</button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="workspace-main">
+        <main class="container">${mainHtml}</main>
+        <div class="bottom-bar"><div class="bottom-bar-inner">${renderBottomBar()}</div></div>
       </div>
-    </header>
-
-    <nav class="stepper-wrap" aria-label="四步研究流程">
-      <div class="stepper">
-        ${steps
-          .map((s) => {
-            const isActive = state.step === s.num;
-            const isDone = state.maxCompletedStep >= s.num && !isActive;
-            const canClick = (s.num <= state.maxCompletedStep || s.num === 1) && !state.isBusy;
-            const isStale = s.num >= 2 ? state.stale[s.num as 2 | 3 | 4] : false;
-            return `
-              <button class="step-item ${isActive ? 'active' : ''} ${isDone ? 'done' : ''} ${canClick ? 'clickable' : ''}"
-                data-action="jump-step" data-val="${s.num}" ${canClick ? '' : 'disabled'}>
-                <span class="step-num">${isDone ? '✓' : s.num}</span>
-                <div>
-                  <div class="step-title">${s.title} ${isStale ? '<span class="stale-dot">需刷新</span>' : ''}</div>
-                  <div class="step-desc">${s.desc}</div>
-                </div>
-              </button>`;
-          })
-          .join('')}
-      </div>
-    </nav>
-
-    <main class="container">${mainHtml}</main>
-
-    <div class="bottom-bar"><div class="bottom-bar-inner">${renderBottomBar()}</div></div>
+    </div>
 
     <div class="drawer-backdrop ${state.drawerMode !== 'none' ? 'open' : ''}" data-action="close-drawers"></div>
 
