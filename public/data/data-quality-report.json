@@ -1,0 +1,914 @@
+{
+  "summary": {
+    "total_docs": 58,
+    "readable_ok_docs": 49,
+    "unreadable_docs": 9,
+    "preparsed_preset_docs": 24,
+    "preset_gaps": 11,
+    "preset_topics": 25,
+    "total_preset_quotes": 26,
+    "preset_quotes_l1_pass": 26,
+    "catalog_json_bytes": 21028,
+    "preset_evidence_json_bytes": 87436,
+    "pages_total_bytes": 4488423,
+    "pages_total_mb": 4.28,
+    "budgets_passed": true,
+    "oversized_single_docs_gt_500kb": []
+  },
+  "quote_verification": [
+    {
+      "quote_id": "A1_Q1",
+      "doc_id": "A1",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        114,
+        181
+      ]
+    },
+    {
+      "quote_id": "A1_Q2",
+      "doc_id": "A1",
+      "original_page": 42,
+      "verified_page": 42,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        45,
+        107
+      ]
+    },
+    {
+      "quote_id": "B2_Q1",
+      "doc_id": "B2",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        182,
+        254
+      ]
+    },
+    {
+      "quote_id": "N03_Q1",
+      "doc_id": "N03",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        163,
+        226
+      ]
+    },
+    {
+      "quote_id": "N07_Q1",
+      "doc_id": "N07",
+      "original_page": 18,
+      "verified_page": 18,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        10,
+        107
+      ]
+    },
+    {
+      "quote_id": "N09_Q1",
+      "doc_id": "N09",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        150,
+        229
+      ]
+    },
+    {
+      "quote_id": "N26_Q1",
+      "doc_id": "N26",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        201,
+        255
+      ]
+    },
+    {
+      "quote_id": "N26_Q2",
+      "doc_id": "N26",
+      "original_page": 13,
+      "verified_page": 13,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        9,
+        97
+      ]
+    },
+    {
+      "quote_id": "W01_Q1",
+      "doc_id": "W01",
+      "original_page": 3,
+      "verified_page": 3,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        115,
+        331
+      ]
+    },
+    {
+      "quote_id": "W03_Q1",
+      "doc_id": "W03",
+      "original_page": 2,
+      "verified_page": 2,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        216,
+        450
+      ]
+    },
+    {
+      "quote_id": "W06_Q1",
+      "doc_id": "W06",
+      "original_page": 2,
+      "verified_page": 2,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        208,
+        425
+      ]
+    },
+    {
+      "quote_id": "W10_Q1",
+      "doc_id": "W10",
+      "original_page": 4,
+      "verified_page": 4,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        234,
+        437
+      ]
+    },
+    {
+      "quote_id": "A2_Q1",
+      "doc_id": "A2",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        110,
+        169
+      ]
+    },
+    {
+      "quote_id": "A3_Q1",
+      "doc_id": "A3",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        108,
+        159
+      ]
+    },
+    {
+      "quote_id": "N05_Q1",
+      "doc_id": "N05",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        116,
+        163
+      ]
+    },
+    {
+      "quote_id": "N12_Q1",
+      "doc_id": "N12",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        167,
+        228
+      ]
+    },
+    {
+      "quote_id": "N14_Q1",
+      "doc_id": "N14",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        138,
+        233
+      ]
+    },
+    {
+      "quote_id": "N16_Q1",
+      "doc_id": "N16",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        118,
+        197
+      ]
+    },
+    {
+      "quote_id": "W07_Q1",
+      "doc_id": "W07",
+      "original_page": 2,
+      "verified_page": 2,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        293,
+        452
+      ]
+    },
+    {
+      "quote_id": "W09_Q1",
+      "doc_id": "W09",
+      "original_page": 28,
+      "verified_page": 28,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        0,
+        252
+      ]
+    },
+    {
+      "quote_id": "A8_Q1",
+      "doc_id": "A8",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        350,
+        389
+      ]
+    },
+    {
+      "quote_id": "B4_Q1",
+      "doc_id": "B4",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        155,
+        228
+      ]
+    },
+    {
+      "quote_id": "N08_Q1",
+      "doc_id": "N08",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        139,
+        228
+      ]
+    },
+    {
+      "quote_id": "N29_Q1",
+      "doc_id": "N29",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        260,
+        325
+      ]
+    },
+    {
+      "quote_id": "N36_Q1",
+      "doc_id": "N36",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        190,
+        285
+      ]
+    },
+    {
+      "quote_id": "N38_Q1",
+      "doc_id": "N38",
+      "original_page": 1,
+      "verified_page": 1,
+      "resolution": "L1_exact_original_page",
+      "l1_verified": true,
+      "raw_range": [
+        188,
+        273
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "doc_id": "A1",
+      "file_name": "A1_郑世林等_生成式人工智能如何影响中国劳动力薪资.pdf",
+      "page_count": 47,
+      "valid_char_count": 37615,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 105492
+    },
+    {
+      "doc_id": "A2",
+      "file_name": "A2_李晓宇叶初升_人工智能的新测度方法及其应用.pdf",
+      "page_count": 43,
+      "valid_char_count": 42954,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 118723
+    },
+    {
+      "doc_id": "A3",
+      "file_name": "A3_李静等_智能化转型技能适配与就业结构分化.pdf",
+      "page_count": 24,
+      "valid_char_count": 28157,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 79271
+    },
+    {
+      "doc_id": "A7",
+      "file_name": "A7_陈瑛等_人工智能如何驱动劳动力再配置.pdf",
+      "page_count": 30,
+      "valid_char_count": 26271,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 78626
+    },
+    {
+      "doc_id": "A8",
+      "file_name": "A8_李力行莫怡青_数字技术演进与就业的性别差异.pdf",
+      "page_count": 25,
+      "valid_char_count": 25363,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 70456
+    },
+    {
+      "doc_id": "A9",
+      "file_name": "A9_蔡昉_引领人工智能创造更多更高质量就业.pdf",
+      "page_count": 15,
+      "valid_char_count": 15053,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 44605
+    },
+    {
+      "doc_id": "B2",
+      "file_name": "B2_廖婉晴等_大语言模型对劳动力需求的影响.pdf",
+      "page_count": 15,
+      "valid_char_count": 19904,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 56675
+    },
+    {
+      "doc_id": "B3",
+      "file_name": "B3_龙莹赵浩然_人工智能技术对制造业就业的影响.pdf",
+      "page_count": 13,
+      "valid_char_count": 12311,
+      "garbled_ratio": 0.0156,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 56681
+    },
+    {
+      "doc_id": "B4",
+      "file_name": "B4_李小瑛谭宗佳_人工智能如何重塑劳动力的经验价值.pdf",
+      "page_count": 34,
+      "valid_char_count": 24697,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 72079
+    },
+    {
+      "doc_id": "N01",
+      "file_name": "N01_机器人和人工智能对就业的影响及趋势_2019.pdf",
+      "page_count": 11,
+      "valid_char_count": 1168,
+      "garbled_ratio": 0.6668,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N02",
+      "file_name": "N02_人工智能发展对中国制造业就业的影响_2023.pdf",
+      "page_count": 23,
+      "valid_char_count": 20814,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 60360
+    },
+    {
+      "doc_id": "N03",
+      "file_name": "N03_生成式人工智能技术如何影响专业型工作_软件工程_2024.pdf",
+      "page_count": 32,
+      "valid_char_count": 29820,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 81144
+    },
+    {
+      "doc_id": "N04",
+      "file_name": "N04_供应链视角下人工智能的溢出效应与就业布局重构_2025.pdf",
+      "page_count": 31,
+      "valid_char_count": 27191,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 81941
+    },
+    {
+      "doc_id": "N05",
+      "file_name": "N05_人工智能企业市场势力与劳动收入份额_2025.pdf",
+      "page_count": 29,
+      "valid_char_count": 25847,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 78425
+    },
+    {
+      "doc_id": "N06",
+      "file_name": "N06_积极应对人工智能的就业冲击_2025.pdf",
+      "page_count": 4,
+      "valid_char_count": 3383,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 11311
+    },
+    {
+      "doc_id": "N07",
+      "file_name": "N07_数据要素生成式人工智能与居民就业_2025.pdf",
+      "page_count": 22,
+      "valid_char_count": 19494,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 53075
+    },
+    {
+      "doc_id": "N08",
+      "file_name": "N08_人工智能对女性性别角色观念的影响_2026.pdf",
+      "page_count": 31,
+      "valid_char_count": 21514,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 66308
+    },
+    {
+      "doc_id": "N09",
+      "file_name": "N09_人工智能发展如何影响劳动技能溢价_2026.pdf",
+      "page_count": 34,
+      "valid_char_count": 25399,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 76629
+    },
+    {
+      "doc_id": "N10",
+      "file_name": "N10_工业机器人与结构性就业变化：职业和任务的视角_2025.pdf",
+      "page_count": 26,
+      "valid_char_count": 25387,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 69647
+    },
+    {
+      "doc_id": "N11",
+      "file_name": "N11_机器人应用、人机适配与工资效应_2024.pdf",
+      "page_count": 35,
+      "valid_char_count": 27215,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 81405
+    },
+    {
+      "doc_id": "N12",
+      "file_name": "N12_机器人应用、企业规模分化与劳动收入份额_2024.pdf",
+      "page_count": 25,
+      "valid_char_count": 24305,
+      "garbled_ratio": 0.0011,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 68321
+    },
+    {
+      "doc_id": "N13",
+      "file_name": "N13_劳动保护、特定技能依赖与工业机器人兴起_2023.pdf",
+      "page_count": 29,
+      "valid_char_count": 26663,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 78036
+    },
+    {
+      "doc_id": "N14",
+      "file_name": "N14_人机之间：机器人兴起对中国劳动者收入的影响_2023.pdf",
+      "page_count": 28,
+      "valid_char_count": 29332,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 81806
+    },
+    {
+      "doc_id": "N15",
+      "file_name": "N15_最低工资、机器人使用与企业退出_2023.pdf",
+      "page_count": 25,
+      "valid_char_count": 23183,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 67088
+    },
+    {
+      "doc_id": "N16",
+      "file_name": "N16_自动化的制造业劳动收入份额效应——基于行业内结构变化视角_2026.pdf",
+      "page_count": 23,
+      "valid_char_count": 24484,
+      "garbled_ratio": 0.0173,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 71203
+    },
+    {
+      "doc_id": "N17",
+      "file_name": "N17_大语言模型冲击与高等教育远期暴露率：测度方法、就业效应与满意度分析_2026.pdf",
+      "page_count": 24,
+      "valid_char_count": 0,
+      "garbled_ratio": 1.0,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N18",
+      "file_name": "N18_工业智能化与收入分配格局演变：经济发展机遇背后的分配失衡隐忧_2026.pdf",
+      "page_count": 24,
+      "valid_char_count": 25932,
+      "garbled_ratio": 0.0085,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 74701
+    },
+    {
+      "doc_id": "N19",
+      "file_name": "N19_企业智能化转型、内生技术创新与技能溢价_2025.pdf",
+      "page_count": 19,
+      "valid_char_count": 0,
+      "garbled_ratio": 1.0,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N20",
+      "file_name": "N20_工业智能化、劳动力技能结构与行业收入差距_2025.pdf",
+      "page_count": 19,
+      "valid_char_count": 0,
+      "garbled_ratio": 1.0,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N21",
+      "file_name": "N21_自动化能否导致企业生产率增长与分化——基于工作任务的差异替代视角_2024.pdf",
+      "page_count": 19,
+      "valid_char_count": 0,
+      "garbled_ratio": 1.0,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N22",
+      "file_name": "N22_工业机器人应用、超级明星企业与劳动收入份额变动_2024.pdf",
+      "page_count": 19,
+      "valid_char_count": 0,
+      "garbled_ratio": 1.0,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N23",
+      "file_name": "N23_人才引进政策、劳动力优化配置与制造业智能化_2024.pdf",
+      "page_count": 19,
+      "valid_char_count": 0,
+      "garbled_ratio": 1.0,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N24",
+      "file_name": "N24_人工智能、岗位结构变迁与服务型制造_2024.pdf",
+      "page_count": 19,
+      "valid_char_count": 0,
+      "garbled_ratio": 1.0,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N25",
+      "file_name": "N25_人工智能发展、干中学效应与技能溢价——基于内生技术进步模型的分析_2024.pdf",
+      "page_count": 19,
+      "valid_char_count": 0,
+      "garbled_ratio": 1.0,
+      "text_quality": "unreadable",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 0
+    },
+    {
+      "doc_id": "N26",
+      "file_name": "N26_人工智能、技能剥离与企业收入差距_2026.pdf",
+      "page_count": 15,
+      "valid_char_count": 21792,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 60686
+    },
+    {
+      "doc_id": "N27",
+      "file_name": "N27_数字技术如何缩小农户内部收入差距_2025.pdf",
+      "page_count": 15,
+      "valid_char_count": 20064,
+      "garbled_ratio": 0.0007,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 59454
+    },
+    {
+      "doc_id": "N28",
+      "file_name": "N28_工业机器人的应用如何影响劳动时长_2025.pdf",
+      "page_count": 15,
+      "valid_char_count": 21483,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 62827
+    },
+    {
+      "doc_id": "N29",
+      "file_name": "N29_智能制造与劳动者健康——基于个体微观数据的考察_2025.pdf",
+      "page_count": 15,
+      "valid_char_count": 23253,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 63855
+    },
+    {
+      "doc_id": "N30",
+      "file_name": "N30_机器人应用对就业转移的影响_2025.pdf",
+      "page_count": 15,
+      "valid_char_count": 21846,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 61993
+    },
+    {
+      "doc_id": "N31",
+      "file_name": "N31_人工智能技术能提高企业ESG表现吗_2025.pdf",
+      "page_count": 15,
+      "valid_char_count": 22784,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 62626
+    },
+    {
+      "doc_id": "N32",
+      "file_name": "N32_人工智能、劳动力任务类型与城市规模工资溢价_2023.pdf",
+      "page_count": 15,
+      "valid_char_count": 20605,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 58195
+    },
+    {
+      "doc_id": "N33",
+      "file_name": "N33_自动化技术应用与企业人力资本结构——基于供应链视角_2023.pdf",
+      "page_count": 15,
+      "valid_char_count": 22090,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 61055
+    },
+    {
+      "doc_id": "N34",
+      "file_name": "N34_国内外工业机器人应用对制造业就业的影响分析_2023.pdf",
+      "page_count": 15,
+      "valid_char_count": 21637,
+      "garbled_ratio": 0.0031,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 61181
+    },
+    {
+      "doc_id": "N35",
+      "file_name": "N35_机器人应用与区域劳动力市场：基于动态面板模型的研究_2023.pdf",
+      "page_count": 27,
+      "valid_char_count": 22878,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 66174
+    },
+    {
+      "doc_id": "N36",
+      "file_name": "N36_机器人使用如何塑造劳动力市场的性别差异——基于职业任务属性转变_2025.pdf",
+      "page_count": 30,
+      "valid_char_count": 26220,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 74542
+    },
+    {
+      "doc_id": "N37",
+      "file_name": "N37_智能制造、职业教育与劳动力技能结构升级_2025.pdf",
+      "page_count": 21,
+      "valid_char_count": 19682,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 56056
+    },
+    {
+      "doc_id": "N38",
+      "file_name": "N38_机器人应用、职业伤害减少与生命健康收益_2024.pdf",
+      "page_count": 31,
+      "valid_char_count": 28953,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 82116
+    },
+    {
+      "doc_id": "W01",
+      "file_name": "W01_Brynjolfsson等_Canaries_in_the_Coal_Mine_2025.pdf",
+      "page_count": 140,
+      "valid_char_count": 172963,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 239577
+    },
+    {
+      "doc_id": "W02",
+      "file_name": "W02_Brynjolfsson等_Canaries_2025年12月修订版.pdf",
+      "page_count": 65,
+      "valid_char_count": 85135,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 118105
+    },
+    {
+      "doc_id": "W03",
+      "file_name": "W03_HumlumVestergaard_NBER33777_StillWaters_2026.pdf",
+      "page_count": 131,
+      "valid_char_count": 185016,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 247972
+    },
+    {
+      "doc_id": "W04",
+      "file_name": "W04_delRioChanona等_AI_and_Jobs综述_ILO_arXiv2025.pdf",
+      "page_count": 64,
+      "valid_char_count": 192122,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 244145
+    },
+    {
+      "doc_id": "W05",
+      "file_name": "W05_HumlumVestergaard_BFI工作论文早期版_2025.pdf",
+      "page_count": 157,
+      "valid_char_count": 221214,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 300210
+    },
+    {
+      "doc_id": "W06",
+      "file_name": "W06_Acemoglu_The_Simple_Macroeconomics_of_AI_NBER32487_2024.pdf",
+      "page_count": 58,
+      "valid_char_count": 115921,
+      "garbled_ratio": 0.0003,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 151167
+    },
+    {
+      "doc_id": "W07",
+      "file_name": "W07_AcemogluRestrepo_The_Wrong_Kind_of_AI_NBER25682_2019.pdf",
+      "page_count": 15,
+      "valid_char_count": 28007,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 35775
+    },
+    {
+      "doc_id": "W08",
+      "file_name": "W08_Acemoglu等_AI_and_Jobs_Evidence_from_Online_Vacancies_NBER28257_2020.pdf",
+      "page_count": 68,
+      "valid_char_count": 124626,
+      "garbled_ratio": 0.0003,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 166924
+    },
+    {
+      "doc_id": "W09",
+      "file_name": "W09_Gmyrek等_Disruption_without_Dividend_世界银行PRWP11328_2026.pdf",
+      "page_count": 38,
+      "valid_char_count": 73428,
+      "garbled_ratio": 0.0,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 93355
+    },
+    {
+      "doc_id": "W10",
+      "file_name": "W10_ILO_Gmyrek等_生成式AI与就业_ refined全球暴露指数_WP140_2025.pdf",
+      "page_count": 76,
+      "valid_char_count": 116299,
+      "garbled_ratio": 0.0005,
+      "text_quality": "ok",
+      "has_preparsed_evidence": true,
+      "page_json_bytes": 153329
+    },
+    {
+      "doc_id": "W11",
+      "file_name": "W11_ILO_Gmyrek等_生成式AI与就业全球分析_WP96_2023.pdf",
+      "page_count": 56,
+      "valid_char_count": 95077,
+      "garbled_ratio": 0.0005,
+      "text_quality": "ok",
+      "has_preparsed_evidence": false,
+      "page_json_bytes": 123096
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/llm-proxy.ts": {
+      "maxDuration": 60
+    }
+  },
+  "env": {
+    "VITE_PROXY_AVAILABLE": "true"
+  }
+}

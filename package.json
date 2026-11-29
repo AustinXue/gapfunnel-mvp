@@ -1,0 +1,24 @@
+{
+  "name": "gapfunnel-mvp",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GapFunnel · 经管实证文献缺口与选题挖掘助手（MVP v1.0）",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "extract:corpus": "python3 scripts/extract_corpus.py",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}

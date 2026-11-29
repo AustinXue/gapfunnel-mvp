@@ -1,0 +1,2643 @@
+{
+  "version": "1.1",
+  "evidenceByDoc": {
+    "A1": {
+      "doc_id": "A1",
+      "citation_label": "郑世林等 (2026·世界经济)",
+      "language": "zh",
+      "year": 2026,
+      "research_question": "生成式人工智能普及如何影响中国劳动力市场岗位薪资与新兴职业需求？",
+      "x_variable_and_measure": "岗位级生成式 AI 暴露度 × 生成式 AI 落地外生冲击",
+      "y_variable": "招聘岗位平均薪资（对数）及新兴职业招聘量",
+      "data_and_sample": "中国在线招聘平台岗位大数据（覆盖多城市与多行业职业）",
+      "identification_strategy": "双重差分法（DID）+ 机制渠道检验与多维异质性分析",
+      "method_tags": [
+        "DID",
+        "面板FE"
+      ],
+      "core_findings": "生成式 AI 显著降低岗位平均薪资；现阶段岗位替代效应大于生产率提升效应，同时催生云网智能运维员等新兴岗位。",
+      "finding_direction": "negative",
+      "mechanism_and_heterogeneity": "机制：替代效应 > 生产率效应；异质性：工作年限 ≤5 年且低软技能认知岗位薪资冲击最大，现场服务与人际交互岗位薪资反升。",
+      "author_limitations": "基于招聘平台挂牌薪资数据，反映短期劳动力需求侧调整，对在职员工实际薪酬调整与长期再就业效应尚需追踪。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "A1_Q1",
+          "field": "core_findings",
+          "doc_id": "A1",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究发现，生成式人工智能应用显著降低了岗位平均薪资。机制研究表明，现阶段其岗位替代效应大于生产率提升效应，是构成薪资下行的主要渠道。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        },
+        {
+          "quote_id": "A1_Q2",
+          "field": "mechanism_and_heterogeneity",
+          "doc_id": "A1",
+          "page_num": 42,
+          "matched_page_num": 42,
+          "verbatim_quote": "生成式人工智能对“工作年限5年及以下”且“低软技能要求”的岗位薪资冲击最大。这一群体同时面临经验不足和技能单一的双重劣势",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "B2": {
+      "doc_id": "B2",
+      "citation_label": "廖婉晴等 (2025·北师大)",
+      "language": "zh",
+      "year": 2025,
+      "research_question": "中文大语言模型发布如何改变中国上市公司的劳动力需求结构与招聘条件？",
+      "x_variable_and_measure": "基于 BERT 构建的职业大语言模型任务暴露度（连续处理强度）",
+      "y_variable": "互补型职业招聘占比、招聘薪资水平、学历要求及工作年限门槛",
+      "data_and_sample": "中文大模型发布前后一年的中国上市公司在线招聘大数据",
+      "identification_strategy": "BERT 文本测度 + 连续双重差分模型（Continuous DID）",
+      "method_tags": [
+        "DID"
+      ],
+      "core_findings": "大语言模型显著提高互补型职业招聘占比，同时抬升企业招聘薪资水平、学历要求与工作年限门槛。",
+      "finding_direction": "positive",
+      "mechanism_and_heterogeneity": "从技能与任务双重视角增加认知技能与非常规认知任务需求；资源禀赋充裕的上市公司招聘条件涨幅更明显。",
+      "author_limitations": "观察窗口聚焦中文大模型发布前后一年，且局限于上市公司招聘端，对中小企业与长期均衡影响未覆盖。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "B2_Q1",
+          "field": "core_findings",
+          "doc_id": "B2",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "文章研究发现，大语言模型改变了我国劳动力需求结构，显著提高了互补型职业的招聘占比；大语言模型提高了企业招聘的薪资水平、学历要求及工作年限门槛",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N03": {
+      "doc_id": "N03",
+      "citation_label": "马晔风等 (2024·社科院)",
+      "language": "zh",
+      "year": 2024,
+      "research_question": "生成式 AI 在早期应用阶段对软件工程等知识型专业工作究竟是替代还是赋能？",
+      "x_variable_and_measure": "软件开发场景中生成式 AI 编程辅助工具的应用与任务复杂度分级",
+      "y_variable": "软件开发效率提升幅度与岗位替代程度",
+      "data_and_sample": "中国软件工程行业早期企业与开发者应用调查/实证数据",
+      "identification_strategy": "行业深度案例与任务维度异质性对比分析",
+      "method_tags": [
+        "其他"
+      ],
+      "core_findings": "现阶段生成式 AI 对专业型工作以效率提升为主，距大规模广泛替代仍有较大差距。",
+      "finding_direction": "heterogeneous",
+      "mechanism_and_heterogeneity": "通用业务场景效率提升最高，行业专属性强及云计算/机器学习前沿场景表现最差，受限于隐性知识与复杂逻辑。",
+      "author_limitations": "聚焦软件工程单一专业行业且处于技术应用早期，未检验中长期企业人力结构缩编效应。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N03_Q1",
+          "field": "core_findings",
+          "doc_id": "N03",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究显示, 现阶段生成式AI 对专业型工作的冲击有限, 对软件开发工作的影响以效率提升为主, 距离大规模广泛替代还有较大差距。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N07": {
+      "doc_id": "N07",
+      "citation_label": "李晓龙等 (2025)",
+      "language": "zh",
+      "year": 2025,
+      "research_question": "当数据要素参与训练生成式 AI 时，对经济增长、居民就业与福利有何均衡影响？",
+      "x_variable_and_measure": "数据要素供给与确权约束 × 生成式 AI 生产函数",
+      "y_variable": "稳态消费水平、劳动供给与居民福利",
+      "data_and_sample": "理论数理模型（动态内生增长与数值转移动态分析）",
+      "identification_strategy": "内生增长理论模型 + 比较静态与转移动态模拟",
+      "method_tags": [
+        "理论或综述"
+      ],
+      "core_findings": "稳态下 AI 虽替代部分劳动力，但数据确权归居民时可提升消费与福利；限制数据要素使用则会拖累增长与福利。",
+      "finding_direction": "heterogeneous",
+      "mechanism_and_heterogeneity": "劳动供给弹性限制数据积累时间，导致稳态收敛滞后；数据要素归属权决定福利分配方向。",
+      "author_limitations": "属宏观内生增长理论推演，缺乏基于微观企业或住户数据的计量实证检验。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N07_Q1",
+          "field": "author_limitations",
+          "doc_id": "N07",
+          "page_num": 18,
+          "matched_page_num": 18,
+          "verbatim_quote": "现有文献已深入探讨人工智能对劳动力市场的重大影响, 但大部分研究集中在反应机器式人工智能领域, 这不仅导致生成式人工智能领域的学术空白, 也使得结合数据要素与生成式人工智能的相关研究相对匮乏。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N09": {
+      "doc_id": "N09",
+      "citation_label": "张辽、郭泱君 (2026·劳动经济研究)",
+      "language": "zh",
+      "year": 2026,
+      "research_question": "中国企业人工智能发展如何影响内部劳动技能溢价，不同 AI 技术分支有何差异？",
+      "x_variable_and_measure": "上市公司 AI 发展水平指标（拆分机器学习、符号系统、机器人）",
+      "y_variable": "企业高技能与低技能劳动者相对工资（劳动技能溢价）",
+      "data_and_sample": "2010–2023 年中国沪深 A 股上市公司面板数据",
+      "identification_strategy": "双向固定效应面板回归 + 工具变量法（IV）+ PSM 稳健性检验",
+      "method_tags": [
+        "面板FE",
+        "IV"
+      ],
+      "core_findings": "企业 AI 发展显著加剧劳动技能溢价，且机器学习对技能溢价的扩大效应明显强于符号系统与工业机器人。",
+      "finding_direction": "positive",
+      "mechanism_and_heterogeneity": "通过劳动替代与劳动创造双通道扩大溢价；在非高技术行业、高竞争行业与数据要素密集型企业效应更强。",
+      "author_limitations": "样本截至 2023 年，未能单独识别 2024–2026 年大语言模型商业化落地后的新阶段冲击。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N09_Q1",
+          "field": "core_findings",
+          "doc_id": "N09",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究发现，人工智能发展显著加剧了劳动技能溢价，该结论通过了多项稳健性检验。机制分析表明，人工智能发展通过发挥劳动替代效应和劳动创造效应，导致技能溢价扩大。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N26": {
+      "doc_id": "N26",
+      "citation_label": "刘东升、袁媛 (2026)",
+      "language": "zh",
+      "year": 2026,
+      "research_question": "企业 AI 应用通过岗位技能剥离与重构如何影响企业内部（管理层 vs 普通员工）收入差距？",
+      "x_variable_and_measure": "上市公司年报 AI 应用文本指标 + 在线招聘岗位技能需求结构",
+      "y_variable": "管理层与普通员工平均工资比（企业内部收入差距）",
+      "data_and_sample": "中国 A 股上市公司年报与在线招聘平台匹配微观数据",
+      "identification_strategy": "多维固定效应面板回归 + 岗位技能剥离机制检验",
+      "method_tags": [
+        "面板FE"
+      ],
+      "core_findings": "企业 AI 应用显著提高普通员工平均工资而对管理层影响较弱，从而缩小企业内部收入差距；但对行政文书岗薪资显著为负。",
+      "finding_direction": "negative",
+      "mechanism_and_heterogeneity": "增加普通员工复杂问题解决/系统技能需求并削弱管理层部分决策技能溢价；非国企、低集中度行业及专业技术服务类显著，行政岗受损。",
+      "author_limitations": "采用上市公司普通员工均值掩盖了普通员工内部（高技能研发 vs 行政办事员）的极化差异。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N26_Q1",
+          "field": "core_findings",
+          "doc_id": "N26",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究发现，企业AI 应用能显著提高普通员工平均工资，但对管理层平均工资的影响较弱，从而缩小企业内部收入差距。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        },
+        {
+          "quote_id": "N26_Q2",
+          "field": "mechanism_and_heterogeneity",
+          "doc_id": "N26",
+          "page_num": 13,
+          "matched_page_num": 13,
+          "verbatim_quote": "AI 对行政办事人员招聘薪资的影响显著为负。该结论与Noy 和Zhang（2023）的发现一致，表明AI 不仅替代常规任务，还通过人机协同模式对行政、文书类工作形成大幅替代",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "W01": {
+      "doc_id": "W01",
+      "citation_label": "Brynjolfsson et al. (2026)",
+      "language": "en",
+      "year": 2026,
+      "research_question": "How has widespread generative AI adoption affected employment across age cohorts and AI exposure levels in the U.S.?",
+      "x_variable_and_measure": "Occupational GenAI Exposure split into Automation vs Augmentation usage (Anthropic index)",
+      "y_variable": "Monthly employment levels & entry-level hiring by firm-occupation-age cell",
+      "data_and_sample": "ADP high-frequency administrative payroll data covering millions of U.S. workers (through June 2026)",
+      "identification_strategy": "Event-study + continuous DID with firm-by-time fixed effects",
+      "method_tags": [
+        "DID",
+        "面板FE"
+      ],
+      "core_findings": "No widespread aggregate collapse, but 22–25-year-olds in the two most AI-exposed quintiles saw employment fall ~11% (vs +10% in least-exposed), concentrated in automation-use jobs.",
+      "finding_direction": "heterogeneous",
+      "mechanism_and_heterogeneity": "Automation-oriented AI replaces codified entry-level skills while complementing senior tacit knowledge; no decline where AI is used for augmentation.",
+      "author_limitations": "ADP panel divergence is more pronounced than national survey benchmarks; does not yet establish long-run equilibrium wage adjustments.",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "W01_Q1",
+          "field": "core_findings",
+          "doc_id": "W01",
+          "page_num": 3,
+          "matched_page_num": 3,
+          "verbatim_quote": "In levels, employment of 22–25-year-olds in the two most exposed quintiles fell about 11% between November 2022 and June 2026, while employment of the same age group in the three least-exposed quintiles grew about 10%.",
+          "zh_gloss": "英文核心释义：2022年11月至2026年6月，AI暴露度最高两分位职业中22–25岁青年就业下降约11%，而最低三分位职业同龄群体就业增长约10%。",
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "W03": {
+      "doc_id": "W03",
+      "citation_label": "Humlum & Vestergaard (2026·NBER)",
+      "language": "en",
+      "year": 2026,
+      "research_question": "Do rapid workplace AI chatbot adoption rates translate into measurable aggregate earnings or employment shocks in Denmark?",
+      "x_variable_and_measure": "Workplace AI chatbot adoption linked via large-scale worker/employer surveys",
+      "y_variable": "Individual earnings, hours worked, job switching & employer reorganization",
+      "data_and_sample": "Large-scale Danish adoption surveys linked to population administrative labor records (through 2026)",
+      "identification_strategy": "Difference-in-differences exploiting occupational exposure & employer adoption initiatives",
+      "method_tags": [
+        "DID"
+      ],
+      "core_findings": "Despite rapid workplace chatbot adoption (~40% even without employer encouragement), aggregate labor market earnings and employment effects remain remarkably small ('Still Waters').",
+      "finding_direction": "insignificant",
+      "mechanism_and_heterogeneity": "Worker-driven baseline adoption is widespread, yet firm-level workflow reorganization lags, muting short-run wage and headcount adjustments.",
+      "author_limitations": "Denmark features strong labor market institutions and collective bargaining, limiting external validity to flexible markets like the US or China.",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "W03_Q1",
+          "field": "core_findings",
+          "doc_id": "W03",
+          "page_num": 2,
+          "matched_page_num": 2,
+          "verbatim_quote": "We study the early labor market impacts of AI chatbots by linking large-scale adoption surveys to administrative labor market records in Denmark. We document rapid currents: most employers in exposed occupations have adopted chatbot",
+          "zh_gloss": "英文核心释义：作者将丹麦大规模AI聊天机器人采纳调查与全人口行政劳动力记录相匹配，揭示“暗流涌动但水面平静”——暴露职业企业普遍采纳，但总体就业与工资变动微弱。",
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "W06": {
+      "doc_id": "W06",
+      "citation_label": "Acemoglu (2024·NBER)",
+      "language": "en",
+      "year": 2024,
+      "research_question": "How large are the plausible 10-year macroeconomic TFP and wage effects of current AI advances?",
+      "x_variable_and_measure": "Share of tasks profitably automatable by AI × average task-level cost savings",
+      "y_variable": "Aggregate 10-year TFP growth, GDP & wage inequality",
+      "data_and_sample": "Macro calibration grounded in task-level experimental estimates (U.S. economy)",
+      "identification_strategy": "Task-based macroeconomic model + Hulten's theorem calibration",
+      "method_tags": [
+        "理论或综述"
+      ],
+      "core_findings": "Modest macroeconomic productivity gains over 10 years (~0.5–0.7% TFP); AI is unlikely to reduce inequality unless directed toward labor-complementing new tasks.",
+      "finding_direction": "insignificant",
+      "mechanism_and_heterogeneity": "Distinguishes 'easy-to-learn' vs 'hard-to-learn' tasks; warns that new 'bad' tasks (e.g., algorithmic manipulation) could reduce welfare.",
+      "author_limitations": "Relies on early experimental cost-saving estimates and static task boundaries without firm-level empirical micro-identification.",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "W06_Q1",
+          "field": "core_findings",
+          "doc_id": "W06",
+          "page_num": 2,
+          "matched_page_num": 2,
+          "verbatim_quote": "It starts from a task-based model of AI’s effects, working through automation and task complementarities. So long as AI’s microeconomic effects are driven by cost savings/ productivity improvements at the task level",
+          "zh_gloss": "英文核心释义：基于任务自动化与任务互补模型推演，只要AI的微观效应主要源于任务级成本节约，其宏观生产率增幅将较为温和而非爆发式增长。",
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "W10": {
+      "doc_id": "W10",
+      "citation_label": "Gmyrek et al. (2025·ILO WP140)",
+      "language": "en",
+      "year": 2025,
+      "research_question": "How should global occupational exposure to GenAI be refined using real worker task ratings and recent LLM capabilities?",
+      "x_variable_and_measure": "Refined ILO GenAI Occupational Exposure Index (52,558 worker/LLM task-level ratings)",
+      "y_variable": "Cross-country occupational exposure scores across ISCO-08 groups",
+      "data_and_sample": "29,753 tasks in Polish occupational classification + 1,640 employed respondents across ISCO-08",
+      "identification_strategy": "Hybrid human-expert survey + LLM task scoring & statistical calibration",
+      "method_tags": [
+        "其他"
+      ],
+      "core_findings": "Updates 2023 ILO exposure index; clerical and routine digital-information roles face highest automation exposure, while augmentation gradients vary sharply by country income.",
+      "finding_direction": "heterogeneous",
+      "mechanism_and_heterogeneity": "Incorporates human familiarity with GenAI tools to correct purely LLM-scored exposure biases.",
+      "author_limitations": "Task ratings originate from Polish occupational taxonomy and still require local digital-infrastructure adjustment for developing economies.",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "W10_Q1",
+          "field": "data_and_sample",
+          "doc_id": "W10",
+          "page_num": 4,
+          "matched_page_num": 4,
+          "verbatim_quote": "Using a representative sample from the 29,753 tasks in the Polish occupational classification system and a survey of 1,640 people employed in each 1-digit ISCO-08 groups, we collect 52,558 data points",
+          "zh_gloss": "英文核心释义：基于波兰职业分类系统29,753项任务的代表性样本与1,640名各ISCO-08大类从业者调查，采集52,558条任务暴露度数据点重构全球暴露指数。",
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "A2": {
+      "doc_id": "A2",
+      "citation_label": "李晓宇、叶初升 (2026·世界经济)",
+      "language": "zh",
+      "year": 2026,
+      "research_question": "现有仅测度 AI 应用数量的指标有何偏差？如何构建融合“智能水平”的新测度方法？",
+      "x_variable_and_measure": "基于多维基准测试横向比较构建的「数量 × 智能水平」AI 应用综合指标",
+      "y_variable": "不同技能劳动者的替代性/互补性及收入结构效应",
+      "data_and_sample": "AI 多维能力基准测试集 + 中国行业/职业劳动力市场匹配数据",
+      "identification_strategy": "新指标构建校验 + 跨文献测度对比实证回归",
+      "method_tags": [
+        "面板FE",
+        "其他"
+      ],
+      "core_findings": "融合智能水平的新测度比纯数量指标更能精准识别 AI 多维不平衡发展引发的替代/互补与收入结构分化。",
+      "finding_direction": "heterogeneous",
+      "mechanism_and_heterogeneity": "不同维度智能能力（语言、视觉、推理）演进不平衡是造成技能组收入结构差异的根源。",
+      "author_limitations": "基准测试分数向真实企业生产任务转化的外部效度仍存在测度衰减问题。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "A2_Q1",
+          "field": "core_findings",
+          "doc_id": "A2",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "本文基于人工智能在不同基准测试中的表现及横向比较，改进了智能水平测度方法，构建了一种包含智能水平的人工智能应用指标。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "A3": {
+      "doc_id": "A3",
+      "citation_label": "李静等 (2025)",
+      "language": "zh",
+      "year": 2025,
+      "research_question": "智能化转型背景下，过度教育所表征的“技能适配”如何调节就业总量与结构分化？",
+      "x_variable_and_measure": "区域/企业智能化转型水平 × 过度教育（技能适配调节变量）",
+      "y_variable": "高/低技能劳动力就业总量与就业结构分化",
+      "data_and_sample": "中国劳动力微观调查与智能化转型面板匹配数据",
+      "identification_strategy": "双向固定效应交互项调节模型 + 稳健性检验",
+      "method_tags": [
+        "面板FE"
+      ],
+      "core_findings": "智能化转型促进就业总量增长但呈“高技能互补、低技能替代”；过度教育短期缓冲低技能替代，但长期削弱高技能精准互补。",
+      "finding_direction": "heterogeneous",
+      "mechanism_and_heterogeneity": "“人力资本缓冲器”呈现效能分化：向下兼容抵御低技能替代，但泛化学历陷入技能冗余陷阱。",
+      "author_limitations": "过度教育指标难以区分专业学科对口程度，未涵盖在职技能再培训动态变化。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "A3_Q1",
+          "field": "core_findings",
+          "doc_id": "A3",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究发现，智能化转型通过互补效应促进劳动力总量增长，但在结构上呈现高技能互补、低技能替代的分化格局。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N05": {
+      "doc_id": "N05",
+      "citation_label": "何小钢、毛莘娅 (2025·劳动经济研究)",
+      "language": "zh",
+      "year": 2025,
+      "research_question": "企业应用人工智能是否通过增强市场势力压低劳动收入份额？",
+      "x_variable_and_measure": "基于 BERT 模型构建的企业人工智能技术指标",
+      "y_variable": "企业劳动收入份额（劳动报酬占增加值比重）",
+      "data_and_sample": "中国上市公司年报文本与财务面板数据",
+      "identification_strategy": "BERT 文本测度 + 面板固定效应 + 市场势力中介机制检验",
+      "method_tags": [
+        "面板FE"
+      ],
+      "core_findings": "AI 技术通过提升企业市场势力、强化收入分配主导权，显著导致企业劳动收入份额下降。",
+      "finding_direction": "negative",
+      "mechanism_and_heterogeneity": "成熟期企业、高市场集中度企业及金融/科研/教育行业负面效应更强；提高信息披露与劳动力市场一体化可缓解。",
+      "author_limitations": "原文未报告非上市中小制造企业样本的对比检验，且企业加成率测算依赖产出弹性假设。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N05_Q1",
+          "field": "core_findings",
+          "doc_id": "N05",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究发现，人工智能技术通过提升企业市场势力，强化了企业的收入分配主导权，导致劳动收入份额下降。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N12": {
+      "doc_id": "N12",
+      "citation_label": "易苗等 (2024·世界经济)",
+      "language": "zh",
+      "year": 2024,
+      "research_question": "工业机器人进口应用如何通过企业规模分化渠道拉低总体劳动收入份额？",
+      "x_variable_and_measure": "中国工业企业工业机器人进口应用（海关匹配）",
+      "y_variable": "省份-行业层面加权劳动收入份额（均值-协方差分解）",
+      "data_and_sample": "中国工业企业微观数据与海关进出口数据匹配样本",
+      "identification_strategy": "均值-协方差分解 + PSM-DID 交互项模型",
+      "method_tags": [
+        "DID",
+        "面板FE"
+      ],
+      "core_findings": "机器人不仅降低平均劳动收入份额，还加剧“企业规模越大、劳动收入份额越低”的负向结构效应。",
+      "finding_direction": "negative",
+      "mechanism_and_heterogeneity": "大企业导入机器人后劳动收入份额降幅更大，叠加市场份额向大企业集中形成双重压降。",
+      "author_limitations": "依赖早期工业企业数据库与进口机器人数据，未涵盖国产工业机器人爆发与 2020 年后 AI 软件资本。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N12_Q1",
+          "field": "core_findings",
+          "doc_id": "N12",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究发现，机器人应用不仅降低了平均的劳动收入份额，而且加剧了省份-行业内“企业规模越大、劳动收入份额越低”的负向结构效应",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N14": {
+      "doc_id": "N14",
+      "citation_label": "王永钦、董雯 (2023·世界经济)",
+      "language": "zh",
+      "year": 2023,
+      "research_question": "工业机器人兴起如何直接及间接影响中国本地居民与流动人口的工资性收入与工资结构？",
+      "x_variable_and_measure": "城市/区域工业机器人渗透度（基于 IFR 数据构建 Shift-Share Bartik 指标）",
+      "y_variable": "个体工资性收入与工资极化结构",
+      "data_and_sample": "中国城镇住户调查（UHS）+ 全国流动人口动态监测调查（CMDS）",
+      "identification_strategy": "Bartik 工具变量法（IV，以他国行业机器人增量作工具变量）",
+      "method_tags": [
+        "IV"
+      ],
+      "core_findings": "对制造业本地与流动人口工资均显著为负，呈现显著“工资极化”；高户籍门槛地区失业保险可显著缓冲负面冲击。",
+      "finding_direction": "negative",
+      "mechanism_and_heterogeneity": "劳动者议价能力削弱；非制造业间接影响在本地居民与流动人口间分化明显，户籍制度与社会保障构成关键调节变量。",
+      "author_limitations": "数据反映 2010s 工业机器人阶段，未涵盖疫情后服务业自动化与生成式 AI 的跨部门溢出。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N14_Q1",
+          "field": "core_findings",
+          "doc_id": "N14",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究发现，从直接影响看，机器人应用对制造业部门的本地居民和流动人口工资性收入都具有显著负面效应；但从间接影响看，机器人应用对非制造业部门的本地居民和流动人口工资性收入的影响存在明显差异。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N16": {
+      "doc_id": "N16",
+      "citation_label": "于泽等 (2026)",
+      "language": "zh",
+      "year": 2026,
+      "research_question": "为何 2007 年后中国制造业劳动收入份额停止快速下滑？自动化前沿与一般性技术进步有何结构作用？",
+      "x_variable_and_measure": "自动化前沿技术进步 vs 一般性技术进步（异质性企业动态一般均衡参数）",
+      "y_variable": "制造业劳动收入份额的行业平均效应与行业结构效应",
+      "data_and_sample": "1998–2015 年中国工业企业数据库 + 动态一般均衡数值模拟",
+      "identification_strategy": "结构分解 + 动态一般均衡理论建模与数值模拟",
+      "method_tags": [
+        "理论或综述",
+        "其他"
+      ],
+      "core_findings": "1998–2007 年前沿与一般自动化共同压低份额；2007–2015 年一般性自动化使行业结构效应由负转正，与平均效应相互抵消。",
+      "finding_direction": "heterogeneous",
+      "mechanism_and_heterogeneity": "大型企业份额低于均值，前沿技术集中推高大企业比重；一般性技术扩散则缓解头部集中度。",
+      "author_limitations": "工企数据止于 2015 年，未能检验 2016–2026 年大模型与工业互联网时代的结构效应是否再度转负。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N16_Q1",
+          "field": "core_findings",
+          "doc_id": "N16",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "2007 年之前行业平均效应和行业结构效应驱动劳动收入份额迅速下降；而2007年以后行业结构效应由负转正，与行业平均效应相互抵消，导致劳动收入份额基本不变。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "W07": {
+      "doc_id": "W07",
+      "citation_label": "Acemoglu & Restrepo (2019·NBER)",
+      "language": "en",
+      "year": 2019,
+      "research_question": "Why might market incentives push AI toward 'so-so automation' rather than labor-reinstating new tasks?",
+      "x_variable_and_measure": "Task-automating AI vs task-creating (reinstating) AI under tax & institutional incentives",
+      "y_variable": "Labor share of national income & aggregate labor demand",
+      "data_and_sample": "Theoretical framework & historical technological comparison (U.S. economy)",
+      "identification_strategy": "Conceptual task-based theoretical analysis",
+      "method_tags": [
+        "理论或综述"
+      ],
+      "core_findings": "Excessive focus on 'the wrong kind of AI' (pure automation) depresses labor share without commensurate productivity gains, whereas creating new human tasks restores labor demand.",
+      "finding_direction": "negative",
+      "mechanism_and_heterogeneity": "Tax systems favoring capital over labor and institutional inertia (e.g., healthcare) distort AI direction away from augmentation.",
+      "author_limitations": "Purely theoretical/conceptual NBER paper predating generative AI; requires empirical micro-identification of automation vs augmentation.",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "W07_Q1",
+          "field": "core_findings",
+          "doc_id": "W07",
+          "page_num": 2,
+          "matched_page_num": 2,
+          "verbatim_quote": "AI, as a technology platform, can automate tasks previously performed by labor or create new tasks and activities in which humans can be productively employed",
+          "zh_gloss": "英文核心释义：AI作为通用技术平台，既可能仅替代既有劳动任务（压低劳动份额），也可能创造人类具备比较优势的新任务（恢复劳动需求），关键在于技术演进方向。",
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "W09": {
+      "doc_id": "W09",
+      "citation_label": "Gmyrek et al. (2026·World Bank)",
+      "language": "en",
+      "year": 2026,
+      "research_question": "How do digital divides and cross-country task execution differences split GenAI's labor market impact globally?",
+      "x_variable_and_measure": "Context-adjusted GenAI exposure accounting for digital access & local task composition",
+      "y_variable": "Cross-country automation risk vs productivity dividend gap",
+      "data_and_sample": "Multi-country labor force surveys & World Bank digital-divide indicators (World Development Report 2026 background)",
+      "identification_strategy": "Cross-country task-reweighting & exposure adjustment decomposition",
+      "method_tags": [
+        "其他"
+      ],
+      "core_findings": "Standardized exposure indices overstate GenAI exposure in lower-income settings; digital divides risk creating 'disruption without dividend' across countries.",
+      "finding_direction": "heterogeneous",
+      "mechanism_and_heterogeneity": "Same occupational title involves markedly different digital-task intensity across high- vs low-income countries.",
+      "author_limitations": "Cross-country macro/survey decomposition cannot identify causal firm-level adoption responses inside a single developing country's urban-rural divide.",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "W09_Q1",
+          "field": "core_findings",
+          "doc_id": "W09",
+          "page_num": 28,
+          "matched_page_num": 28,
+          "verbatim_quote": "This adjustment illustrates that GenAI exposure is not solely determined by occupational titles but also by how tasks are performed across different contexts. As a result, standardized exposure indices likely overstate exposure in lower-income settings",
+          "zh_gloss": "英文核心释义：生成式AI暴露度并非仅由职业名称决定，还取决于任务在不同经济体中的实际执行方式；标准化暴露指数往往高估低收入地区的真实暴露度。",
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "A8": {
+      "doc_id": "A8",
+      "citation_label": "李力行、莫怡青 (2025·劳动经济研究)",
+      "language": "zh",
+      "year": 2025,
+      "research_question": "从自动化、信息化到人工智能，数字技术代际演进如何重塑中国就业与工资的性别差异？",
+      "x_variable_and_measure": "职业级自动化（机器人）、信息化（软件）、人工智能三类技术暴露指数",
+      "y_variable": "女性就业占比、求职跨度、性别工资差距与工时差距",
+      "data_and_sample": "2010 人口普查 + 2005/2015 1% 抽样 + CFPS + 互联网招聘平台求职简历数据",
+      "identification_strategy": "多套微观调查交叉回归 + 三代数字技术暴露度对比识别",
+      "method_tags": [
+        "面板FE",
+        "OLS"
+      ],
+      "core_findings": "相比自动化，女性在 AI 高暴露职业求职意愿更强、就业占比更高，且女性与男性的工资及工时差距有所缩小。",
+      "finding_direction": "positive",
+      "mechanism_and_heterogeneity": "家庭分工与职场“玻璃天花板”导致女性在信息化高强度职业存工资劣势，但 AI 时代白领高薪岗位风险亦在上升。",
+      "author_limitations": "数据时间窗覆盖至传统 AI 阶段，文末指出大语言模型对女性占比较高白领岗位的潜在替代风险尚未实证检验。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "A8_Q1",
+          "field": "core_findings",
+          "doc_id": "A8",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "在人工智能暴露程度较高的职业中，女性在工资和工作时间方面与男性的差距有所缩小。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "B4": {
+      "doc_id": "B4",
+      "citation_label": "李小瑛、谭宗佳 (2025)",
+      "language": "zh",
+      "year": 2025,
+      "research_question": "人工智能（含生成式 AI）究竟是削弱还是提升了劳动力的经验价值与隐性知识回报？",
+      "x_variable_and_measure": "企业层面 AI 及生成式 AI 暴露度指标",
+      "y_variable": "企业对经验型劳动力的相对招聘需求与经验工资回报",
+      "data_and_sample": "2014–2024 年中国上市公司在线招聘微观大数据",
+      "identification_strategy": "任务理论模型 + 面板固定效应与机制检验",
+      "method_tags": [
+        "面板FE"
+      ],
+      "core_findings": "AI 应用（包括生成式 AI）显著提高企业对经验型劳动力的相对需求与工资回报，而非削弱经验价值。",
+      "finding_direction": "positive",
+      "mechanism_and_heterogeneity": "通过剥离可编码任务、强化非标准化情境判断与隐性知识需求提升经验价值；随学历层次与区域市场化程度呈异质性。",
+      "author_limitations": "招聘端经验溢价上升隐含着初入职场青年（无经验群体）的相对挤出，但未与在职晋升微观数据联动检验。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "B4_Q1",
+          "field": "core_findings",
+          "doc_id": "B4",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究发现，人工智能应用显著提高了企业对经验型劳动力的相对需求及其工资回报。机制分析表明，人工智能通过重塑任务结构、强化隐性知识需求提升经验价值",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N08": {
+      "doc_id": "N08",
+      "citation_label": "候永康、王科斌 (2026·劳动经济研究)",
+      "language": "zh",
+      "year": 2026,
+      "research_question": "人工智能技术冲击如何影响中国女性的传统性别角色观念（“男主外、女主内”）？",
+      "x_variable_and_measure": "区域人工智能发展/渗透指标",
+      "y_variable": "个体对“男主外、女主内”传统性别角色观念的认同度",
+      "data_and_sample": "2015–2021 年四期中国综合社会调查（CGSS）微观数据",
+      "identification_strategy": "多期混合截面/面板固定效应 + 工具变量与就业/收入机制检验",
+      "method_tags": [
+        "面板FE",
+        "IV"
+      ],
+      "core_findings": "与直觉相反，AI 发展显著提高了女性（及男性）对“男主外、女主内”传统性别观念的认同。",
+      "finding_direction": "negative",
+      "mechanism_and_heterogeneity": "通过就业替代与收入挤压机制发挥作用；农村户籍、非正规就业及托育服务匮乏地区女性观念回潮更显著。",
+      "author_limitations": "CGSS 数据截至 2021 年，未涵盖 2023 年后生成式 AI 普及对城镇白领女性家庭议价与观念的新冲击。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N08_Q1",
+          "field": "core_findings",
+          "doc_id": "N08",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "与理论直觉相反，研究发现，人工智能显著提高了女性对“男主外、女主内”这一传统性别角色观念的认同，且结论稳健。机制分析表明，人工智能主要通过就业替代机制和收入挤压机制发挥作用。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N29": {
+      "doc_id": "N29",
+      "citation_label": "盛丹、吕琳 (2025·南开大学)",
+      "language": "zh",
+      "year": 2025,
+      "research_question": "智能制造推进如何影响中国劳动者的生理健康与心理健康水平？",
+      "x_variable_and_measure": "基于中国海关与专利数据构建的地区/行业智能制造水平",
+      "y_variable": "劳动者自评健康、情绪/免疫/呼吸系统疾病发生率（CHNS）",
+      "data_and_sample": "2000–2015 年中国海关 + 专利 + 中国健康与营养调查（CHNS）微观数据",
+      "identification_strategy": "微观面板固定效应 + 临时工/正式工交互项异质性检验",
+      "method_tags": [
+        "面板FE"
+      ],
+      "core_findings": "智能制造显著提升劳动者生理与心理健康，抑制情绪/呼吸系统疾病，且对临时工的健康改善大于正式职工。",
+      "finding_direction": "positive",
+      "mechanism_and_heterogeneity": "通过减少工作时长/体力负荷、增强工作价值感与改善作业环境改善健康；临时工因原承担更多高危体力任务而受益更显著。",
+      "author_limitations": "样本限于 2000–2015 年制造业体力替代期，未考察白领生成式 AI 引发的认知过载与职业焦虑心理健康代价。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N29_Q1",
+          "field": "core_findings",
+          "doc_id": "N29",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "智能制造与劳动者的身体健康水平之间存在显著的正相关关系，即智能制造提高了劳动者的健康水平；智能制造还能够改善劳动者心理健康水平",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N36": {
+      "doc_id": "N36",
+      "citation_label": "黄乾等 (2025)",
+      "language": "zh",
+      "year": 2025,
+      "research_question": "工业机器人使用如何通过职业任务属性（自由度、复杂度、繁重度）重塑劳动力市场性别差异？",
+      "x_variable_and_measure": "IFR 工业机器人渗透度 + 职业任务属性指标",
+      "y_variable": "性别就业差异与性别收入差异",
+      "data_and_sample": "IFR 工业机器人数据 + 中国劳动力动态调查（CLDS）微观数据",
+      "identification_strategy": "任务属性中介机制面板回归 + 社交技能交互项调节检验",
+      "method_tags": [
+        "面板FE"
+      ],
+      "core_findings": "机器人通过降低任务自由度、增加复杂度扩大性别就业差异；虽缩小性别收入差异但属“非良性缩小”（双方均受损）。",
+      "finding_direction": "negative",
+      "mechanism_and_heterogeneity": "有育儿压力与高中学历群体性别就业差异扩大最明显；女性掌握倾听/表达等社交技能可有效良性缩小收入差距。",
+      "author_limitations": "聚焦制造业机器人任务属性，未对比生成式 AI 对沟通/文字等社交认知任务的双向重构。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N36_Q1",
+          "field": "core_findings",
+          "doc_id": "N36",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "机器人使用主要通过降低任务自由度、增加任务复杂度扩大性别就业差异，而通过降低任务繁重度对性别就业差异的影响有限。机器人使用通过降低任务自由度显著缩小性别收入差异，但该过程并非良性过程。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    },
+    "N38": {
+      "doc_id": "N38",
+      "citation_label": "蔚金霞、高文书 (2024)",
+      "language": "zh",
+      "year": 2024,
+      "research_question": "工业机器人应用能否减少安全生产事故与死亡人数，并创造可量化的生命健康收益？",
+      "x_variable_and_measure": "城市年度工业机器人渗透度（IFR）",
+      "y_variable": "安全生产事故数、死亡人数及享乐主义工资模型估算的生命价值收益",
+      "data_and_sample": "IFR 机器人数据 + 中国经济金融研究数据库（CSMAR/安全事故记录）城市面板",
+      "identification_strategy": "城市面板固定效应 + 工具变量法 + 享乐主义工资生命价值测算",
+      "method_tags": [
+        "面板FE",
+        "IV"
+      ],
+      "core_findings": "工业机器人显著减少安全生产事故与死亡人数，在制造业占比高及工伤保障健全地区效应更突出。",
+      "finding_direction": "positive",
+      "mechanism_and_heterogeneity": "通过改善工作场所、减轻高危体力强度与强化劳动权益保障发挥作用。",
+      "author_limitations": "聚焦显性工伤事故，未评估人机协作新场景下的新型心理疲劳、监控压力与算法过劳风险。",
+      "manual_review_status": "unreviewed",
+      "truncated_info": null,
+      "verified_quotes": [
+        {
+          "quote_id": "N38_Q1",
+          "field": "core_findings",
+          "doc_id": "N38",
+          "page_num": 1,
+          "matched_page_num": 1,
+          "verbatim_quote": "研究表明, 工业机器人的应用显著减少了安全生产事故的发生及其导致的死亡人数。机制分析发现, 工业机器人主要通过改善工作场所、减轻工作强度、增强劳动者权益保障来减少职业伤害。",
+          "zh_gloss": null,
+          "verified_status": "verified"
+        }
+      ]
+    }
+  },
+  "gapPool": [
+    {
+      "gap_id": "GAP_01",
+      "gap_type": "conflict",
+      "title": "生成式 AI 对薪资与企业内部收入差距究竟是「下行/拉大」还是「上行/缩小」的直接结论冲突",
+      "description": "基于中国招聘平台全样本（A1）发现生成式 AI 显著拉低岗位平均薪资，且 A 股面板（N09）显示 AI 显著加剧技能溢价；但上市公司招聘研究（B2）发现大模型反而抬高招聘薪资与学历门槛，且另一篇 A 股研究（N26）指出 AI 通过抬升普通员工工资显著缩小管理层与普通员工收入差距。冲突根源在于样本边界（全市场 vs 头部上市公司）与指标口径（管理层/普通员工均值 vs 技能组/行政与研发岗位分化）。",
+      "related_doc_ids": [
+        "A1",
+        "N09",
+        "B2",
+        "N26"
+      ],
+      "contrast_sides": {
+        "side_a_label": "压低薪资 / 扩大技能溢价（A1、N09）",
+        "side_a_docs": [
+          "A1",
+          "N09"
+        ],
+        "side_b_label": "抬高招聘薪资 / 缩小企业内差距（B2、N26）",
+        "side_b_docs": [
+          "B2",
+          "N26"
+        ]
+      },
+      "quote_ids": [
+        "A1_Q1",
+        "N09_Q1",
+        "B2_Q1",
+        "N26_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_02",
+      "gap_type": "conflict",
+      "title": "跨国劳动力市场对生成式 AI 冲击的「显著青年替代 vs 总体平缓无波」制度调节黑箱",
+      "description": "美国 ADP 高频薪酬数据（W01）与国内招聘大数据（A1）均发现高暴露职业中初级/年轻劳动者遭遇显著替代（美国 22–25 岁下降 ~11%，中国 ≤5 年低软技能降薪）；而丹麦全人口行政记录（W03）却显示虽然 40% 劳动者已自发使用聊天机器人，但总体就业与工资“水面平静”。目前缺乏在统一实证框架内检验劳动力市场制度弹性与企业组织重构速度如何调节这一跨国分歧的研究。",
+      "related_doc_ids": [
+        "W01",
+        "A1",
+        "W03"
+      ],
+      "contrast_sides": {
+        "side_a_label": "初级/年轻群体显著受冲击（W01、A1）",
+        "side_a_docs": [
+          "W01",
+          "A1"
+        ],
+        "side_b_label": "总体工资与就业尚无显著变动（W03）",
+        "side_b_docs": [
+          "W03"
+        ]
+      },
+      "quote_ids": [
+        "W01_Q1",
+        "A1_Q2",
+        "W03_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_03",
+      "gap_type": "method_limit",
+      "title": "「理论任务暴露指数」脱离真实使用方式（自动化 vs 增强）与本土数字基础设施差异",
+      "description": "ILO WP140（W10）与国内多数研究沿用标准化职业任务暴露指数，但 Brynjolfsson 等（W01）证明只有“自动化导向”而非“增强导向”的 AI 使用才造成就业萎缩，世界银行报告（W09）与李晓宇等（A2）亦指出忽视本土数字鸿沟与智能水平演进的暴露指数会严重高估低收入或传统地区冲击。",
+      "related_doc_ids": [
+        "W10",
+        "W01",
+        "W06",
+        "W09",
+        "A2"
+      ],
+      "quote_ids": [
+        "W10_Q1",
+        "W01_Q1",
+        "W06_Q1",
+        "W09_Q1",
+        "A2_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_04",
+      "gap_type": "mechanism_blackbox",
+      "title": "「数据要素确权与训练供给」如何传导至微观企业生成式 AI 就业效应的实证空白",
+      "description": "李晓龙等（N07）通过内生增长理论模型指出数据要素确权决定生成式 AI 下的居民福利与就业收敛速度，张辽等（N09）亦在异质性分析中发现数据要素密集型企业技能溢价放大更强，但现有实证文献普遍将“数据要素供给/公共数据开放”与“生成式 AI 冲击”割裂，缺乏微观因果机制识别。",
+      "related_doc_ids": [
+        "N07",
+        "N09",
+        "N03"
+      ],
+      "quote_ids": [
+        "N07_Q1",
+        "N09_Q1",
+        "N03_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_05",
+      "gap_type": "sample_blank",
+      "title": "软件工程/头部上市公司之外：中小微企业与非技术服务业生成式 AI 真实落地空白",
+      "description": "现有国内实证高度集中于 A 股上市公司（B2、N09、N26）或软件工程单一专业领域（N03），对雇佣了绝大多数劳动力的非上市中小微企业、行政文书密集型服务业（N26 仅附带发现行政岗受损）缺乏系统微观证据。",
+      "related_doc_ids": [
+        "B2",
+        "N03",
+        "N26",
+        "A1"
+      ],
+      "quote_ids": [
+        "B2_Q1",
+        "N03_Q1",
+        "N26_Q2",
+        "A1_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_06",
+      "gap_type": "mechanism_blackbox",
+      "title": "AI 压低劳动收入份额的「企业市场势力 vs 规模分化 vs 前沿/一般技术」机制竞合未解",
+      "description": "何小钢等（N05）强调 AI 提升企业市场势力压低劳动份额，易苗等（N12）强调机器人通过企业规模分化产生负向结构效应，于泽等（N16）则发现 2007 年后一般性自动化反而使结构效应转正。三类机制在同一框架下的相对贡献与临界条件（何种阶段结构效应再度转负）尚属黑箱。",
+      "related_doc_ids": [
+        "N05",
+        "N12",
+        "N16",
+        "W07"
+      ],
+      "quote_ids": [
+        "N05_Q1",
+        "N12_Q1",
+        "N16_Q1",
+        "W07_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_07",
+      "gap_type": "timeliness_shift",
+      "title": "工业机器人时代的分配结论（1998–2015）能否外推至 2024–2026 生成式 AI 与软硬件融合期？",
+      "description": "N12、N14、N16 等经典分配研究均基于早期工企/UHS 与进口工业机器人数据；而李晓宇等（A2）与世界银行（W09）表明新一代具备多维智能水平的生成式 AI 直接冲击白领服务业与非制造业，早期制造业分配规律与户籍/失业保险缓冲机制（N14）亟待跨代际重检。",
+      "related_doc_ids": [
+        "N12",
+        "N14",
+        "N16",
+        "A2",
+        "W09"
+      ],
+      "quote_ids": [
+        "N12_Q1",
+        "N14_Q1",
+        "N16_Q1",
+        "A2_Q1",
+        "W09_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_08",
+      "gap_type": "method_limit",
+      "title": "「教育过度/技能适配」与「企业市场势力」双视角尚未耦合进自动化收入分配模型",
+      "description": "李静等（A3）发现过度教育作为“人力资本缓冲器”会削弱高技能互补效应，何小钢等（N05）则聚焦企业端市场势力；既有研究把劳动力供给侧技能错配与企业产品市场垄断割裂估计，遗漏了“高学历供给过剩强化企业买方势力”的交互渠道。",
+      "related_doc_ids": [
+        "A3",
+        "N05",
+        "N14"
+      ],
+      "quote_ids": [
+        "A3_Q1",
+        "N05_Q1",
+        "N14_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_09",
+      "gap_type": "conflict",
+      "title": "AI 究竟是「缩小女性工资/工时差距」还是「迫使女性回归传统家庭角色」的性别效应悖论",
+      "description": "李力行、莫怡青（A8）发现 AI 高暴露职业中女性工资与工时差距缩小；但候永康、王科斌（N08）利用 CGSS 得出完全相反的观念后果——AI 通过就业替代与收入挤压强化女性对“男主外、女主内”的认同；黄乾等（N36）亦警示机器人缩小性别收入差属“非良性缩小”。经济指标改善与家庭观念回潮间的传导断层极具挖掘价值。",
+      "related_doc_ids": [
+        "A8",
+        "N08",
+        "N36"
+      ],
+      "contrast_sides": {
+        "side_a_label": "缩小女性工资与工时差距（A8）",
+        "side_a_docs": [
+          "A8"
+        ],
+        "side_b_label": "强化传统性别观念 / 非良性缩小（N08、N36）",
+        "side_b_docs": [
+          "N08",
+          "N36"
+        ]
+      },
+      "quote_ids": [
+        "A8_Q1",
+        "N08_Q1",
+        "N36_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_10",
+      "gap_type": "timeliness_shift",
+      "title": "劳动者健康研究停留于「制造业体力减负红利」，遗漏生成式 AI 时代的「白领认知过载与焦虑」",
+      "description": "盛丹等（N29）与蔚金霞等（N38）均证实智能制造/工业机器人通过替代高危体力劳动显著改善健康与减少工伤；然而两文数据聚焦工业体力替代阶段，对大语言模型普及后知识型员工面临的算法监控、技能折旧焦虑与心理健康损耗完全空白。",
+      "related_doc_ids": [
+        "N29",
+        "N38",
+        "B4"
+      ],
+      "quote_ids": [
+        "N29_Q1",
+        "N38_Q1",
+        "B4_Q1"
+      ]
+    },
+    {
+      "gap_id": "GAP_11",
+      "gap_type": "mechanism_blackbox",
+      "title": "「经验价值上升（B4）」与「女性/育儿群体职业中断（N08/N36）」叠加形成的代际与性别双重挤压",
+      "description": "李小瑛等（B4）证实 AI 强化了隐性知识与连续工作经验的回报，而 N08、N36 指出育儿压力与非正规就业使女性更易中断经验积累。AI 时代“经验溢价抬升”是否成为放大母职惩罚（Motherhood Penalty）的新机制，尚未见实证检验。",
+      "related_doc_ids": [
+        "B4",
+        "N08",
+        "N36",
+        "A8"
+      ],
+      "quote_ids": [
+        "B4_Q1",
+        "N08_Q1",
+        "N36_Q1",
+        "A8_Q1"
+      ]
+    }
+  ],
+  "topicPool": [
+    {
+      "topic_id": "T01",
+      "linked_gap_ids": [
+        "GAP_01"
+      ],
+      "title_zh": "替代还是赋能？生成式 AI 冲击下企业内部“岗位分层”与薪资极化的微观证据",
+      "title_en": "Substitution or Augmentation? Micro-Evidence on Within-Firm Job Stratification and Wage Polarization under Generative AI",
+      "research_question": "生成式 AI 为何同时引发全市场岗位降薪与上市公司平均工资上升？拆解企业内部研发、行政与一线岗位的异质性薪酬重配。",
+      "empirical_design": {
+        "y_var": "企业-岗位大类（研发/管理/行政文书/客服）挂牌薪资对数及企业内 90/10 薪资分位比",
+        "x_measure": "基于大语言模型任务暴露度（区分自动化暴露 vs 增强暴露）× 2023年中文大模型商业化外生冲击",
+        "identification_strategy": "企业×年份×岗位三维面板连续双重差分（Continuous DID），结合历史 IT 基础设施构建 Shift-Share 工具变量（Bartik IV）",
+        "mechanisms": "检验“行政文书技能剥离降薪”与“研发/复杂决策岗位门槛抬升”两条并存通道的净抵消效应",
+        "heterogeneity": "按企业规模（上市公司 vs 非上市中小企业）、所有制（国企 vs 民企）及地区数字基础设施分组检验"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "中国上市公司年报文本",
+          "CSMAR员工结构与薪酬数据",
+          "公开在线招聘平台岗位抽样数据"
+        ],
+        "endogeneity_and_review_risks": "审稿人常质疑企业主动采纳 AI 存在自选择偏误，以及挂牌薪资与实际发放薪酬存在口径偏差。",
+        "mitigation_plan": "采用 2023 年大模型开源/商业化作为外生时间冲击，结合职业级任务暴露度构建外生处理强度，并用上市公司实际人均薪酬（CSMAR）做交叉稳健性验证。"
+      },
+      "tags": [
+        "DID",
+        "IV",
+        "上市公司年报",
+        "在线招聘数据",
+        "薪资",
+        "技能溢价"
+      ],
+      "quote_ids": [
+        "A1_Q1",
+        "B2_Q1",
+        "N26_Q1",
+        "N26_Q2"
+      ]
+    },
+    {
+      "topic_id": "T02",
+      "linked_gap_ids": [
+        "GAP_01"
+      ],
+      "title_zh": "大语言模型冲击、招聘门槛跃升与青年劳动者“隐性就业挤出”研究",
+      "title_en": "Large Language Model Shocks, Rising Hiring Thresholds, and Hidden Crowding-Out of Early-Career Workers",
+      "research_question": "企业在大模型时代抬高学历与经验门槛，是否通过“筛选升级（Upskilling）”将低年限本科生隐性挤出高薪白领岗位？",
+      "empirical_design": {
+        "y_var": "岗位要求“应届/1–3年经验”占比、学历门槛指数及对应起薪溢价",
+        "x_measure": "职业级中文 LLM 自动化暴露指数 × 中文主流大模型发布冲击（2023Q2）",
+        "identification_strategy": "事件研究法（Event Study，验证事前平行趋势）+ 城市-行业-职业固定效应连续 DID",
+        "mechanisms": "检验企业用 AI 替代初级编码/文案任务后对“独立判断与隐性经验”需求的边际上升",
+        "heterogeneity": "区分 985/211 vs 普通高校偏好词频、一线城市 vs 二三线城市及高/低软技能岗位"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "在线招聘平台公开岗位文本",
+          "教育部高校毕业生规模统计年鉴",
+          "国家统计局城市面板"
+        ],
+        "endogeneity_and_review_risks": "需排除 2023–2025 年宏观经济周期波动与高校毕业生供给扩张带来的同期混淆冲击。",
+        "mitigation_plan": "在回归中控制“城市×季度”和“行业×季度”高维固定效应，严格比较同一城市、同一行业内高暴露与低暴露职业的相对分化。"
+      },
+      "tags": [
+        "DID",
+        "任务暴露指数测度",
+        "在线招聘数据",
+        "青年就业",
+        "技能溢价"
+      ],
+      "quote_ids": [
+        "A1_Q2",
+        "B2_Q1",
+        "W01_Q1"
+      ]
+    },
+    {
+      "topic_id": "T03",
+      "linked_gap_ids": [
+        "GAP_01"
+      ],
+      "title_zh": "机器学习与大语言模型对技能溢价的代际异质性冲击：来自中国 A 股的再检验",
+      "title_en": "Generational Divergence in Skill Premia: Machine Learning vs. Large Language Models in Chinese Listed Firms",
+      "research_question": "相比传统机器学习扩大技能溢价，2023 年后的大语言模型究竟是继续扩大还是边际压缩了企业内部高低技能工资差距？",
+      "empirical_design": {
+        "y_var": "企业本科及以上高技能员工占比变动与高/低学历人均薪酬比",
+        "x_measure": "基于年报与专利文本独立测度企业“传统 ML 强度”与“生成式 AI/LLM 部署强度”",
+        "identification_strategy": "多期交错 DID + 倾向得分匹配（PSM-DID）+ 工具变量（省级算力枢纽/大模型备案数）",
+        "mechanisms": "比较传统 ML 的“高技能互补通道”与 LLM 的“中级认知任务平滑通道”",
+        "heterogeneity": "按行业知识密集度、企业数字底座成熟度与地区市场化指数分组"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR上市公司财务与员工结构库",
+          "巨潮资讯网A股年报全文",
+          "网信办生成式AI服务备案公开清单"
+        ],
+        "endogeneity_and_review_risks": "年报中“大模型”词频可能存在策略性蹭热点（Cheap Talk）导致的测量误差。",
+        "mitigation_plan": "结合网信办官方备案清单、AI 相关招聘岗位占比与研发资本化投入三重交叉验证企业真实部署深度。"
+      },
+      "tags": [
+        "DID",
+        "IV",
+        "面板FE",
+        "上市公司年报",
+        "技能溢价"
+      ],
+      "quote_ids": [
+        "N09_Q1",
+        "N26_Q1",
+        "B2_Q1"
+      ]
+    },
+    {
+      "topic_id": "T04",
+      "linked_gap_ids": [
+        "GAP_01"
+      ],
+      "title_zh": "行政文书岗位的“隐形塌方”：生成式 AI 对企业非生产性管理费用的结构重塑",
+      "title_en": "Silent Erosion of Clerical Work: How Generative AI Reshapes Corporate Administrative Staffing and Wage Structure",
+      "research_question": "企业 AI 应用在提高研发人员待遇的同时，如何导致行政与财务文书岗位数量与议价能力双降？",
+      "empirical_design": {
+        "y_var": "企业行政/财务人员占比、管理费用中职工薪酬占比及行政岗相对薪资",
+        "x_measure": "企业生成式 AI 应用指数（年报 + 招标采购数据）",
+        "identification_strategy": "双向固定效应面板模型 + 行业级 LLM 文书暴露度 Bartik IV",
+        "mechanisms": "人机协同下的流程标准化与审批层级扁平化",
+        "heterogeneity": "国有企业（编制定员刚性）vs 民营企业（用工弹性高）对比"
+      },
+      "feasibility_assessment": {
+        "rating": "中",
+        "suggested_public_data": [
+          "CSMAR员工专业构成数据",
+          "中国政府采购与企业公开招标网"
+        ],
+        "endogeneity_and_review_risks": "上市公司年报对行政人员与综合管理人员的统计口径存在跨企业不一致。",
+        "mitigation_plan": "采用企业内前后差分（企业固定效应）消除恒定口径差异，并剔除会计准则或部门分类变更年份。"
+      },
+      "tags": [
+        "面板FE",
+        "IV",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "N26_Q2",
+        "A1_Q1"
+      ]
+    },
+    {
+      "topic_id": "T05",
+      "linked_gap_ids": [
+        "GAP_02"
+      ],
+      "title_zh": "劳动保护制度与企业组织弹性：为何生成式 AI 在不同地区呈现迥异的青年就业冲击？",
+      "title_en": "Labor Market Institutions and Organizational Flexibility: Explaining Regional Divergence in GenAI's Youth Employment Shock",
+      "research_question": "借鉴中美与丹麦的跨国差异，检验中国省际劳动保护强度与国企占比如何调节生成式 AI 对青年初职群体的替代速度？",
+      "empirical_design": {
+        "y_var": "城市-年龄组（20–25岁 vs 35–45岁）就业率、失业时长与入职工资",
+        "x_measure": "城市职业结构加权生成式 AI 暴露度 × 劳动保护强度/工会覆盖率/国企就业占比",
+        "identification_strategy": "三重差分（DDD：高暴露职业 × 冲击前后 × 高/低制度刚性地区）",
+        "mechanisms": "解雇成本、在职再培训投入与企业内部岗位调剂机制",
+        "heterogeneity": "体制内/国企 vs 民营互联网/外企；正规合同工 vs 灵活用工群体"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CFPS中国家庭追踪调查",
+          "中国统计年鉴与各省劳动争议仲裁统计",
+          "ILO/O*NET职业任务暴露 crosswalk"
+        ],
+        "endogeneity_and_review_risks": "劳动保护强的地区往往经济更发达、AI 渗透率更高，易混淆制度调节与经济水平效应。",
+        "mitigation_plan": "同时引入人均 GDP、互联网普及率与暴露度的交互项作为竞争性控制变量，并以《劳动合同法》执法强度历史指标做稳健性检验。"
+      },
+      "tags": [
+        "DID",
+        "CFPS/CHIP微观调查",
+        "城市面板",
+        "青年就业",
+        "任务暴露指数测度"
+      ],
+      "quote_ids": [
+        "W01_Q1",
+        "W03_Q1",
+        "A1_Q2"
+      ]
+    },
+    {
+      "topic_id": "T06",
+      "linked_gap_ids": [
+        "GAP_02"
+      ],
+      "title_zh": "“暗流”何时破冰？企业级 AI 治理与组织流程重构对劳动力调整的滞后效应研究",
+      "title_en": "When Do Still Waters Break? Enterprise AI Governance, Workflow Reorganization, and Lagged Labor Adjustments",
+      "research_question": "个人自发使用大模型与企业正式重构业务流程对员工绩效和岗位缩减的动态时滞究竟相差多久？",
+      "empirical_design": {
+        "y_var": "企业季度人均产值、雇员增速及新设 AI 协同岗位占比",
+        "x_measure": "企业正式出台 AI 培训/工具采购制度的精准季度节点（区别于个人零散使用）",
+        "identification_strategy": "多期交错 DID（Callaway & Sant'Anna 异质性处理效应稳健估计量）",
+        "mechanisms": "工作流标准化、团队协作成本下降与互补型资本投资延迟",
+        "heterogeneity": "数字化基础良好企业 vs 传统组织层级繁复企业"
+      },
+      "feasibility_assessment": {
+        "rating": "中",
+        "suggested_public_data": [
+          "A股上市公司季度财报与公告",
+          "企查查/招标平台AI采购记录"
+        ],
+        "endogeneity_and_review_risks": "企业正式落地 AI 的具体季度时间点观测存在噪声与遗漏。",
+        "mitigation_plan": "采用多源信号（公告+采购+高管访谈+大模型API招采）交叉锚定首期年份，并做事件前 4 期动态趋势检验。"
+      },
+      "tags": [
+        "DID",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "W03_Q1",
+        "W01_Q1"
+      ]
+    },
+    {
+      "topic_id": "T07",
+      "linked_gap_ids": [
+        "GAP_02"
+      ],
+      "title_zh": "自动化用途还是增强用途？区分两类生成式 AI 采纳对大学生初职匹配的差异化效应",
+      "title_en": "Automation vs. Augmentation: Differential Effects of Generative AI Use Cases on College Graduates' First-Job Matching",
+      "research_question": "中国劳动力市场是否复现了 Brynjolfsson 等（2026）的“仅自动化用途替代青年、增强用途无负效应”规律？",
+      "empirical_design": {
+        "y_var": "不同专业对应职业的应届生招聘量、起薪及专业对口匹配度",
+        "x_measure": "基于招聘 JD 文本分类构建职业级「AI 自动化替代指数」与「AI 人机增强指数」",
+        "identification_strategy": "双向固定效应 + 连续处理 DID（同时纳入自动化与增强两类暴露指标竞合回归）",
+        "mechanisms": "书本编码化知识折旧 vs 复杂情境协作技能溢价",
+        "heterogeneity": "文科/商科/计算机/工科不同学科专业对应职业组对比"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "公开高校就业质量年度报告",
+          "在线招聘 JD 公开语料",
+          "ILO WP140 任务分类映射表"
+        ],
+        "endogeneity_and_review_risks": "招聘 JD 中“自动化”与“增强”关键词划分易受主观词典偏差影响。",
+        "mitigation_plan": "采用大模型+人工双盲抽检校验任务分类，并直接引入 Anthropic/ILO 公开指数作跨口径稳健性替换。"
+      },
+      "tags": [
+        "DID",
+        "任务暴露指数测度",
+        "在线招聘数据",
+        "青年就业"
+      ],
+      "quote_ids": [
+        "W01_Q1",
+        "A1_Q2",
+        "W03_Q1"
+      ]
+    },
+    {
+      "topic_id": "T08",
+      "linked_gap_ids": [
+        "GAP_03"
+      ],
+      "title_zh": "数字鸿沟校正后的中国城市生成式 AI 真实暴露指数构建及就业分化评估",
+      "title_en": "Digital-Divide-Adjusted GenAI Occupational Exposure in China: Construction and Regional Employment Divergence",
+      "research_question": "直接套用美国/ILO 暴露指数是否严重高估中国中西部城市的 AI 就业风险？构建融合区域数字基建与智能水平的校正暴露指数。",
+      "empirical_design": {
+        "y_var": "城市层面就业结构变化、服务业岗位增速与城乡工资差距",
+        "x_measure": "将 ILO WP140 职业任务分数按中国各城市企业宽带/云服务渗透率与多维智能水平加权修正",
+        "identification_strategy": "新指数构建与有效性检验（对比未校正指数的预测力 R²）+ 城市面板固定效应与 IV 回归",
+        "mechanisms": "“同职业名、不同数字化任务执行方式”导致的真实技术可及性鸿沟",
+        "heterogeneity": "东/中/西部地区、一二线数字枢纽城市 vs 三四线资源型城市"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "中国城市统计年鉴",
+          "ILO WP140 公开职业暴露数据集",
+          "全国人口普查分地区职业构成表"
+        ],
+        "endogeneity_and_review_risks": "复合指标可能因权重设定带有任意性而遭审稿人质疑。",
+        "mitigation_plan": "采用主成分分析（PCA）、熵权法与 World Bank（W09）微观任务调整权重三种方法并行构造并汇报全口径稳健性。"
+      },
+      "tags": [
+        "任务暴露指数测度",
+        "面板FE",
+        "城市面板"
+      ],
+      "quote_ids": [
+        "W09_Q1",
+        "W10_Q1",
+        "A2_Q1"
+      ]
+    },
+    {
+      "topic_id": "T09",
+      "linked_gap_ids": [
+        "GAP_03"
+      ],
+      "title_zh": "从“应用数量”到“智能水平”：多维 AI 能力演进不平衡对职业任务工资回报的动态重塑",
+      "title_en": "From Quantity to Intelligence: How Asymmetric Multi-Dimensional AI Progress Reshapes Occupational Wage Returns",
+      "research_question": "语言推理、代码生成与视觉感知等不同维度 AI 基准能力跃升，如何分别驱动对应任务密集型职业的薪资分化？",
+      "empirical_design": {
+        "y_var": "细分职业年度平均工资与雇佣人数变化",
+        "x_measure": "融合李晓宇等（A2）基准测试智能水平 × 职业多维任务权重（语言/推理/视觉/精细操作）",
+        "identification_strategy": "职业-年份动态面板模型 + 外部国际大模型基准突破（外生技术前沿）作工具变量",
+        "mechanisms": "任务边际成本下降幅度差异（Hulten 定理框架检验）",
+        "heterogeneity": "高认知常规任务 vs 高认知非常规任务 vs 体力服务任务"
+      },
+      "feasibility_assessment": {
+        "rating": "中",
+        "suggested_public_data": [
+          "Epoch AI / HuggingFace 公开基准能力时序库",
+          "O*NET/中国职业大典任务映射",
+          "CFPS/CHFS 职业工资微观数据"
+        ],
+        "endogeneity_and_review_risks": "国际 AI 基准得分向国内产业落地存在时间滞后与政策合规壁垒。",
+        "mitigation_plan": "引入 1–2 期滞后项及国内开源大模型（Qwen/DeepSeek 等）中文基准榜单（C-Eval/CMMLU）替代检验。"
+      },
+      "tags": [
+        "任务暴露指数测度",
+        "IV",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "A2_Q1",
+        "W06_Q1",
+        "W10_Q1"
+      ]
+    },
+    {
+      "topic_id": "T10",
+      "linked_gap_ids": [
+        "GAP_03"
+      ],
+      "title_zh": "中国职业任务的本土化重估：基于大样本从业者调查校验国际 GenAI 暴露指数的测量偏误",
+      "title_en": "Localizing Occupational Tasks in China: Validating Global GenAI Exposure Indices Against Domestic Worker Task Reality",
+      "research_question": "以波兰/欧美任务分类构建的 ILO 暴露指数用于中国职业时，测量偏误集中在哪些行业，对因果系数估计产生多大衰减？",
+      "empirical_design": {
+        "y_var": "回归系数的测量误差衰减幅度与高危职业识别重合率",
+        "x_measure": "基于中国招聘 JD 真实任务抽取构建的本土暴露指数 vs ILO WP140 原始指数",
+        "identification_strategy": "经典测量误差校正对比（工具变量互作验证）+ 行业结构敏感性分解",
+        "mechanisms": "制度性文书流程、线下关系协调比重带来的本土任务结构偏移",
+        "heterogeneity": "公共服务/医疗教育 vs 金融/互联网行业对比"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "ILO WP140 公开数据",
+          "中华人民共和国职业分类大典",
+          "公开招聘岗位职责文本"
+        ],
+        "endogeneity_and_review_risks": "职业分类体系（ISCO-08 与中国国标 GB/T 6565）映射存在多对多歧义。",
+        "mitigation_plan": "公开透明发布双向映射表（Crosswalk），并对一对多映射职业做加权与剔除稳健性检验。"
+      },
+      "tags": [
+        "任务暴露指数测度",
+        "IV",
+        "在线招聘数据"
+      ],
+      "quote_ids": [
+        "W10_Q1",
+        "W09_Q1"
+      ]
+    },
+    {
+      "topic_id": "T11",
+      "linked_gap_ids": [
+        "GAP_04"
+      ],
+      "title_zh": "公共数据开放平台上线如何放大或缓冲生成式 AI 的企业就业与技能结构效应？",
+      "title_en": "Public Data Openness and the Labor Market Effects of Generative AI: Evidence from Municipal Open Data Platforms in China",
+      "research_question": "城市公共数据开放作为外生数据要素供给冲击，如何与生成式 AI 协同影响企业雇佣规模与劳动技能溢价？",
+      "empirical_design": {
+        "y_var": "企业总雇佣增速、高技能研发人员占比及劳动技能溢价",
+        "x_measure": "地级市公共数据开放平台上线（多期交错外生政策）× 行业生成式 AI 暴露度",
+        "identification_strategy": "多期交错三重差分（Staggered DDD，含 Goodman-Bacon 分解与异质性稳健估计）",
+        "mechanisms": "降低企业 AI 训练与微调的数据获取边际成本，加速产出扩张效应（规模效应）对冲替代效应",
+        "heterogeneity": "数据要素密集型行业 vs 传统行业；中小企业 vs 大型企业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "复旦大学《中国地方公共数据开放利用报告》平台上线名单",
+          "CSMAR上市公司数据",
+          "国家统计局城市面板"
+        ],
+        "endogeneity_and_review_risks": "经济发达城市更早上线公共数据开放平台，存在政策内生性。",
+        "mitigation_plan": "采用事前事件研究平行趋势检验、控制省级×年份固定效应，并以“国家大数据综合试验区”做替代准自然实验。"
+      },
+      "tags": [
+        "DID",
+        "上市公司年报",
+        "城市面板",
+        "技能溢价"
+      ],
+      "quote_ids": [
+        "N07_Q1",
+        "N09_Q1"
+      ]
+    },
+    {
+      "topic_id": "T12",
+      "linked_gap_ids": [
+        "GAP_04"
+      ],
+      "title_zh": "数据资产入表新规与企业生成式 AI 人才结构转型：一项准自然实验研究",
+      "title_en": "Data Asset Recognition Policy and Corporate AI Talent Restructuring: A Quasi-Natural Experiment",
+      "research_question": "2024 年《企业数据资源相关会计处理暂行规定》实施后，数据资产确权如何激励企业增聘 AI 协同与数据治理岗位？",
+      "empirical_design": {
+        "y_var": "企业数据治理/AI 应用新岗位招聘占比及人均劳动生产率",
+        "x_measure": "2024 年数据资产入表新规 × 企业事前数据密集度",
+        "identification_strategy": "连续处理 DID + 机制检验（融资约束缓解与数据要素确权激励）",
+        "mechanisms": "检验李晓龙等（N07）“数据确权提升稳态福利与互补需求”理论命题的微观实证对应",
+        "heterogeneity": "首批披露数据资产入表企业 vs 未入表同行；软件信息业 vs 传统制造业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "A股2024–2026年报数据资产披露明细",
+          "CSMAR数据库",
+          "公开招聘数据"
+        ],
+        "endogeneity_and_review_risks": "新规实施时间较短，样本后置期仅有 2–3 年，长期效应尚未完全显现。",
+        "mitigation_plan": "采用季度高频财务与招聘数据增强检验功效，并明确界定为“短期人力资本配置响应”。"
+      },
+      "tags": [
+        "DID",
+        "上市公司年报",
+        "在线招聘数据"
+      ],
+      "quote_ids": [
+        "N07_Q1",
+        "N03_Q1"
+      ]
+    },
+    {
+      "topic_id": "T13",
+      "linked_gap_ids": [
+        "GAP_05"
+      ],
+      "title_zh": "小微企业是否迎来“AI 平权红利”？生成式 AI 对中小微与头部企业岗位需求的差异化影响",
+      "title_en": "An AI Equalizer for Small Firms? Differential Labor Demand Effects of Generative AI Across Firm Sizes",
+      "research_question": "低成本开源大模型是否帮助中小微企业替代昂贵专业外包、反而缩小了与头部上市公司的生产率与用工差距？",
+      "empirical_design": {
+        "y_var": "中小微企业专业技术/运营岗位发布量及薪资带宽",
+        "x_measure": "职业 GenAI 暴露度 × 企业规模分层（50人以下 / 50–500人 / 500人以上）× 开源大模型低成本普及节点",
+        "identification_strategy": "三重差分模型（DDD）+ 城市-行业固定效应",
+        "mechanisms": "对比“头部企业资本替代降编”与“小微企业能力补齐扩招”两条相反路径",
+        "heterogeneity": "服务业小微企业 vs 制造业小微企业；高数字素养地区 vs 低数字素养地区"
+      },
+      "feasibility_assessment": {
+        "rating": "中",
+        "suggested_public_data": [
+          "公开招聘平台全规模企业抽样数据",
+          "中国小微企业调查（CMES）",
+          "工商企业注册公开统计"
+        ],
+        "endogeneity_and_review_risks": "中小微企业财务数据难以像上市公司一样公开获取，难以直接测算真实利润与产值。",
+        "mitigation_plan": "聚焦招聘端岗位结构、企业存续率（工商注销/新设数据）及 CMES 微观问卷作为代理产出变量。"
+      },
+      "tags": [
+        "DID",
+        "在线招聘数据"
+      ],
+      "quote_ids": [
+        "B2_Q1",
+        "N03_Q1",
+        "A1_Q1"
+      ]
+    },
+    {
+      "topic_id": "T14",
+      "linked_gap_ids": [
+        "GAP_05"
+      ],
+      "title_zh": "超出软件工程：生成式 AI 在法律、财税与咨询等知识密集型服务业的效率与替代边界",
+      "title_en": "Beyond Software Engineering: Efficiency and Substitution Boundaries of Generative AI in Legal, Accounting, and Consulting Services",
+      "research_question": "在非编程类专业服务业（法律、审计、咨询）中，隐性知识与合规责任如何界定生成式 AI 的替代边界？",
+      "empirical_design": {
+        "y_var": "初级助理岗位招聘占比、资深合伙人/经理与初级岗薪资比",
+        "x_measure": "专业服务细分任务可验证性/合规追责强度 × 大模型冲击",
+        "identification_strategy": "跨行业对比连续 DID（以软件工程为参照组，比较法律/财税/设计/咨询）",
+        "mechanisms": "验证马晔风等（N03）提出的“隐性知识与复杂合规逻辑制约”在多专业行业的普适性",
+        "heterogeneity": "标准化程度高的基础审计/翻译 vs 强客户关系与合规担责的诉讼/战略咨询"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "在线招聘平台专业服务业历史数据",
+          "中国注册会计师/律师协会年度公开统计"
+        ],
+        "endogeneity_and_review_risks": "不同专业服务业在 2023–2025 年受资本市场 IPO 节奏变化影响较大。",
+        "mitigation_plan": "控制行业季度景气指数与企业营收规模，并在同一行业内部对比高/低 AI 暴露子岗位。"
+      },
+      "tags": [
+        "DID",
+        "在线招聘数据"
+      ],
+      "quote_ids": [
+        "N03_Q1",
+        "N26_Q2",
+        "A1_Q1"
+      ]
+    },
+    {
+      "topic_id": "T15",
+      "linked_gap_ids": [
+        "GAP_06"
+      ],
+      "title_zh": "产品市场垄断还是内部规模分化？分解人工智能影响中国企业劳动收入份额的竞合机制",
+      "title_en": "Market Power vs. Reallocation: Decomposing the Competing Channels Through Which AI Affects China's Labor Income Share",
+      "research_question": "在统一 Melitz-OP 分解框架下，企业市场势力（加成率）与市场份额向头部企业再配置各自解释了 AI 拉低劳动收入份额的多大比例？",
+      "empirical_design": {
+        "y_var": "行业加权劳动收入份额（拆分为企业内平均效应与规模协方差再配置效应）",
+        "x_measure": "企业级 AI 技术指标（BERT 年报测度 + AI 发明专利）",
+        "identification_strategy": "OP 静态与动态协方差分解 + 企业加成率（DLW 方法）两步法机制定量分解 + 面板 IV",
+        "mechanisms": "精确比较何小钢等（N05）“加成率上升”与易苗/于泽（N12/N16）“规模再配置”的贡献占比",
+        "heterogeneity": "前沿 AI 领军企业 vs 一般跟随采用企业；高集中度垄断行业 vs 充分竞争行业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR上市公司财务数据库",
+          "国家知识产权局AI专利公开分类数据",
+          "全国税收调查公开汇总口径"
+        ],
+        "endogeneity_and_review_risks": "DLW 方法估算企业加成率对生产函数形式与可变要素选择敏感。",
+        "mitigation_plan": "同时采用会计法加成率、勒纳指数与超对数生产函数（Translog）估算结果做全套稳健性交叉汇报。"
+      },
+      "tags": [
+        "面板FE",
+        "IV",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "N05_Q1",
+        "N12_Q1",
+        "N16_Q1",
+        "W07_Q1"
+      ]
+    },
+    {
+      "topic_id": "T16",
+      "linked_gap_ids": [
+        "GAP_06"
+      ],
+      "title_zh": "反垄断执法强化能否对冲 AI 引发的劳动收入份额下降？来自平台经济监管的准自然实验",
+      "title_en": "Can Antitrust Enforcement Offset AI-Driven Labor Share Decline? Evidence from Platform Antitrust Regulation",
+      "research_question": "遏制头部企业的算法市场势力是否能够阻断 AI 压低劳动收入份额的传导通道？",
+      "empirical_design": {
+        "y_var": "企业劳动收入份额与企业加成率",
+        "x_measure": "2021 年反垄断强化执法与《反垄断法》修订 × 行业 AI 集中度",
+        "identification_strategy": "准自然实验 DID + 中介机制检验（验证加成率压缩后的劳动份额回升）",
+        "mechanisms": "检验 Acemoglu（W07）与何小钢（N05）制度治理假说：限制垄断租金如何改善要素分配",
+        "heterogeneity": "数字平台与高集中度科技行业 vs 竞争性传统制造行业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "市场监管总局反垄断公开处罚案例库",
+          "CSMAR上市公司数据"
+        ],
+        "endogeneity_and_review_risks": "监管期叠加宏观周期调整，易把行业景气度下行误归因于反垄断效应。",
+        "mitigation_plan": "构造同行业未涉垄断特征的对照组并引入企业营收增速与行业景气度控制变量。"
+      },
+      "tags": [
+        "DID",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "N05_Q1",
+        "N16_Q1",
+        "W07_Q1"
+      ]
+    },
+    {
+      "topic_id": "T17",
+      "linked_gap_ids": [
+        "GAP_07"
+      ],
+      "title_zh": "从工业机器人到生成式 AI：两代智能技术冲击下中国劳动者收入极化与社保缓冲机制重检",
+      "title_en": "From Industrial Robots to Generative AI: Re-Examining Wage Polarization and Social Insurance Buffers in China",
+      "research_question": "在工业机器人时代有效缓冲蓝领工资下滑的失业保险与户籍改革，面对生成式 AI 对城镇白领与灵活就业者的冲击是否依然有效？",
+      "empirical_design": {
+        "y_var": "个体年工资性收入、非农就业状态及岗位跨部门流动",
+        "x_measure": "同一套微观面板中并行构建「城市工业机器人渗透度」与「职业生成式 AI 暴露度」",
+        "identification_strategy": "微观面板双向固定效应 + Bartik 工具变量 + 社会保险（失业/医疗/养老）交互项调节",
+        "mechanisms": "对比制造业蓝领替代与服务业白领替代下，失业保险与技能培训补贴的差异化缓冲效率",
+        "heterogeneity": "本地城镇户籍 vs 流动人口；高/低户籍门槛城市对比"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CFPS中国家庭追踪调查（多期追踪至最新）",
+          "IFR工业机器人数据",
+          "ILO WP140 职业暴露数据"
+        ],
+        "endogeneity_and_review_risks": "个人是否参保存在逆向选择内生性。",
+        "mitigation_plan": "采用地区层面社保制度覆盖率/缴费门槛政策外生变化代替个体参保虚拟变量作为调节项。"
+      },
+      "tags": [
+        "IV",
+        "面板FE",
+        "CFPS/CHIP微观调查",
+        "任务暴露指数测度"
+      ],
+      "quote_ids": [
+        "N14_Q1",
+        "W09_Q1",
+        "A2_Q1"
+      ]
+    },
+    {
+      "topic_id": "T18",
+      "linked_gap_ids": [
+        "GAP_07"
+      ],
+      "title_zh": "2016–2026 年中国服务业与制造业劳动收入份额分化：生成式 AI 是否令结构效应再度转负？",
+      "title_en": "Divergent Labor Shares in Manufacturing and Services (2016–2026): Has Generative AI Turned Reallocation Negative Again?",
+      "research_question": "延续于泽等（N16）1998–2015 年的研究，考察近十年 AI 时代制造业与现代服务业劳动收入份额的结构效应演变。",
+      "empirical_design": {
+        "y_var": "行业劳动收入份额的均值效应与协方差结构效应分解值",
+        "x_measure": "行业前沿 AI 资本密度 vs 通用数字化普及率",
+        "identification_strategy": "行业-企业面板均值-协方差动态分解 + 多期固定效应回归",
+        "mechanisms": "检验生成式 AI 作为新一轮“前沿技术”是否重新驱动市场份额向超级明星企业集中",
+        "heterogeneity": "现代信息金融服务业 vs 装备制造业 vs 劳动密集型服务业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR全行业上市公司面板（2015–2025）",
+          "中国投入产出表与统计年鉴"
+        ],
+        "endogeneity_and_review_risks": "上市公司样本难以完全代表全社会小微企业，可能导致协方差分解偏向头部。",
+        "mitigation_plan": "结合国家统计局宏观资金流量表/投入产出表劳动报酬占比做行业宏观口径交叉印证。"
+      },
+      "tags": [
+        "面板FE",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "N16_Q1",
+        "N12_Q1",
+        "A2_Q1"
+      ]
+    },
+    {
+      "topic_id": "T19",
+      "linked_gap_ids": [
+        "GAP_08"
+      ],
+      "title_zh": "高学历供给过剩、企业买方势力与智能化时代的劳动收入份额演变",
+      "title_en": "Over-Education, Monopsony Power, and Labor Income Share in the Era of Intelligent Transformation",
+      "research_question": "过度教育引致的“学历信号失灵”是否增强了智能化企业在本地劳动力市场的买方垄断势力，从而进一步压低劳动报酬占比？",
+      "empirical_design": {
+        "y_var": "企业劳动收入份额与企业劳动力市场买方势力（工资加成/Markdown）",
+        "x_measure": "企业智能化水平 × 城市高校毕业生过度教育率",
+        "identification_strategy": "企业-城市面板固定效应 + 高校扩招/地区专业结构历史工具变量（IV）",
+        "mechanisms": "打通李静等（A3）供给侧技能冗余与何小钢等（N05）企业势力两大文献分支",
+        "heterogeneity": "高技能密集度行业 vs 低技能制造业；省会高校密集城市 vs 非省会城市"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR上市公司数据",
+          "CFPS/CLDS 教育匹配数据",
+          "中国城市统计年鉴高校在校生数"
+        ],
+        "endogeneity_and_review_risks": "企业选址与城市高校资源分布高度相关，存在内生性集聚偏差。",
+        "mitigation_plan": "采用 1999 年高校扩招前地区高校存量与全国年度扩招趋势构造 Shift-Share 工具变量。"
+      },
+      "tags": [
+        "IV",
+        "面板FE",
+        "上市公司年报",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "A3_Q1",
+        "N05_Q1"
+      ]
+    },
+    {
+      "topic_id": "T20",
+      "linked_gap_ids": [
+        "GAP_08"
+      ],
+      "title_zh": "职业教育与精准技能适配能否破解智能化转型的“劳动份额下滑困局”？",
+      "title_en": "Can Vocational Training and Skill Matching Break the Labor Share Decline under Intelligent Transformation?",
+      "research_question": "相比泛化本科学历扩张，产教融合与精准职业技能培训如何提升劳动者在智能化企业中的议价能力？",
+      "empirical_design": {
+        "y_var": "企业技能型员工工资增速与劳动收入份额",
+        "x_measure": "国家产教融合试点城市政策（外生冲击）× 企业智能化转型强度",
+        "identification_strategy": "多期交错 DID + 机制检验（在职培训支出与人机适配度）",
+        "mechanisms": "破解过度教育带来的技能冗余陷阱，激活高技能互补红利",
+        "heterogeneity": "先进制造企业 vs 传统代工企业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "国家发改委产教融合试点城市公开名单",
+          "CSMAR上市公司数据库"
+        ],
+        "endogeneity_and_review_risks": "试点城市往往工业基础较好，需排除趋势差异。",
+        "mitigation_plan": "执行 PSM 匹配对照组 + 事前多期动态事件研究检验 + 安慰剂随机抽样检验。"
+      },
+      "tags": [
+        "DID",
+        "城市面板",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "A3_Q1",
+        "N05_Q1",
+        "N14_Q1"
+      ]
+    },
+    {
+      "topic_id": "T21",
+      "linked_gap_ids": [
+        "GAP_09"
+      ],
+      "title_zh": "“职场缩差”与“家庭回潮”为何并存？人工智能冲击下女性就业质量与性别观念分化的微观机制",
+      "title_en": "Narrowing Wage Gaps Yet Resurgent Traditional Norms? Micro-Mechanisms of Women's Employment Quality and Gender Attitudes under AI",
+      "research_question": "为何 A8 发现 AI 高暴露职业中女性工资差距缩小，而 N08 却发现 AI 强化了“男主外、女主内”观念？检验“正规高技能受益 vs 非正规边缘群体挤出”的双轨分化。",
+      "empirical_design": {
+        "y_var": "女性个体小时工资、正规就业概率与传统性别角色观念认同得分",
+        "x_measure": "地区/职业 AI 暴露度（区分自动化替代 vs 认知增强）",
+        "identification_strategy": "个体微观面板固定效应 + 行业暴露度 Bartik IV + 分层样本（正规白领 vs 非正规/育儿群体）机制对比",
+        "mechanisms": "检验“正规高学历女性受益缩差”与“非正规/育儿女性遭遇就业挤压退守家庭”的群体背离，验证 N36 的“非良性缩小”假说",
+        "heterogeneity": "城乡户籍、有无 0–6 岁幼童及地区普惠托育服务供给密度"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CGSS中国综合社会调查",
+          "CFPS中国家庭追踪调查",
+          "卫健委公开普惠托育机构城市统计"
+        ],
+        "endogeneity_and_review_risks": "性别观念为态度量表变量，可能受同期社会文化思潮与代际更替干扰。",
+        "mitigation_plan": "控制出生队列固定效应、省份×调查年份固定效应，并在 CFPS 追踪样本中检验同个体的观念与就业联动变化。"
+      },
+      "tags": [
+        "面板FE",
+        "IV",
+        "CFPS/CHIP微观调查",
+        "任务暴露指数测度"
+      ],
+      "quote_ids": [
+        "A8_Q1",
+        "N08_Q1",
+        "N36_Q1"
+      ]
+    },
+    {
+      "topic_id": "T22",
+      "linked_gap_ids": [
+        "GAP_09"
+      ],
+      "title_zh": "普惠托育服务供给与女性社交技能投资：缓解 AI 时代性别观念回潮的制度调节检验",
+      "title_en": "Childcare Provision and Social Skill Investment: Institutional Buffers Against Gender Norm Backlash in the AI Era",
+      "research_question": "托育服务可及性与社交技能禀赋能否阻断 AI 技术冲击向传统家庭分工的负面传导？",
+      "empirical_design": {
+        "y_var": "已婚育龄女性劳动参与率、职业晋升与家务时间占比",
+        "x_measure": "职业 AI 暴露度 × 地方托育补贴/机构密度政策冲击",
+        "identification_strategy": "三重差分（DDD）+ 个人沟通/表达社交技能调节效应检验",
+        "mechanisms": "缓解家庭照料约束并放大女性在人机协同中的社交技能比较优势（呼应 N36）",
+        "heterogeneity": "一孩 vs 二孩/多孩家庭；高学历 vs 中低学历母亲"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CFPS/CLDS微观家户调查",
+          "各省市“十四五”普惠托育补贴政策公开文本"
+        ],
+        "endogeneity_and_review_risks": "托育政策试点与地方财政实力相关。",
+        "mitigation_plan": "控制城市人均财政支出与女性历史劳动参与率，采用边界断点或邻近城市配对做稳健性检验。"
+      },
+      "tags": [
+        "DID",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "N08_Q1",
+        "N36_Q1",
+        "A8_Q1"
+      ]
+    },
+    {
+      "topic_id": "T23",
+      "linked_gap_ids": [
+        "GAP_10"
+      ],
+      "title_zh": "从“体力减负”到“认知过载”：生成式 AI 暴露度对知识型劳动者心理健康与职业倦怠的实证研究",
+      "title_en": "From Physical Relief to Cognitive Overload? Generative AI Exposure, Mental Health, and Burnout Among Knowledge Workers",
+      "research_question": "不同于工业机器人改善蓝领生理健康（N29/N38），生成式 AI 对高暴露白领究竟是减压还是引发技能折旧焦虑与心理损耗？",
+      "empirical_design": {
+        "y_var": "个体抑郁量表得分（CES-D）、睡眠质量、每周工作时长与工作满意度",
+        "x_measure": "职业级生成式 AI 暴露度（对比工业机器人暴露度作为参照处理变量）",
+        "identification_strategy": "个体追踪面板固定效应 + 2023 年大模型普及前后连续 DID（同一样本对比白领 vs 蓝领）",
+        "mechanisms": "检验“工作节奏加速/技能替代焦虑（负面）”与“重复任务减轻（正面）”的净心理健康效应",
+        "heterogeneity": "青年初职员工 vs 资深经验员工（呼应 B4）；正式合同工 vs 平台零工"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CFPS中国家庭追踪调查（含 CES-D 心理量表）",
+          "CLDS中国劳动力动态调查",
+          "ILO WP140 暴露指数"
+        ],
+        "endogeneity_and_review_risks": "心理健康自评可能受疫情余波与宏观就业信心下滑干扰。",
+        "mitigation_plan": "纳入个体固定效应消除特质性心理基线差异，并控制省份×年份固定效应与个体收入变动以剥离纯宏观冲击。"
+      },
+      "tags": [
+        "DID",
+        "面板FE",
+        "CFPS/CHIP微观调查",
+        "任务暴露指数测度"
+      ],
+      "quote_ids": [
+        "N29_Q1",
+        "N38_Q1",
+        "B4_Q1"
+      ]
+    },
+    {
+      "topic_id": "T24",
+      "linked_gap_ids": [
+        "GAP_10"
+      ],
+      "title_zh": "智能制造与平台算法的双面健康效应：制造业与生活服务业非正规劳动者对比",
+      "title_en": "Two Faces of Automation Health Effects: Comparing Manufacturing vs. Platform Service Informal Workers",
+      "research_question": "同样是临时工/非正规就业者，为何制造业智能制造显著改善健康（N29），而算法驱动服务业却可能伴生高职业风险？",
+      "empirical_design": {
+        "y_var": "工伤事故发生率、慢性病发生率与自评身心健康",
+        "x_measure": "制造业智能制造渗透度 vs 服务业算法/AI 调度暴露度",
+        "identification_strategy": "行业-个体双重面板回归 + 用工性质（正式工 vs 临时工/灵活用工）交互项检验",
+        "mechanisms": "物理作业危险替代 vs 算法时效考核压力",
+        "heterogeneity": "有无工伤保险覆盖、东中西部劳动监察强度"
+      },
+      "feasibility_assessment": {
+        "rating": "中",
+        "suggested_public_data": [
+          "CHNS/CFPS微观健康库",
+          "人社部公开新就业形态职业伤害保障试点城市名单"
+        ],
+        "endogeneity_and_review_risks": "新就业形态样本在传统家户调查中识别口径较粗。",
+        "mitigation_plan": "利用 2022 年 7 省市新就业形态职业伤害保障试点作为外生制度冲击强化因果识别。"
+      },
+      "tags": [
+        "DID",
+        "面板FE",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "N29_Q1",
+        "N38_Q1"
+      ]
+    },
+    {
+      "topic_id": "T25",
+      "linked_gap_ids": [
+        "GAP_11"
+      ],
+      "title_zh": "AI 时代“经验溢价”上升是否放大了母职惩罚？基于生育中断与隐性知识回报的实证检验",
+      "title_en": "Does Rising AI-Driven Experience Premium Amplify the Motherhood Penalty? Evidence from Career Interruptions and Tacit Skills",
+      "research_question": "当 AI 抬升连续工作经验与隐性知识的工资回报（B4）时，因生育发生职业中断的女性是否面临更陡峭的收入折损？",
+      "empirical_design": {
+        "y_var": "生育前后女性小时工资与岗位层级变化（事件研究母职惩罚斜率）",
+        "x_measure": "职业级 AI 经验溢价暴露度 × 生育事件（首胎/二胎）",
+        "identification_strategy": "Kleven et al. 生育事件研究法（Event Study）+ 按职业 AI 暴露度分组的三重差分",
+        "mechanisms": "检验“工作经验回报斜率变陡”与“非标准化隐性知识折旧加速”双重放大通道",
+        "heterogeneity": "高隐性知识管理/专业岗 vs 标准化岗位；拥有远程弹性办公条件企业 vs 传统坐班企业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CFPS中国家庭追踪调查（含完整生育史与就业史）",
+          "上市公司招聘经验溢价行业指数"
+        ],
+        "endogeneity_and_review_risks": "女性生育决策与职业选择可能存在事前自我选择（计划生育者提前进入低暴露岗）。",
+        "mitigation_plan": "汇报生育前 3–5 期事前平行趋势检验，并以“全面二孩”政策外生冲击及配偶工作特征做稳健性补充。"
+      },
+      "tags": [
+        "DID",
+        "CFPS/CHIP微观调查",
+        "在线招聘数据"
+      ],
+      "quote_ids": [
+        "B4_Q1",
+        "N08_Q1",
+        "N36_Q1",
+        "A8_Q1"
+      ]
+    },
+    {
+      "topic_id": "T26",
+      "linked_gap_ids": [
+        "GAP_02"
+      ],
+      "title_zh": "高校毕业生跨城流动与区域 AI 产业集聚：青年就业冲击的空间分散缓冲机制",
+      "title_en": "Graduate Mobility and Regional AI Agglomeration: Spatial Dispersion as a Buffer Against Youth Employment Shocks",
+      "research_question": "高暴露职业青年在遭遇一线城市初级岗位缩编时，是否通过向二三线数字转型城市流动实现就业缓冲？",
+      "empirical_design": {
+        "y_var": "22–28 岁本科及以上青年跨省迁徙率、新一线/二线城市入职率及起薪比",
+        "x_measure": "原工作城市职业 GenAI 自动化暴露度 × 目的地城市人才落户补贴强度",
+        "identification_strategy": "城市对引力面板固定效应 + 2023 年大模型发布前后连续 DID",
+        "mechanisms": "空间再配置对冲局部初级岗位替代与生活成本压力",
+        "heterogeneity": "理工科 vs 人文社科毕业生；省会城市 vs 非省会地级市"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "中国城市统计年鉴",
+          "CFPS微观迁徙记录",
+          "各城市公开人才落户政策文本"
+        ],
+        "endogeneity_and_review_risks": "城市人才政策往往与地方经济增速内生相关。",
+        "mitigation_plan": "控制目的地城市×年份固定效应与历史房价收入比，采用事前动态事件研究验证平行趋势。"
+      },
+      "tags": [
+        "DID",
+        "城市面板",
+        "CFPS/CHIP微观调查",
+        "青年就业"
+      ],
+      "quote_ids": [
+        "W01_Q1",
+        "A1_Q2",
+        "W03_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T27",
+      "linked_gap_ids": [
+        "GAP_03"
+      ],
+      "title_zh": "企业真实 AI 投入与职业理论暴露的背离：基于算力采购与年报文本的微观校验",
+      "title_en": "Divergence Between Realized Firm AI Spending and Theoretical Occupational Exposure: Evidence from Procurement and Annual Reports",
+      "research_question": "理论职业暴露度高但实际算力/API 投入低的企业，其用工调整与真实部署企业存在多大系统性偏差？",
+      "empirical_design": {
+        "y_var": "企业年度员工增速、研发与行政岗位配比变化",
+        "x_measure": "职业理论暴露指数 vs 企业实际 AI 资本投入/招标采购强度（双向交互）",
+        "identification_strategy": "企业面板双向固定效应 + 测量误差工具变量校验（IV）",
+        "mechanisms": "剥离“潜在可替代任务”与“真实落地资本深化”之间的传导漏损",
+        "heterogeneity": "高融资约束民企 vs 低融资约束国企；东中西部算力枢纽覆盖区"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR上市公司财务与资产附注",
+          "中国政府采购网公开招标数据",
+          "ILO WP140 职业暴露指数"
+        ],
+        "endogeneity_and_review_risks": "企业资本支出分类中 AI 软件与普通 IT 硬件难以完全拆分。",
+        "mitigation_plan": "采用年报无形资产明细附注+招投标关键词精准识别大模型与算力采购项并做稳健性替换。"
+      },
+      "tags": [
+        "面板FE",
+        "IV",
+        "上市公司年报",
+        "任务暴露指数测度"
+      ],
+      "quote_ids": [
+        "W10_Q1",
+        "W09_Q1",
+        "A2_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T28",
+      "linked_gap_ids": [
+        "GAP_04"
+      ],
+      "title_zh": "数据跨境流动便利化与涉外企业生成式 AI 技能结构升级研究",
+      "title_en": "Cross-Border Data Flow Facilitation and Skill Structure Upgrading Under Generative AI in Chinese Multinationals",
+      "research_question": "自贸试验区数据出境负面清单试点是否通过缓解高质量语料约束，放大生成式 AI 对高技能人才的创造效应？",
+      "empirical_design": {
+        "y_var": "企业硕士及以上研发人员占比与人均薪酬水平",
+        "x_measure": "自贸试验区数据出境负面清单试点政策（2024）× 企业涉外业务与 AI 依赖度",
+        "identification_strategy": "多期交错双重差分（DID）+ 倾向得分匹配（PSM-DID）",
+        "mechanisms": "验证高质量训练数据供给放松对“劳动创造效应”的催化作用（呼应 N07/N09）",
+        "heterogeneity": "跨境电商/数字服务业 vs 传统出口制造业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "商务部与各地自贸区数据出境负面清单公开文件",
+          "CSMAR上市公司数据"
+        ],
+        "endogeneity_and_review_risks": "自贸区试点伴随税收与外汇便利政策叠加。",
+        "mitigation_plan": "控制自贸区既有政策虚拟变量，仅识别 2024 年新增数据跨境负面清单的净增量效应。"
+      },
+      "tags": [
+        "DID",
+        "上市公司年报",
+        "技能溢价"
+      ],
+      "quote_ids": [
+        "N07_Q1",
+        "N09_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T29",
+      "linked_gap_ids": [
+        "GAP_04"
+      ],
+      "title_zh": "数据要素市场化配置、企业数据交易入场与 AI 时代劳动力要素收入占比",
+      "title_en": "Data Factor Marketization, Corporate Data Exchange Participation, and Labor Income Share in the AI Era",
+      "research_question": "地方数据交易所成立是否通过促进合规训练数据流通，改变生成式 AI 时代的资本-劳动分配格局？",
+      "empirical_design": {
+        "y_var": "企业劳动收入份额与技术密集型岗位招聘占比",
+        "x_measure": "地级市数据交易所正式运营外生节点 × 行业数据要素密集度",
+        "identification_strategy": "多期交错 DID + 工具变量（历史邮电业务量与光纤宽带密度）",
+        "mechanisms": "降低中小企业数据获取门槛，削弱头部数据垄断租金",
+        "heterogeneity": "数据要素密集型服务业 vs 传统制造业；民企 vs 国企"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "全国数据交易机构公开设立清单",
+          "CSMAR上市公司数据库",
+          "中国城市统计年鉴"
+        ],
+        "endogeneity_and_review_risks": "数据交易所设立选址偏重一线及新一线核心城市。",
+        "mitigation_plan": "排除直辖市与副省级城市做稳健性子样本检验，并做随机化安慰剂检验。"
+      },
+      "tags": [
+        "DID",
+        "IV",
+        "城市面板",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "N07_Q1",
+        "N09_Q1",
+        "N03_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T30",
+      "linked_gap_ids": [
+        "GAP_05"
+      ],
+      "title_zh": "专精特新“小巨人”企业的生成式 AI 采纳与技术工人结构重塑",
+      "title_en": "Generative AI Adoption and Technical Workforce Restructuring in China's Specialized 'Little Giant' SMEs",
+      "research_question": "细分制造与生产性服务业中的高成长中小企业，采纳生成式 AI 后是缩减初级人力还是加速吸纳复合型工程师？",
+      "empirical_design": {
+        "y_var": "企业研发人员占比、技术人员招聘增速与发明专利产出效率",
+        "x_measure": "专精特新企业 AI 工具部署强度（公开招聘技能标签 + 招投标/年报）",
+        "identification_strategy": "面板双向固定效应 + 行业级 LLM 暴露度 Bartik 工具变量",
+        "mechanisms": "检验“研发文档/代码辅助提效”引发的产出扩张效应是否大于岗位替代效应",
+        "heterogeneity": "新三板/北交所上市小巨人 vs 主板大型制造企业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "工信部专精特新小巨人公开名单",
+          "北交所/新三板公开年报",
+          "在线招聘数据"
+        ],
+        "endogeneity_and_review_risks": "小巨人企业本身处于高增长周期，易高估 AI 的就业创造效应。",
+        "mitigation_plan": "使用倾向得分匹配（PSM）选取同行业营收增速相近的非小巨人中小企业作对照组。"
+      },
+      "tags": [
+        "面板FE",
+        "IV",
+        "上市公司年报",
+        "在线招聘数据"
+      ],
+      "quote_ids": [
+        "N03_Q1",
+        "B2_Q1",
+        "A1_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T31",
+      "linked_gap_ids": [
+        "GAP_05"
+      ],
+      "title_zh": "生成式 AI 冲击下生活性服务业与生产性服务业就业极化的对比研究",
+      "title_en": "Divergent Service-Sector Employment Polarization Under Generative AI: Consumer vs. Producer Services",
+      "research_question": "当生产性服务业（行政/文案/基础研发）面临大模型替代时，依赖现场交互的生活性服务业是否承接了跨部门劳动力转移？",
+      "empirical_design": {
+        "y_var": "城市生产性服务业 vs 生活性服务业就业占比及相对工资比",
+        "x_measure": "城市初始生产性服务业 GenAI 暴露度 × 2023 年大模型外生冲击",
+        "identification_strategy": "城市面板连续 DID + 跨部门劳动力流动渠道检验",
+        "mechanisms": "检验郑世林等（A1）发现的“现场交互岗薪资上升”与文书岗受损之间的部门再配置联动",
+        "heterogeneity": "人口净流入大城市 vs 人口流出中小城市"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "中国城市统计年鉴分行业就业数据",
+          "CFPS/CLDS个体跨行业流动面板",
+          "在线招聘数据"
+        ],
+        "endogeneity_and_review_risks": "2023 年后文旅消费复苏同步推高生活性服务业需求。",
+        "mitigation_plan": "控制城市旅游收入增速、社会消费品零售总额与服务业景气指数剥离疫后消费反弹因素。"
+      },
+      "tags": [
+        "DID",
+        "城市面板",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "A1_Q1",
+        "N26_Q2",
+        "N03_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T32",
+      "linked_gap_ids": [
+        "GAP_06"
+      ],
+      "title_zh": "供应链纵向传导视角下核心企业 AI 垄断对上下游中小企业劳动收入份额的溢出效应",
+      "title_en": "Vertical Spillovers of Core-Firm AI Market Power on Upstream and Downstream SMEs' Labor Income Share",
+      "research_question": "头部链主企业借助 AI 强化市场势力后，是否通过压价挤压上下游配套供应商的利润空间，进而间接拉低供应链整体的劳动收入份额？",
+      "empirical_design": {
+        "y_var": "上下游配套企业劳动收入份额与应付账款占款周期",
+        "x_measure": "前五大客户/供应商的 AI 技术强度（BERT 年报测度加权）",
+        "identification_strategy": "企业-客户配对面板固定效应 + 客户所在地算力基础设施工具变量",
+        "mechanisms": "纵向议价挤出（贸易信贷与毛利率压缩）传导至供应商人力成本削减",
+        "heterogeneity": "议价能力弱的专用性资产供应商 vs 通用件供应商"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR上市公司供应链前五大客户/供应商库",
+          "巨潮资讯网A股年报"
+        ],
+        "endogeneity_and_review_risks": "供应链匹配关系本身存在内生选择。",
+        "mitigation_plan": "固定使用样本基期（2018年）既定供应链关系构造预设暴露度以规避内生换链偏误。"
+      },
+      "tags": [
+        "面板FE",
+        "IV",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "N05_Q1",
+        "N12_Q1",
+        "W07_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T33",
+      "linked_gap_ids": [
+        "GAP_06"
+      ],
+      "title_zh": "“正确类型的 AI”能否提升劳动收入份额？区分替代型与增强型 AI 专利的分配效应检验",
+      "title_en": "Can the 'Right Kind of AI' Raise the Labor Share? Empirical Evidence Distinguishing Automating vs. Augmenting AI Patents",
+      "research_question": "实证检验 Acemoglu & Restrepo（W07）核心命题：企业研发劳动增强型 AI 专利与纯替代型自动化专利对劳动收入份额的方向是否截然相反？",
+      "empirical_design": {
+        "y_var": "企业劳动收入份额与普通员工人均薪酬增速",
+        "x_measure": "基于专利摘要语义分类拆分的「任务替代型 AI 专利」与「人机增强型 AI 专利」存量",
+        "identification_strategy": "企业双向固定效应 + 研发费用加计扣除政策外生冲击交互项（DID）",
+        "mechanisms": "检验增强型 AI 创造高附加值新任务如何对冲企业加成率扩张效应",
+        "heterogeneity": "高技术制造业 vs 现代信息服务业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "国家知识产权局公开专利全文摘要库",
+          "CSMAR上市公司财务数据库"
+        ],
+        "endogeneity_and_review_risks": "专利文本区分“替代型”与“增强型”存在分类主观误差。",
+        "mitigation_plan": "采用多位经管研究生双盲标注训练微调分类器，汇报 Cohen's Kappa 一致性系数并做阈值敏感性检验。"
+      },
+      "tags": [
+        "DID",
+        "面板FE",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "W07_Q1",
+        "N05_Q1",
+        "N16_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T34",
+      "linked_gap_ids": [
+        "GAP_07"
+      ],
+      "title_zh": "户籍制度改革深化能否缓冲生成式 AI 时代跨城流动人口的收入分化？",
+      "title_en": "Does Hukou Reform Buffer Migrant Workers' Income Divergence in the Generative AI Era?",
+      "research_question": "2020 年后城区常住人口 300 万以下城市全面取消落户限制，是否比工业机器人时期更有效地缓解了流动人口遭遇 AI 冲击后的收入下滑？",
+      "empirical_design": {
+        "y_var": "流动人口小时工资、社保参保率与职业向上流动概率",
+        "x_measure": "城市职业 GenAI 暴露度 × 城市落户门槛指数下降（准自然实验）",
+        "identification_strategy": "三重差分（DDD：流动人口 vs 本地居民 × 户籍放宽城市 × 高/低 AI 暴露）",
+        "mechanisms": "落户放开提升流动人口在职培训可及性与失业保障覆盖（延伸王永钦等 N14）",
+        "heterogeneity": "高学历青年流动人口 vs 低学历制造/服务业农民工"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CFPS/CLDS微观家户调查",
+          "各城市落户政策公开文件与户籍门槛指数"
+        ],
+        "endogeneity_and_review_risks": "放宽落户的城市往往面临人口净流出压力。",
+        "mitigation_plan": "利用国家发改委 300 万人口门槛的断点政策特征做模糊断点回归（RDD）交叉验证。"
+      },
+      "tags": [
+        "DID",
+        "CFPS/CHIP微观调查",
+        "城市面板"
+      ],
+      "quote_ids": [
+        "N14_Q1",
+        "W09_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T35",
+      "linked_gap_ids": [
+        "GAP_07"
+      ],
+      "title_zh": "从“进口工业机器人”到“国产大模型+具身智能”：技术国产化替代如何改变中国劳动收入份额？",
+      "title_en": "From Imported Robots to Domestic AI: How Indigenous Intelligent Technology Reshapes China's Labor Income Share",
+      "research_question": "相比 N12 考察的昂贵进口工业机器人加剧大企业规模分化，低成本国产智能软硬件普及是否缩小了企业间规模分化负效应？",
+      "empirical_design": {
+        "y_var": "行业劳动收入份额协方差结构效应与中小企业智能渗透率",
+        "x_measure": "国产 AI/机器人专利与软件供给占比 vs 进口工业机器人密度",
+        "identification_strategy": "行业-年份面板固定效应 + 均值-协方差动态分解（对比 2015 前后两阶段）",
+        "mechanisms": "国产化降低固定投入门槛，使“前沿技术”加速转化为于泽等（N16）定义的“一般性技术”",
+        "heterogeneity": "中小企业集中行业 vs 资本密集型国企主导行业"
+      },
+      "feasibility_assessment": {
+        "rating": "中",
+        "suggested_public_data": [
+          "中国海关进出口税则数据",
+          "CSMAR全行业面板",
+          "工信部智能制造示范公开名录"
+        ],
+        "endogeneity_and_review_risks": "国产软件投入与进口硬件替代存在跨期叠加。",
+        "mitigation_plan": "在回归中同时控制进口机器人存量与国产 AI 投入，并检验二者对企业规模分布斜率的异质性系数。"
+      },
+      "tags": [
+        "面板FE",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "N12_Q1",
+        "N16_Q1",
+        "A2_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T36",
+      "linked_gap_ids": [
+        "GAP_08"
+      ],
+      "title_zh": "智能化企业的劳动力市场买方势力（Markdown）测度：技能冗余与议价能力压缩机制",
+      "title_en": "Measuring Labor Market Monopsony Power (Markdown) in Intelligent Firms: Skill Redundancy and Bargaining Erosion",
+      "research_question": "当地区过度教育推高通用学历供给时，AI 企业支付给员工的工资相对劳动边际产出的折价（Wage Markdown）扩大了多少？",
+      "empirical_design": {
+        "y_var": "企业级工资折价指标（Wage Markdown，参照 Yeh et al. 生产函数法估算）",
+        "x_measure": "企业 AI 技术强度 × 地区本科过度教育率",
+        "identification_strategy": "企业双向固定效应 + 地区高校专业设置历史分布 Shift-Share IV",
+        "mechanisms": "验证“过度教育削弱求职者外部选择权 + AI 降低替代成本”双重压低工资议价力",
+        "heterogeneity": "高学历密集型服务业 vs 传统制造业；高/低劳动仲裁保护地区"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR上市公司财务与人力成本库",
+          "CFPS/CHFS 教育匹配率",
+          "中国统计年鉴"
+        ],
+        "endogeneity_and_review_risks": "生产函数估算 Markdown 对劳动产出弹性设定高度敏感。",
+        "mitigation_plan": "并行汇报 Ackerberg-Caves-Frazer（ACF）与 Translog 生产函数估计，并用招聘集中度 HHI 作替代买方势力指标。"
+      },
+      "tags": [
+        "IV",
+        "面板FE",
+        "上市公司年报",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "A3_Q1",
+        "N05_Q1",
+        "N14_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T37",
+      "linked_gap_ids": [
+        "GAP_08"
+      ],
+      "title_zh": "学科专业错配与人工智能技能适配：工科、经管与人文专业毕业生的差异化就业弹性",
+      "title_en": "Field-of-Study Mismatch and AI Skill Adaptation: Differential Employment Elasticity Across STEM, Economics, and Humanities",
+      "research_question": "在过度教育背景下，高校推进“新文科/AI+交叉课程”改革能否有效修复高技能互补红利？",
+      "empirical_design": {
+        "y_var": "不同专业毕业生起薪、专业对口率与毕业半年内稳定就业率",
+        "x_measure": "专业对应职业 AI 暴露度 × 高校交叉学科/AI 专业增设政策冲击",
+        "identification_strategy": "专业-年份面板固定效应 + 教育部“新工科/新文科”批次试点多期 DID",
+        "mechanisms": "从“泛化学历积累”转向“精准技能适配”，缓解李静等（A3）指出的学历信号失灵",
+        "heterogeneity": "双一流高校 vs 地方应用型本科院校"
+      },
+      "feasibility_assessment": {
+        "rating": "中",
+        "suggested_public_data": [
+          "教育部本科专业备案和审批公开结果",
+          "公开高校毕业生就业质量报告",
+          "CFPS微观数据"
+        ],
+        "endogeneity_and_review_risks": "高校就业质量报告统计口径存在校际差异。",
+        "mitigation_plan": "引入学校固定效应吸收校际统计口径差异，并辅以 CFPS/CLDS 个体专业微观样本做交叉稳健性验证。"
+      },
+      "tags": [
+        "DID",
+        "面板FE",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "A3_Q1",
+        "N05_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T38",
+      "linked_gap_ids": [
+        "GAP_09"
+      ],
+      "title_zh": "生成式 AI 对白领女性“玻璃天花板”的双重效应：晋升机会、工时弹性与家庭议价权",
+      "title_en": "Generative AI and the White-Collar Glass Ceiling: Promotion, Work-Hour Flexibility, and Intra-Household Bargaining",
+      "research_question": "大语言模型普及后，女性占比较高的文案/金融/法务白领岗位是因工时压缩打破玻璃天花板，还是因初级岗位萎缩切断女性晋升阶梯？",
+      "empirical_design": {
+        "y_var": "女性在企业中高管/资深专业岗占比、周加班时长及家庭重大决策参与度",
+        "x_measure": "职业级生成式 AI 暴露度（区分自动化 vs 增强）× 2023 年大模型普及冲击",
+        "identification_strategy": "个体追踪面板固定效应 + 连续处理 DID（对比自动化期与生成式 AI 期）",
+        "mechanisms": "检验李力行等（A8）文末前瞻假说：大模型冲击白领岗位是否逆转了传统 AI 期的女性缩差红利",
+        "heterogeneity": "已婚有孩女性 vs 未婚青年女性；金融/互联网 vs 公共事业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR上市公司董监高性别面板",
+          "CFPS家庭决策与工时调查",
+          "ILO WP140 职业暴露指数"
+        ],
+        "endogeneity_and_review_risks": "企业性别多元化 ESG 披露倡议同步推高女性高管占比。",
+        "mitigation_plan": "控制企业 ESG 评级与行业性别占比事前趋势，聚焦高/低 AI 暴露度企业的组间差异。"
+      },
+      "tags": [
+        "DID",
+        "面板FE",
+        "上市公司年报",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "A8_Q1",
+        "N08_Q1",
+        "N36_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T39",
+      "linked_gap_ids": [
+        "GAP_09"
+      ],
+      "title_zh": "从“非良性缩小”到“良性共进”：远程办公普及如何重塑 AI 时代的性别工资与就业差距",
+      "title_en": "From Adverse Convergence to Inclusive Gains: How Remote Work Reshapes Gender Wage and Employment Gaps in the AI Era",
+      "research_question": "弹性/远程办公模式能否缓解高任务复杂度下育儿女性的时间刚性约束，避免黄乾等（N36）警示的“非良性性别缩差”？",
+      "empirical_design": {
+        "y_var": "分性别小时工资、全职就业率与职业中断时长",
+        "x_measure": "职业 AI 暴露度 × 职业可远程办公指数（Dingel & Neiman 指数本土化）",
+        "identification_strategy": "三重交互面板固定效应 + 城市宽带提速外生工具变量（IV）",
+        "mechanisms": "提升任务自由度（呼应 N36）以对冲家庭照料时间刚性",
+        "heterogeneity": "有学龄前儿童家庭 vs 无育儿压力群体；高学历 vs 中低学历"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CLDS/CFPS微观家户调查",
+          "在线招聘“支持远程/弹性办公”标签统计"
+        ],
+        "endogeneity_and_review_risks": "高可远程性职业往往同时是高生成式 AI 暴露职业，存在共线性。",
+        "mitigation_plan": "构造残差正交化的远程办公指数，并在同一 AI 暴露度分位内比较支持/不支持弹性办公的企业招聘差异。"
+      },
+      "tags": [
+        "面板FE",
+        "IV",
+        "CFPS/CHIP微观调查",
+        "在线招聘数据"
+      ],
+      "quote_ids": [
+        "N36_Q1",
+        "A8_Q1",
+        "N08_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T40",
+      "linked_gap_ids": [
+        "GAP_10"
+      ],
+      "title_zh": "人机协同节奏加速与“隐性加班”：生成式 AI 对知识型劳动者睡眠与工作-生活平衡的冲击",
+      "title_en": "Accelerated Human-AI Pace and Hidden Overtime: Impacts of Generative AI on Knowledge Workers' Sleep and Work-Life Balance",
+      "research_question": "生成式 AI 提高单位小时产出后，企业是缩短了白领工时，还是提高了绩效基准从而引发“隐性加班”与睡眠剥夺？",
+      "empirical_design": {
+        "y_var": "每日睡眠时长、非工作时间处理工作频率、工作满意度与自评健康",
+        "x_measure": "职业级生成式 AI 暴露度 × 2023 年大模型普及冲击",
+        "identification_strategy": "个体固定效应连续 DID（控制职业基线工时与行业特征）",
+        "mechanisms": "比较“任务减负（N29）”与“绩效内卷/技能折旧焦虑”两大竞争性渠道",
+        "heterogeneity": "互联网/金融/咨询高压行业 vs 体制内稳定岗位；青年 vs 资深员工"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CFPS中国家庭追踪调查（含睡眠/工时/心理量表）",
+          "中国时间利用调查公开数据"
+        ],
+        "endogeneity_and_review_risks": "行业竞争加剧本身导致工时上升。",
+        "mitigation_plan": "控制行业×年份固定效应与企业营收增长率，仅利用同一行业内部不同暴露职业的差异进行识别。"
+      },
+      "tags": [
+        "DID",
+        "面板FE",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "N29_Q1",
+        "N38_Q1",
+        "B4_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T41",
+      "linked_gap_ids": [
+        "GAP_10"
+      ],
+      "title_zh": "工业智能化健康红利的代际与城乡再分配：基于医保支出与慢性病微观数据的实证评估",
+      "title_en": "Distributional Health Dividends of Intelligent Manufacturing: Micro-Evidence from Medical Expenditure and Chronic Illness",
+      "research_question": "机器人替代高危体力劳动带来的职业伤害减少与健康改善（N29/N38），在多大程度上降低了农民工家庭的医疗负担与因病返贫风险？",
+      "empirical_design": {
+        "y_var": "家庭年度自付医疗支出占比、职业慢性病患病率与灾难性卫生支出概率",
+        "x_measure": "城市工业机器人渗透度（IFR）与智能制造示范项目",
+        "identification_strategy": "城市-个体面板固定效应 + Bartik 工具变量（IV）+ 医保报销比例调节",
+        "mechanisms": "高危体力作业替代与工伤预防转化为微观家庭医疗储蓄收益",
+        "heterogeneity": "农村户籍农民工 vs 城镇户籍职工；45 岁以上大龄蓝领 vs 青年工人"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CHARLS中国健康与养老追踪调查",
+          "CFPS微观健康库",
+          "IFR工业机器人数据"
+        ],
+        "endogeneity_and_review_risks": "城市智能制造水平与医疗资源供给高度正相关。",
+        "mitigation_plan": "在控制变量中纳入城市每千人床位数、医保统筹等级，并采用行业外生 Bartik IV 识别因果效应。"
+      },
+      "tags": [
+        "IV",
+        "面板FE",
+        "CFPS/CHIP微观调查",
+        "城市面板"
+      ],
+      "quote_ids": [
+        "N29_Q1",
+        "N38_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T42",
+      "linked_gap_ids": [
+        "GAP_11"
+      ],
+      "title_zh": "企业内部师徒带教与在职培训能否缓解 AI 时代“经验溢价抬升”对青年与女性的挤出？",
+      "title_en": "Can On-the-Job Training and Mentorship Mitigate the Crowding-Out of Youth and Women Under Rising AI Experience Premia?",
+      "research_question": "在 AI 强化隐性知识价值（B4）的背景下，企业加大职工教育经费与岗位轮换投入，能否帮助青年与育后返岗女性更快积累隐性经验？",
+      "empirical_design": {
+        "y_var": "企业初职青年留存率、女性中层晋升率与企业全要素生产率",
+        "x_measure": "企业 AI 暴露度 × 职工教育经费税前扣除政策升级（外生激励）",
+        "identification_strategy": "连续处理三重差分（DDD）+ 中介机制检验（人均培训投入）",
+        "mechanisms": "加速隐性知识在组织内部代际传递（回应李小瑛等 B4 政策建议的实证检验）",
+        "heterogeneity": "知识密集型服务业 vs 传统制造业；高/低女性员工占比企业"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "CSMAR上市公司职工教育经费与员工结构数据",
+          "巨潮资讯网A股年报"
+        ],
+        "endogeneity_and_review_risks": "盈利好的企业更愿意增加培训支出，存在反向因果。",
+        "mitigation_plan": "利用 2018 年职工教育经费税前扣除比例由 2.5% 提至 8% 的政策外生冲击构建准自然实验。"
+      },
+      "tags": [
+        "DID",
+        "面板FE",
+        "上市公司年报"
+      ],
+      "quote_ids": [
+        "B4_Q1",
+        "A8_Q1",
+        "N36_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T43",
+      "linked_gap_ids": [
+        "GAP_11"
+      ],
+      "title_zh": "“经验红利”还是“年龄歧视”？人工智能重塑职业经验价值对 35 岁以上与 25 岁以下群体的非对称效应",
+      "title_en": "Experience Dividend or Age Barrier? Asymmetric Effects of AI-Reshaped Experience Value on Workers Under 25 vs. Over 35",
+      "research_question": "AI 究竟推高了 35 岁以上资深劳动者的隐性经验回报，还是仅利好 5–10 年中坚群体而对高龄与初职两端形成双重挤压？",
+      "empirical_design": {
+        "y_var": "分年龄段（<25、25–35、35–45、>45岁）招聘需求占比、薪资溢价与再就业周期",
+        "x_measure": "岗位级 AI 隐性知识需求度 × 企业生成式 AI 暴露度",
+        "identification_strategy": "年龄队列面板固定效应 + 招聘文本年龄上限词频识别 + DID",
+        "mechanisms": "拆分“隐性情境经验增值（B4）”与“新工具学习成本上升”两条非线性年龄曲线",
+        "heterogeneity": "高隐性知识管理/研发岗 vs 标准化运营/客服岗；男性 vs 女性"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "在线招聘平台分年限/年龄要求公开语料",
+          "CFPS分年龄段就业收入微观面板"
+        ],
+        "endogeneity_and_review_risks": "招聘广告中的年龄限制受劳动法合规约束可能转入隐性筛选。",
+        "mitigation_plan": "结合招聘端“工作年限要求”与家户调查端实际在职/再就业年龄分布双口径交叉验证。"
+      },
+      "tags": [
+        "DID",
+        "在线招聘数据",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "B4_Q1",
+        "N08_Q1",
+        "A8_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    },
+    {
+      "topic_id": "T44",
+      "linked_gap_ids": [
+        "GAP_11"
+      ],
+      "title_zh": "生育友好型职场政策与 AI 经验溢价：陪产假延长对缩小母职惩罚的准自然实验检验",
+      "title_en": "Family-Friendly Workplace Policies and AI Experience Premia: Quasi-Experimental Evidence from Extended Paternity Leave",
+      "research_question": "各省延长男性陪产假与增设育儿假，能否缩短高 AI 暴露职业中女性的职业中断期，从而对冲经验溢价上升带来的母职惩罚放大？",
+      "empirical_design": {
+        "y_var": "育后 1–3 年女性返岗率、小时工资恢复斜率与家庭分工观念得分",
+        "x_measure": "省级人口与计划生育条例育儿假/陪产假天数外生修订 × 职业 AI 经验溢价暴露度",
+        "identification_strategy": "多期交错三重差分（Staggered DDD，比较高/低经验溢价职业的生育前后男女差异）",
+        "mechanisms": "分摊家庭照料中断成本，保持女性隐性经验连续积累（贯通 B4、N08 与 N36）",
+        "heterogeneity": "体制内单位 vs 民营企业；一线城市 vs 县域及农村户籍"
+      },
+      "feasibility_assessment": {
+        "rating": "高",
+        "suggested_public_data": [
+          "各省人大公开《人口与计划生育条例》修订文本",
+          "CFPS/CGSS微观面板"
+        ],
+        "endogeneity_and_review_risks": "民营企业对法定育儿假的实际执行率可能低于国企与事业单位。",
+        "mitigation_plan": "按单位性质（国企/事业单位 vs 民企）分组检验执行落差，并将意图处理效应（ITT）与实际休假天数区分汇报。"
+      },
+      "tags": [
+        "DID",
+        "CFPS/CHIP微观调查"
+      ],
+      "quote_ids": [
+        "B4_Q1",
+        "N08_Q1",
+        "N36_Q1"
+      ],
+      "matched_constraint_tags": [],
+      "is_starred": false
+    }
+  ]
+}
