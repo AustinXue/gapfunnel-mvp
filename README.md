@@ -1,4 +1,7 @@
-# GapFunnel · 经管实证文献缺口与选题挖掘助手（MVP v1.0）
+# GapFunnel · 经管实证文献缺口与选题挖掘助手（MVP v1.1）
+
+- **在线公网演示（免 Key 开箱体验）**：[https://austinxue.github.io/gapfunnel-mvp/](https://austinxue.github.io/gapfunnel-mvp/)
+- **GitHub 仓库**：[https://github.com/austinxue/gapfunnel-mvp](https://github.com/austinxue/gapfunnel-mvp)
 
 面向经管/社科领域研究生的桌面端网页版四步可控研究漏斗工具，严格依据 `04-PRD.md`（`v1.0`）实现：
 

@@ -59,6 +59,21 @@ const PROXY_AVAILABLE = String(import.meta.env.VITE_PROXY_AVAILABLE ?? 'true') !
 const DATA_OPTIONS = ['上市公司年报', 'CFPS/CHIP微观调查', '在线招聘数据', '城市面板'];
 const METHOD_OPTIONS = ['DID', 'IV', '面板FE', '任务暴露指数测度'];
 
+const PACK_PLAIN_HOOKS: Record<string, { kicker: string; hook: string }> = {
+  pack_genai_skill: {
+    kicker: '推荐首次体验 · 10 篇中英文',
+    hook: '同样研究生成式 AI，为什么有的论文发现薪资下降、有的发现薪资和门槛上升？适合快速找到“结论冲突型”开题切口。',
+  },
+  pack_robot_share: {
+    kicker: '收入分配与方法 · 8 篇中英文',
+    hook: '对比工业机器人、企业市场势力与规模分化三条机制，检验早期制造业分配结论能否外推到今天的大模型时代。',
+  },
+  pack_gender_health: {
+    kicker: '细分群体与非工资福利 · 6 篇中文',
+    hook: '聚焦性别分工、经验价值与劳动者健康：为什么 AI 缩小了职场工资差距，却反而强化了传统家庭分工观念？',
+  },
+};
+
 const GAP_BADGE_CLS: Record<GapType, string> = {
   conflict: 'badge-red',
   sample_blank: 'badge-blue',
@@ -70,9 +85,9 @@ const GAP_BADGE_CLS: Record<GapType, string> = {
 const DIR_LABELS: Record<FindingDirection, { name: string; cls: string }> = {
   positive: { name: '↑ 正向显著', cls: 'badge-green' },
   negative: { name: '↓ 负向显著', cls: 'badge-red' },
-  insignificant: { name: '≈ 不显著/平缓', cls: 'badge-gray' },
-  heterogeneous: { name: '⇅ 条件异质性', cls: 'badge-amber' },
-  descriptive: { name: '○ 描述/测度', cls: 'badge-blue' },
+  insignificant: { name: '≈ 影响平缓', cls: 'badge-gray' },
+  heterogeneous: { name: '⇅ 分组分化', cls: 'badge-amber' },
+  descriptive: { name: '○ 测度/理论', cls: 'badge-blue' },
 };
 
 const REVIEW_BADGE_CLS: Record<ManualReviewStatus, string> = {
@@ -88,6 +103,7 @@ interface AppState {
 
   mode: RunMode;
   step: 1 | 2 | 3 | 4;
+  step1Tab: 'packs' | 'library' | 'upload';
   maxCompletedStep: number;
   stale: { 2: boolean; 3: boolean; 4: boolean };
   constraintUpdatedBanner: boolean;
@@ -165,6 +181,7 @@ const state: AppState = {
 
   mode: 'demo',
   step: 1,
+  step1Tab: 'packs',
   maxCompletedStep: 0,
   stale: { 2: false, 3: false, 4: false },
   constraintUpdatedBanner: false,
@@ -244,7 +261,7 @@ function toast(msg: string, type: '' | 'ok' | 'warn' = ''): void {
   el.className = `toast ${type}`.trim();
   el.textContent = safe;
   wrap.appendChild(el);
-  setTimeout(() => el.remove(), 3800);
+  setTimeout(() => el.remove(), 3600);
 }
 
 function debounceAction(): boolean {
@@ -316,7 +333,7 @@ function restorePersistedState(): void {
 async function loadCatalog(): Promise<CatalogData> {
   if (state.catalogData) return state.catalogData;
   const resp = await fetch('./data/catalog.json');
-  if (!resp.ok) throw new Error(`加载 catalog.json 失败（HTTP ${resp.status}）`);
+  if (!resp.ok) throw new Error(`加载文献目录失败（HTTP ${resp.status}）`);
   const data = (await resp.json()) as CatalogData;
   state.catalogData = data;
   return data;
@@ -325,7 +342,7 @@ async function loadCatalog(): Promise<CatalogData> {
 async function ensurePresetEvidenceLoaded(): Promise<PresetEvidenceData> {
   if (state.presetData) return state.presetData;
   const resp = await fetch('./data/preset-evidence.json');
-  if (!resp.ok) throw new Error(`加载 preset-evidence.json 失败（HTTP ${resp.status}）`);
+  if (!resp.ok) throw new Error(`加载演示数据失败（HTTP ${resp.status}）`);
   const data = (await resp.json()) as PresetEvidenceData;
   state.presetData = data;
   return data;
@@ -346,7 +363,7 @@ async function loadDocumentPages(docId: string): Promise<DocumentPages | null> {
 }
 
 // ============================================================================
-// Helpers: Evidence / Quote Index / Doc Counts
+// Helpers
 // ============================================================================
 
 function getActiveDocIds(): string[] {
@@ -360,15 +377,9 @@ function totalSelectedCount(): number {
 }
 
 function getEvidenceByDocId(docId: string): PaperEvidence | null {
-  if (state.mode === 'byok' && state.byokEvidenceByDoc[docId]) {
-    return state.byokEvidenceByDoc[docId];
-  }
-  if (state.presetData?.evidenceByDoc[docId]) {
-    return state.presetData.evidenceByDoc[docId];
-  }
-  if (state.byokEvidenceByDoc[docId]) {
-    return state.byokEvidenceByDoc[docId];
-  }
+  if (state.mode === 'byok' && state.byokEvidenceByDoc[docId]) return state.byokEvidenceByDoc[docId];
+  if (state.presetData?.evidenceByDoc[docId]) return state.presetData.evidenceByDoc[docId];
+  if (state.byokEvidenceByDoc[docId]) return state.byokEvidenceByDoc[docId];
   return null;
 }
 
@@ -388,21 +399,14 @@ function buildQuoteIndex(): Record<string, VerifiedQuote> {
 }
 
 function getCurrentGaps(): ResearchGap[] {
-  if (state.mode === 'byok' && state.byokGaps.length > 0) {
-    return state.byokGaps;
-  }
-  if (state.presetData) {
-    return matchOfflineGaps(state.presetData.gapPool, state.matrixCheckedIds, buildQuoteIndex());
-  }
+  if (state.mode === 'byok' && state.byokGaps.length > 0) return state.byokGaps;
+  if (state.presetData) return matchOfflineGaps(state.presetData.gapPool, state.matrixCheckedIds, buildQuoteIndex());
   return [];
 }
 
 function getCurrentDisplayedTopics(): TopicProposal[] {
   if (state.mode === 'byok' && state.byokTopics.length > 0) {
-    return state.byokTopics.map((t) => ({
-      ...t,
-      is_starred: state.starredTopicIds.has(t.topic_id),
-    }));
+    return state.byokTopics.map((t) => ({ ...t, is_starred: state.starredTopicIds.has(t.topic_id) }));
   }
   if (!state.presetData) return [];
   const quoteIdx = buildQuoteIndex();
@@ -473,18 +477,18 @@ function switchMode(newMode: RunMode): void {
     state.onlyShowDemo24 = true;
     toast(
       removed > 0
-        ? `已切回免Key演示模式，已暂存 ${removed} 篇需BYOK文献与本地PDF（切回BYOK可继续）`
-        : '已切回免Key演示模式（24篇预解析样本开箱即用）'
+        ? `已切回免配置体验，暂存了 ${removed} 篇需自备模型的文献`
+        : '已切回免配置体验（24 篇内置文献可直接体验全流程）'
     );
   } else {
     state.onlyShowDemo24 = false;
-    toast('已切换至 BYOK 实时模式：可勾选全部可读样本并拖拽上传本地 PDF', 'ok');
+    toast('已切换为自备模型（API）模式：可上传自己的 PDF 或勾选全部可读文献', 'ok');
   }
   persistState();
   render();
 }
 
-function selectPresetPack(packId: string): void {
+function selectPresetPack(packId: string, autoStart = false): void {
   const pack = state.catalogData?.presetPacks.find((p) => p.id === packId);
   if (!pack) return;
   const applyPack = async (clearLocal: boolean) => {
@@ -498,18 +502,22 @@ function selectPresetPack(packId: string): void {
     state.selectedSampleIds = new Set(pack.docIds);
     markUpstreamPapersChanged();
     persistState();
-    toast(`已一键载入「${pack.name}」（${pack.count} 篇真实样本）`, 'ok');
-    render();
+    if (autoStart) {
+      await goToStep2(true);
+    } else {
+      toast(`已选中「${pack.name}」（${pack.count} 篇文献）`, 'ok');
+      render();
+    }
   };
 
   if (state.localFiles.length > 0) {
     openModal(
-      '当前已有本地上传 PDF',
-      `你已添加 ${state.localFiles.length} 篇本地 PDF。载入「${pack.name}」时希望清空本地文件还是保留并追加？`,
+      '保留已上传的本地 PDF 吗？',
+      `你已上传 ${state.localFiles.length} 篇本地 PDF。选用「${pack.name}」时，希望清空本地文件还是合并分析？`,
       [
         { label: '取消' },
-        { label: '保留本地并追加', onClick: () => void applyPack(false) },
-        { label: '替换并清空本地', primary: true, onClick: () => void applyPack(true) },
+        { label: '保留本地并合并', onClick: () => void applyPack(false) },
+        { label: '清空本地并选用此包', primary: true, onClick: () => void applyPack(true) },
       ]
     );
   } else {
@@ -522,12 +530,12 @@ function toggleSampleDoc(docId: string): void {
   if (!item || item.text_quality === 'unreadable') return;
   if (state.mode === 'demo' && !item.has_preparsed_evidence) {
     openModal(
-      '该文献需 BYOK 实时解析',
-      `「${item.doc_id}」不在免 Key 24 篇预解析演示集中，切换 BYOK 模式并填入 API Key 后即可基于分页切片实时抽取。`,
+      '这篇文献需要配置模型 API',
+      `「${item.doc_id}」不在 24 篇免配置体验样本中。填入自己的大模型 API Key 后即可实时解析这篇论文。`,
       [
-        { label: '继续使用免 Key 样本' },
+        { label: '继续用免配置样本' },
         {
-          label: '去配置 BYOK',
+          label: '去填写 API Key',
           primary: true,
           onClick: () => {
             state.drawerMode = 'settings';
@@ -543,7 +551,7 @@ function toggleSampleDoc(docId: string): void {
     state.selectedSampleIds.delete(docId);
   } else {
     if (totalSelectedCount() >= 30) {
-      toast('单次上限 30 篇，当前还可添加 0 篇', 'warn');
+      toast('单次最多选 30 篇文献，已达上限', 'warn');
       return;
     }
     state.selectedSampleIds.add(docId);
@@ -560,12 +568,12 @@ async function handleLocalFiles(fileList: FileList | null): Promise<void> {
 
   if (state.mode === 'demo') {
     openModal(
-      '本地 PDF 实时解析需要配置模型 API Key',
-      '当前处于「免 Key 演示模式」。若需解析自备本地 PDF，请先配置 OpenAI 兼容 API Key 并切换至 BYOK 实时模式。',
+      '上传自己的 PDF 需要填写模型 API Key',
+      '当前处于「免配置体验」模式。请先填写你自己的大模型 API Key（如 DeepSeek / OpenAI / 通义千问），即可实时读取并分析本地 PDF。',
       [
-        { label: '继续使用免 Key 样本库' },
+        { label: '继续用内置文献体验' },
         {
-          label: '去配置 BYOK',
+          label: '去填写 API Key',
           primary: true,
           onClick: () => {
             state.drawerMode = 'settings';
@@ -580,21 +588,20 @@ async function handleLocalFiles(fileList: FileList | null): Promise<void> {
   let addedOk = 0;
   for (const f of files) {
     if (!f.name.toLowerCase().endsWith('.pdf')) {
-      toast(`已拦截非 PDF 文件：${f.name}`, 'warn');
+      toast(`仅支持 PDF 文件，已跳过：${f.name}`, 'warn');
       continue;
     }
     const sizeMb = Number((f.size / (1024 * 1024)).toFixed(2));
     if (sizeMb > 25) {
-      toast(`已拦截超 25MB 文件：${f.name}（${sizeMb} MB）`, 'warn');
+      toast(`单文件不能超过 25MB，已跳过：${f.name}（${sizeMb} MB）`, 'warn');
       continue;
     }
     if (state.localFiles.some((x) => x.file_name === f.name)) {
-      toast(`已跳过重复文件：${f.name}`, 'warn');
+      toast(`文件已存在，跳过重复上传：${f.name}`, 'warn');
       continue;
     }
-    const remainingSlots = 30 - totalSelectedCount();
-    if (remainingSlots <= 0) {
-      toast('单次上限 30 篇，当前还可添加 0 篇', 'warn');
+    if (totalSelectedCount() >= 30) {
+      toast('单次最多 30 篇文献，超出部分已跳过', 'warn');
       break;
     }
 
@@ -617,16 +624,16 @@ async function handleLocalFiles(fileList: FileList | null): Promise<void> {
         valid_char_count: res.validCharCount,
         language: res.language,
         status: statusMap[res.errorCode || 'UNKNOWN_ERROR'] || 'error',
-        error_message: res.errorMessage || 'PDF 解析失败（已单篇隔离跳过）',
+        error_message: res.errorMessage || '该文件无法读取文本，已自动跳过',
       });
-      toast(`${f.name}：${res.errorMessage || '解析失败已隔离跳过'}`, 'warn');
+      toast(`${f.name}：${res.errorMessage || '无法读取，已自动跳过'}`, 'warn');
       continue;
     }
 
     const saved = await saveLocalPdfPages(res.docPages);
     state.pagesCache.set(docId, res.docPages);
     if (saved.quotaExceeded) {
-      toast('浏览器 IndexedDB 配额已满，已优雅降级仅保留结构化结果，刷新后查看本地原文需重选 PDF', 'warn');
+      toast('浏览器缓存空间不足，分析结果仍会保留，刷新后如需看原文请重选该 PDF', 'warn');
     }
     state.localFiles.push({
       doc_id: docId,
@@ -642,7 +649,7 @@ async function handleLocalFiles(fileList: FileList | null): Promise<void> {
 
   if (addedOk > 0) {
     markUpstreamPapersChanged();
-    toast(`已成功提取 ${addedOk} 篇本地 PDF 物理页文本`, 'ok');
+    toast(`已成功读取 ${addedOk} 篇 PDF，点击右下角即可开始整理对比表`, 'ok');
   }
   persistState();
   render();
@@ -656,30 +663,30 @@ async function removeLocalFile(docId: string): Promise<void> {
   await deleteLocalPdfPages(docId);
   markUpstreamPapersChanged();
   persistState();
-  toast('已移除本地 PDF 并同步清理 IndexedDB 分页缓存');
+  toast('已移除该 PDF 并清理本地缓存');
   render();
 }
 
 function handleLlmErrorWithGuidance(err: unknown, contextLabel: string): void {
   if (err instanceof LlmClientError && err.code === 'ABORTED') {
-    toast('已取消当前请求');
+    toast('已停止当前任务');
     return;
   }
   const safeMsg = sanitizeErrorMessage((err as Error)?.message || String(err), state.byok.apiKey);
   if (err instanceof LlmClientError && err.code === 'CORS_ERROR') {
     if (PROXY_AVAILABLE) {
       openModal(
-        '浏览器跨域（CORS）拦截',
-        `${safeMsg}\n\n当前部署环境支持无状态同源转发代理 /api/llm-proxy（零日志、仅转发 HTTPS 标准端点），是否一键开启并重试？`,
+        '需要开启请求转发代理',
+        `${safeMsg}\n\n当前环境支持同源转发代理（不保存密钥与论文内容），是否一键开启后重试？`,
         [
-          { label: '切回免Key演示模式', onClick: () => switchMode('demo') },
+          { label: '先用免配置体验', onClick: () => switchMode('demo') },
           {
-            label: '一键开启代理并保存',
+            label: '开启转发代理并保存',
             primary: true,
             onClick: () => {
               state.byok.useProxy = true;
               saveByokSettings(state.byok);
-              toast('已开启无状态同源代理 /api/llm-proxy，请点击重试', 'ok');
+              toast('已开启转发代理，请再次点击重试', 'ok');
               render();
             },
           },
@@ -687,12 +694,12 @@ function handleLlmErrorWithGuidance(err: unknown, contextLabel: string): void {
       );
     } else {
       openModal(
-        '纯静态托管跨域（CORS）引导',
-        '当前为纯静态托管环境，不支持同源代理 /api/llm-proxy。请切换原生支持浏览器 CORS 的网关（DeepSeek / OpenAI / OpenRouter），或按 README 本地运行 npm run dev 启用代理。',
+        '该接口不支持网页直接访问',
+        '当前为纯静态网页部署，请切换支持浏览器直连的模型接口（如 DeepSeek、OpenAI、OpenRouter），或按说明在本地启动后使用代理。',
         [
-          { label: '切回免Key演示模式', onClick: () => switchMode('demo') },
+          { label: '切回免配置体验', onClick: () => switchMode('demo') },
           {
-            label: '去修改模型设置',
+            label: '修改模型设置',
             primary: true,
             onClick: () => {
               state.drawerMode = 'settings';
@@ -704,12 +711,11 @@ function handleLlmErrorWithGuidance(err: unknown, contextLabel: string): void {
     }
     return;
   }
-
   toast(`${contextLabel}失败：${safeMsg}`, 'warn');
 }
 
 // ============================================================================
-// Step 1 -> Step 2 (Demo lazy load OR BYOK concurrent queue)
+// Step 1 -> Step 2
 // ============================================================================
 
 async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<string> = new Set()): Promise<void> {
@@ -735,12 +741,11 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
       persistState();
       render();
     } catch (err) {
-      toast(`加载演示数据失败：${(err as Error).message}`, 'warn');
+      toast(`加载数据失败：${(err as Error).message}`, 'warn');
     }
     return;
   }
 
-  // BYOK Mode
   await ensurePresetEvidenceLoaded().catch(() => null);
   const toCallLlm: string[] = [];
   const reusedIds: string[] = [];
@@ -767,17 +772,17 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
     state.maxCompletedStep = Math.max(state.maxCompletedStep, 2);
     state.stale[2] = false;
     persistState();
-    if (reusedIds.length > 0) toast(`已直接复用 ${reusedIds.length} 篇已解析证据矩阵（节省 Token）`, 'ok');
+    if (reusedIds.length > 0) toast(`已直接复用 ${reusedIds.length} 篇已整理文献（为您节省模型额度）`, 'ok');
     render();
     return;
   }
 
   if (!state.byok.apiKey.trim()) {
     openModal(
-      '需要配置 API Key',
-      `共有 ${toCallLlm.length} 篇文献需要实时调用大模型抽取，请先在「模型设置」中填写 OpenAI 兼容 API Key（已有结果仍可只读查看与导出）。`,
+      '请先填写大模型 API Key',
+      `有 ${toCallLlm.length} 篇新文献需要调用大模型实时整理。填写密钥后即可开始，此前已整理的结果仍可直接浏览或导出。`,
       [
-        { label: '切回免Key演示模式', onClick: () => switchMode('demo') },
+        { label: '切回免配置体验', onClick: () => switchMode('demo') },
         {
           label: '去填写 API Key',
           primary: true,
@@ -799,18 +804,14 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
   state.progress = {
     done: 0,
     total: toCallLlm.length,
-    current: '正在准备并发抽取队列…',
+    current: '正在准备读取文献…',
     etaSeconds: null,
     effectiveConcurrency: state.byok.concurrency,
     downgradedTo1: false,
     items: toCallLlm.map((id) => {
       const c = state.catalogData?.catalog.find((x) => x.doc_id === id);
       const lf = state.localFiles.find((x) => x.doc_id === id);
-      return {
-        doc_id: id,
-        label: c?.file_name || lf?.file_name || id,
-        status: 'pending',
-      };
+      return { doc_id: id, label: c?.title || lf?.file_name || id, status: 'pending' };
     }),
   };
   render();
@@ -824,7 +825,7 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
       (id) => {
         const c = state.catalogData?.catalog.find((x) => x.doc_id === id);
         const lf = state.localFiles.find((x) => x.doc_id === id);
-        return c?.file_name || lf?.file_name || id;
+        return c?.title || lf?.file_name || id;
       },
       async (docId, { notify429 }) => {
         if (fatalError) return null;
@@ -836,7 +837,7 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
         if (!docPages) {
           if (statusItem) {
             statusItem.status = 'failed';
-            statusItem.message = '未找到分页文本切片（请重新上传本地 PDF）';
+            statusItem.message = '未找到文本，请重新上传';
           }
           return null;
         }
@@ -867,10 +868,9 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
             controller.abort();
             throw err;
           }
-          // Single-paper isolation (PRD P0-08 / R1-07)
           if (statusItem) {
             statusItem.status = 'failed';
-            statusItem.message = sanitizeErrorMessage((err as Error)?.message || '单篇抽取失败', state.byok.apiKey);
+            statusItem.message = sanitizeErrorMessage((err as Error)?.message || '单篇整理失败', state.byok.apiKey);
           }
           return null;
         }
@@ -889,13 +889,13 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
           render();
         },
         onConcurrencyDowngrade: () => {
-          toast('触发模型网关限流（429），已自动降并发至 1 保稳', 'warn');
+          toast('接口触发限流，已自动放慢速度以确保稳定完成', 'warn');
         },
       }
     );
   } catch (err) {
     if (myRunId !== state.runId) return;
-    handleLlmErrorWithGuidance(fatalError || err, '批量文献抽取');
+    handleLlmErrorWithGuidance(fatalError || err, '文献对比表整理');
   } finally {
     if (myRunId !== state.runId) return;
     state.isBusy = false;
@@ -908,7 +908,7 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
       state.stale[2] = false;
     }
     if (successCount > 0 && !fatalError) {
-      toast(`证据矩阵就绪：共 ${readyIds.length} 篇有效文献`, 'ok');
+      toast(`对比表已生成，共整理 ${readyIds.length} 篇文献`, 'ok');
     }
     persistState();
     render();
@@ -916,7 +916,7 @@ async function goToStep2(forceRecompute = false, forceReextractDocIds: Set<strin
 }
 
 // ============================================================================
-// Step 2 -> Step 3 (Offline subset match OR BYOK LLM gap mining)
+// Step 2 -> Step 3
 // ============================================================================
 
 async function goToStep3(forceRecompute = false): Promise<void> {
@@ -948,7 +948,7 @@ async function goToStep3(forceRecompute = false): Promise<void> {
   }
 
   if (!state.byok.apiKey.trim()) {
-    toast('未填写 API Key，无法实时挖掘缺口（已有结果可只读查看）', 'warn');
+    toast('请先填写 API Key 才能实时分析缺口', 'warn');
     state.drawerMode = 'settings';
     render();
     return;
@@ -974,10 +974,10 @@ async function goToStep3(forceRecompute = false): Promise<void> {
     state.stale[3] = false;
     state.constraintUpdatedBanner = false;
     if (res.warning) toast(res.warning, 'warn');
-    else toast(`已完成跨篇缺口挖掘，共识别 ${res.gaps.length} 个合规缺口`, 'ok');
+    else toast(`已找出 ${res.gaps.length} 个有原文支撑的研究缺口`, 'ok');
   } catch (err) {
     if (myRunId !== state.runId) return;
-    handleLlmErrorWithGuidance(err, '跨篇研究缺口挖掘');
+    handleLlmErrorWithGuidance(err, '研究缺口分析');
   } finally {
     if (myRunId === state.runId) {
       state.isBusy = false;
@@ -990,7 +990,7 @@ async function goToStep3(forceRecompute = false): Promise<void> {
 }
 
 // ============================================================================
-// Step 3 -> Step 4 (Offline constraint scoring & rotation OR BYOK topic gen)
+// Step 3 -> Step 4
 // ============================================================================
 
 async function goToStep4(forceRecompute = false, isRegenerate = false): Promise<void> {
@@ -1026,10 +1026,10 @@ async function goToStep4(forceRecompute = false, isRegenerate = false): Promise<
       state.displayedTopicIds = rot.nextDisplayedIds;
       state.topicRotationOffset = rot.nextOffset;
       if (rot.exhausted) {
-        toast('演示模式该缺口备选选题已全部轮换，切换 BYOK 模式可无限实时生成', 'warn');
+        toast('该缺口的体验选题已全部展示；勾选 2–3 个缺口或配置 API 可生成更多方向', 'warn');
       } else {
         const pinnedCount = rot.nextDisplayedIds.filter((id) => state.starredTopicIds.has(id)).length;
-        toast(`已保留 ${pinnedCount} 张已收藏选题置顶，轮换更新 ${rot.rotatedCount} 张新候选`, 'ok');
+        toast(`已保留 ${pinnedCount} 个收藏选题在顶部，换了 ${rot.rotatedCount} 个新选题`, 'ok');
       }
     } else {
       const rot = rotateTopicsPreservingStarred(candidates, [], state.starredTopicIds, 0, 4);
@@ -1044,7 +1044,7 @@ async function goToStep4(forceRecompute = false, isRegenerate = false): Promise<
   }
 
   if (!state.byok.apiKey.trim()) {
-    toast('未填写 API Key，无法实时生成新选题（已有结果可只读查看与导出）', 'warn');
+    toast('请先填写 API Key 才能实时生成新选题', 'warn');
     state.drawerMode = 'settings';
     render();
     return;
@@ -1084,10 +1084,10 @@ async function goToStep4(forceRecompute = false, isRegenerate = false): Promise<
     state.maxCompletedStep = Math.max(state.maxCompletedStep, 4);
     state.stale[4] = false;
     if (res.warning) toast(res.warning, 'warn');
-    else toast(`已生成 ${state.byokTopics.length} 张可落地经管实证选题卡片`, 'ok');
+    else toast(`已生成 ${state.byokTopics.length} 个可直接开题的实证选题方案`, 'ok');
   } catch (err) {
     if (myRunId !== state.runId) return;
-    handleLlmErrorWithGuidance(err, '实证选题生成');
+    handleLlmErrorWithGuidance(err, '开题选题生成');
   } finally {
     if (myRunId === state.runId) {
       state.isBusy = false;
@@ -1100,13 +1100,13 @@ async function goToStep4(forceRecompute = false, isRegenerate = false): Promise<
 }
 
 // ============================================================================
-// Evidence Drawer (Real lazy pages/{doc_id}.json fetch + Deterministic 3-tier verification)
+// Evidence Drawer
 // ============================================================================
 
 async function openEvidenceDrawer(quoteId: string): Promise<void> {
   const quote = buildQuoteIndex()[quoteId];
   if (!quote) {
-    toast('未找到该引文锚点数据', 'warn');
+    toast('未找到这条引文的原文记录', 'warn');
     return;
   }
   state.drawerMode = 'evidence';
@@ -1117,7 +1117,7 @@ async function openEvidenceDrawer(quoteId: string): Promise<void> {
   render();
 
   const docPages = await loadDocumentPages(quote.doc_id);
-  if (state.currentQuote?.quote_id !== quoteId) return; // stale click guard
+  if (state.currentQuote?.quote_id !== quoteId) return;
 
   state.evidenceDrawerLoading = false;
   if (!docPages) {
@@ -1127,7 +1127,7 @@ async function openEvidenceDrawer(quoteId: string): Promise<void> {
       tier: 'L3',
       matchedPage: null,
       highlightRange: null,
-      reason: '未找到该文献本地分页切片（若为刷新后本地 PDF 且配额降级，请重新上传查看原文）',
+      reason: '未找到本地原文缓存，如需核对请重新上传该 PDF',
     };
     render();
     return;
@@ -1153,7 +1153,7 @@ async function openEvidenceDrawer(quoteId: string): Promise<void> {
 }
 
 // ============================================================================
-// Exports & Clipboard
+// Exports & Reset
 // ============================================================================
 
 function triggerDownload(content: string, mime: string, filename: string): void {
@@ -1188,20 +1188,20 @@ function fallbackCopy(text: string, msg: string): void {
 
 function handleExportCSV(): void {
   if (state.maxCompletedStep < 2 || state.matrixCheckedIds.size === 0) {
-    toast('请先完成 Step 2 并至少勾选 1 篇文献后再导出 CSV', 'warn');
+    toast('请先完成第 2 步并保留至少 1 篇文献后再导出表格', 'warn');
     return;
   }
   const docs = Array.from(state.matrixCheckedIds)
     .map((id) => getEvidenceByDocId(id))
     .filter((d): d is PaperEvidence => d !== null);
   const csv = generateEvidenceCSV(docs);
-  triggerDownload(csv, 'text/csv;charset=utf-8;', 'GapFunnel_文献证据矩阵_11列.csv');
-  toast(`已导出完整 11 列 CSV（1 表头 + ${docs.length} 篇文献，UTF-8 BOM）`, 'ok');
+  triggerDownload(csv, 'text/csv;charset=utf-8;', 'GapFunnel_文献对比表.csv');
+  toast(`已导出完整 11 列文献对比表（${docs.length} 篇，可直接用 Excel 打开）`, 'ok');
 }
 
 function handleExportMarkdown(): void {
   if (state.maxCompletedStep < 4) {
-    toast('完成 Step 4 选题生成后方可导出完整 Markdown 开题备忘录', 'warn');
+    toast('完成第 4 步生成选题后，即可导出完整开题备忘录', 'warn');
     return;
   }
   const docs = Array.from(state.matrixCheckedIds)
@@ -1210,7 +1210,7 @@ function handleExportMarkdown(): void {
   const gaps = getCurrentGaps().filter((g) => state.selectedGapIds.has(g.gap_id));
   const topics = getCurrentDisplayedTopics();
   if (state.exportOnlyStarred && topics.filter((t) => state.starredTopicIds.has(t.topic_id)).length === 0) {
-    toast('你勾选了「仅导出已收藏选题」，但当前尚未收藏任何卡片', 'warn');
+    toast('你勾选了「仅导出收藏的选题」，但还没有收藏任何题目', 'warn');
     return;
   }
   const md = generateMemoMarkdown({
@@ -1226,7 +1226,7 @@ function handleExportMarkdown(): void {
     quoteIndex: buildQuoteIndex(),
   });
   triggerDownload(md, 'text/markdown;charset=utf-8;', 'GapFunnel_开题研究备忘录.md');
-  toast('已导出完整 5 章节 Markdown 开题备忘录', 'ok');
+  toast('已导出开题研究备忘录（含选题、缺口与页码引证附录）', 'ok');
 }
 
 async function resetWorkspace(): Promise<void> {
@@ -1234,6 +1234,7 @@ async function resetWorkspace(): Promise<void> {
   state.isBusy = false;
   state.busyStage = null;
   state.step = 1;
+  state.step1Tab = 'packs';
   state.maxCompletedStep = 0;
   state.stale = { 2: false, 3: false, 4: false };
   state.constraintUpdatedBanner = false;
@@ -1256,12 +1257,12 @@ async function resetWorkspace(): Promise<void> {
   state.pagesCache.clear();
   clearWorkspaceStorage();
   await clearAllLocalPdfPages();
-  toast('已清空工作区并回收全部 IndexedDB 本地 PDF 缓存', 'ok');
+  toast('已重置，可以重新挑选文献开始', 'ok');
   render();
 }
 
 // ============================================================================
-// Rendering
+// Rendering (Flat, Clarified, Progressive Disclosure)
 // ============================================================================
 
 function renderHighlightedPage(rawText: string, range: { start: number; end: number } | null): string {
@@ -1277,9 +1278,12 @@ function renderHighlightedPage(rawText: string, range: { start: number; end: num
 function renderStep1(): string {
   const cat = state.catalogData;
   if (!cat) {
-    return `<section class="card"><p>正在加载 58 篇文献样本目录（catalog.json）…</p></section>`;
+    return `<div style="padding:48px 0;text-align:center;color:var(--text-muted);">正在加载文献目录…</div>`;
   }
   const totalSel = totalSelectedCount();
+  const readableCount = cat.catalog.filter((c) => c.text_quality === 'ok').length;
+  const unreadableCount = cat.catalog.length - readableCount;
+
   const filteredCatalog = cat.catalog.filter((c: CatalogItem) => {
     if (state.onlyShowDemo24 && !c.has_preparsed_evidence) return false;
     if (state.catalogSeries !== 'ALL' && c.series !== state.catalogSeries) return false;
@@ -1290,100 +1294,40 @@ function renderStep1(): string {
     return true;
   });
 
-  const readableCount = cat.catalog.filter((c) => c.text_quality === 'ok').length;
-  const unreadableCount = cat.catalog.length - readableCount;
+  const constraintCount =
+    (state.constraints.research_interest.trim() ? 1 : 0) +
+    state.constraints.preferred_data.length +
+    state.constraints.preferred_methods.length;
 
-  return `
-    ${
-      totalSel > 20
-        ? `<div class="banner banner-amber"><span>⚠ 当前已选 <strong>${totalSel}</strong> 篇（超过推荐 20 篇），实时解析将增加耗时与 API 成本，建议分批（上限 30 篇）。</span></div>`
-        : ''
-    }
-
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">一键载入「AI 与就业」精选演示文献包（零配置新手推荐）</h2>
-          <p class="section-sub">全部 24 篇绿标文献均已通过构建期物理页文本质检与 L1 原文核验，点击即可免 Key 完整走通 4 步漏斗。</p>
-        </div>
-        <span class="badge badge-green">已选 ${totalSel} / 30 篇</span>
-      </div>
+  let tabBody = '';
+  if (state.step1Tab === 'packs') {
+    tabBody = `
       <div class="pack-grid">
         ${cat.presetPacks
-          .map(
-            (p) => `
-          <div class="pack-card ${state.activePackId === p.id ? 'selected' : ''}" data-action="select-pack" data-id="${p.id}">
-            <div>
-              <div class="pack-top">
-                <span class="pack-name">${escapeHtml(p.name)}</span>
-                <span class="badge badge-blue">${escapeHtml(p.badge)} · ${p.count}篇</span>
-              </div>
-              <p class="pack-desc">${escapeHtml(p.desc)}</p>
-            </div>
-            <div class="pack-foot">
-              <span>${state.activePackId === p.id ? '✓ 当前已载入' : '点击一键载入此包 →'}</span>
-              <span style="color:var(--text-muted);font-weight:400;">24篇真实物理页溯源</span>
-            </div>
-          </div>`
-          )
+          .map((p) => {
+            const plain = PACK_PLAIN_HOOKS[p.id] || { kicker: `${p.count} 篇文献`, hook: p.desc };
+            const isSel = state.activePackId === p.id;
+            return `
+              <article class="pack-card ${isSel ? 'selected' : ''}">
+                <div>
+                  <div class="pack-kicker">
+                    <span>${escapeHtml(plain.kicker)}</span>
+                    ${isSel ? '<span class="badge badge-green">已选中</span>' : ''}
+                  </div>
+                  <h2 class="pack-name">${escapeHtml(p.name.replace(/^包\s*\d+：/, ''))}</h2>
+                  <p class="pack-question">${escapeHtml(plain.hook)}</p>
+                </div>
+                <div class="pack-actions">
+                  <button class="btn btn-sm btn-ghost" data-action="select-pack" data-id="${p.id}">仅勾选 (${p.count}篇)</button>
+                  <button class="btn btn-sm btn-primary" data-action="select-pack-and-go" data-id="${p.id}">选这个并开始 →</button>
+                </div>
+              </article>`;
+          })
           .join('')}
       </div>
-    </section>
-
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">上传本地自备 PDF 文献 <span class="badge ${state.mode === 'byok' ? 'badge-green' : 'badge-gray'}">${
-            state.mode === 'byok' ? 'BYOK实时解析已就绪（pdf.js本地worker）' : '切至BYOK模式启用实时解析'
-          }</span></h2>
-          <p class="section-sub">浏览器本地提取物理页文本（不上传服务器），单文件 ≤25MB；自动单篇隔离扫描件（&lt;200字符）、加密与损坏 PDF。</p>
-        </div>
-      </div>
-      <div id="uploadZone" class="upload-zone">
-        <div>
-          <div style="font-weight:600;margin-bottom:2px;">拖拽本地 .pdf 至此，或点击右侧选择文件（支持与 58 篇样本库混选）</div>
-          <div style="font-size:12px;color:var(--text-muted);">推荐单次 5–20 篇；混选时已预解析绿标文献自动复用省 Token（行内可点重抽）。</div>
-        </div>
-        <label class="btn btn-soft">
-          ＋ 选择本地 PDF
-          <input id="localPdfInput" type="file" multiple accept=".pdf" style="display:none;" />
-        </label>
-      </div>
-      ${
-        state.localFiles.length > 0
-          ? `<div class="local-file-list">
-              ${state.localFiles
-                .map(
-                  (f) => `
-                <div class="local-file-row">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span class="badge ${f.status === 'ready' ? 'badge-violet' : 'badge-red'}">${
-                      f.status === 'ready' ? `本地PDF · ${f.page_count}页` : '已单篇隔离跳过'
-                    }</span>
-                    <strong>${escapeHtml(f.file_name)}</strong>
-                    <span style="color:var(--text-muted);font-size:12px;">${f.size_mb} MB · ${f.valid_char_count} 有效字符</span>
-                    ${f.error_message ? `<span class="badge badge-red">${escapeHtml(f.error_message)}</span>` : ''}
-                  </div>
-                  <button class="btn btn-sm btn-ghost" style="color:var(--rose);" data-action="remove-local" data-id="${f.doc_id}">移除</button>
-                </div>`
-                )
-                .join('')}
-            </div>`
-          : ''
-      }
-    </section>
-
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">课程「AI 与就业」完整样本库（共 ${cat.catalog.length} 篇 · ${readableCount} 篇可读 / ${unreadableCount} 篇不可读已禁用）</h2>
-          <p class="section-sub">24 篇绿标支持免 Key 演示；其余 ${readableCount - 24} 篇灰标支持 BYOK 实时抽取；${unreadableCount} 篇扫描件/乱码篇目已构建期检出禁用。</p>
-        </div>
-        <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer;">
-          <input id="onlyDemoToggle" type="checkbox" ${state.onlyShowDemo24 ? 'checked' : ''} />
-          仅显示免 Key 可演示（24 篇）
-        </label>
-      </div>
+    `;
+  } else if (state.step1Tab === 'library') {
+    tabBody = `
       <div class="toolbar">
         <div class="toolbar-left">
           <div class="pill-tabs">
@@ -1391,28 +1335,31 @@ function renderStep1(): string {
               .map(
                 (s) =>
                   `<button class="pill-tab ${state.catalogSeries === s ? 'active' : ''}" data-action="cat-series" data-val="${s}">${
-                    s === 'ALL' ? '全部系列' : `${s} 系列`
+                    s === 'ALL' ? '全部' : `${s} 系列`
                   }</button>`
               )
               .join('')}
           </div>
-          <input id="catSearchInput" class="input" style="width:260px;" placeholder="搜索编号、篇名、作者或年份..." value="${escapeHtml(state.catalogSearch)}" />
+          <input id="catSearchInput" class="input" style="width:260px;" placeholder="搜论文标题、作者、年份或编号…" value="${escapeHtml(state.catalogSearch)}" />
         </div>
-        <div class="toolbar-right" style="font-size:12.5px;color:var(--text-muted);">
-          展示 ${filteredCatalog.length} 篇 · 已勾选样本库 ${state.selectedSampleIds.size} 篇
+        <div class="toolbar-right">
+          <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
+            <input id="onlyDemoToggle" type="checkbox" ${state.onlyShowDemo24 ? 'checked' : ''} />
+            只看免配置可体验的 24 篇（共 ${cat.catalog.length} 篇，${unreadableCount} 篇扫描件已自动屏蔽）
+          </label>
         </div>
       </div>
       <div class="table-wrap catalog-scroll">
         <table>
           <thead>
             <tr>
-              <th style="width:42px;">选</th>
+              <th style="width:44px;">选择</th>
               <th style="width:68px;">编号</th>
-              <th>篇名与作者</th>
-              <th style="width:68px;">年份</th>
-              <th style="width:62px;">语种</th>
-              <th style="width:68px;">页数</th>
-              <th style="width:140px;">质检分层</th>
+              <th>论文标题与作者</th>
+              <th style="width:72px;">年份</th>
+              <th style="width:66px;">语种</th>
+              <th style="width:70px;">页数</th>
+              <th style="width:130px;">可用状态</th>
             </tr>
           </thead>
           <tbody>
@@ -1423,13 +1370,11 @@ function renderStep1(): string {
                 const checked = state.selectedSampleIds.has(c.doc_id);
                 return `
                   <tr class="${unreadable || lockedDemo ? 'disabled-row' : ''}">
-                    <td>
-                      <input type="checkbox" data-action="toggle-sample" data-id="${c.doc_id}" ${checked ? 'checked' : ''} ${unreadable ? 'disabled' : ''} />
-                    </td>
+                    <td><input type="checkbox" data-action="toggle-sample" data-id="${c.doc_id}" ${checked ? 'checked' : ''} ${unreadable ? 'disabled' : ''} /></td>
                     <td><strong>${c.doc_id}</strong></td>
                     <td>
                       <div style="font-weight:600;color:var(--text);">${escapeHtml(c.title)}</div>
-                      <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(c.authors)}</div>
+                      <div style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(c.authors)}</div>
                     </td>
                     <td>${c.year}</td>
                     <td><span class="badge ${c.language === 'en' ? 'badge-blue' : 'badge-gray'}">${c.language === 'en' ? '英文' : '中文'}</span></td>
@@ -1437,10 +1382,10 @@ function renderStep1(): string {
                     <td>
                       ${
                         unreadable
-                          ? `<span class="badge badge-red" title="构建期质检有效字符不足或乱码率过高">无可用文本层</span>`
+                          ? `<span class="badge badge-red">扫描件不可读</span>`
                           : c.has_preparsed_evidence
-                          ? `<span class="badge badge-green">免Key可演示</span>`
-                          : `<span class="badge badge-gray">需BYOK解析</span>`
+                          ? `<span class="badge badge-green">免配置可用</span>`
+                          : `<span class="badge badge-gray">需填 API Key</span>`
                       }
                     </td>
                   </tr>`;
@@ -1449,26 +1394,103 @@ function renderStep1(): string {
           </tbody>
         </table>
       </div>
-    </section>
-
-    <section class="card">
-      <div class="collapse-head" data-action="toggle-constraints">
+    `;
+  } else {
+    tabBody = `
+      <div id="uploadZone" class="upload-zone">
         <div>
-          <h2 class="section-title">研究兴趣与数据/方法约束（可选折叠，不填亦可直接运行）</h2>
-          <p class="section-sub">仅修改此处绝不触发 Step 2 矩阵重抽；演示模式在 Step 4 按命中计分排序并高亮「命中约束」标签。</p>
+          <div style="font-weight:700;font-size:15px;margin-bottom:4px;">把你的论文 PDF 拖到这里，或点击右侧选择</div>
+          <div style="font-size:13px;color:var(--text-muted);">
+            支持 5–20 篇中英文 PDF（单篇 ≤25MB），纯浏览器本地读取不留存隐私；扫描件或加密文件会自动跳过不影响其它论文。
+          </div>
         </div>
-        <button class="btn btn-sm">${state.constraintsOpen ? '收起 ▲' : '展开设置 ▼'}</button>
+        <label class="btn btn-primary">
+          ＋ 选择本地 PDF
+          <input id="localPdfInput" type="file" multiple accept=".pdf" style="display:none;" />
+        </label>
+      </div>
+      ${
+        state.mode === 'demo'
+          ? `<div class="banner banner-blue" style="margin-top:14px;">
+              <span>提示：解析你自己的新 PDF 需要先在右上角填写大模型 API Key（如 DeepSeek / OpenAI）。</span>
+              <button class="btn btn-sm btn-soft" data-action="open-settings">去填写 API Key</button>
+            </div>`
+          : ''
+      }
+      ${
+        state.localFiles.length > 0
+          ? `<div class="local-file-list">
+              ${state.localFiles
+                .map(
+                  (f) => `
+                <div class="local-file-row">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="badge ${f.status === 'ready' ? 'badge-green' : 'badge-red'}">${
+                      f.status === 'ready' ? `已读取 · ${f.page_count} 页` : '已跳过'
+                    }</span>
+                    <strong>${escapeHtml(f.file_name)}</strong>
+                    <span style="color:var(--text-muted);font-size:12.5px;">${f.size_mb} MB</span>
+                    ${f.error_message ? `<span class="badge badge-red">${escapeHtml(f.error_message)}</span>` : ''}
+                  </div>
+                  <button class="btn btn-sm btn-ghost" style="color:var(--rose);" data-action="remove-local" data-id="${f.doc_id}">移除</button>
+                </div>`
+                )
+                .join('')}
+            </div>`
+          : ''
+      }
+    `;
+  }
+
+  return `
+    <div class="stage-intro">
+      <div>
+        <h1 class="stage-heading">第 1 步：挑选一批要分析的文献</h1>
+        <p class="stage-lead">第一次用？直接点下面任意一套主题文献包的<strong>「选这个并开始 →」</strong>，无需配置即可在 1 分钟内走完「整理对比表 → 找研究缺口 → 生成开题选题」。</p>
+      </div>
+      <span class="badge ${totalSel > 0 ? 'badge-green' : 'badge-gray'}">当前已选 ${totalSel} 篇（建议 5–20 篇）</span>
+    </div>
+
+    ${
+      totalSel > 20
+        ? `<div class="banner banner-amber"><span>当前已选 <strong>${totalSel}</strong> 篇（超过建议的 20 篇），实时分析耗时与模型费用会上升，建议先精简到 20 篇以内。</span></div>`
+        : ''
+    }
+
+    <div class="source-tabs" role="tablist">
+      <button class="source-tab ${state.step1Tab === 'packs' ? 'active' : ''}" data-action="step1-tab" data-val="packs">
+        推荐主题文献包 <span class="tab-count">3 套</span>
+      </button>
+      <button class="source-tab ${state.step1Tab === 'library' ? 'active' : ''}" data-action="step1-tab" data-val="library">
+        自选课程文献库 <span class="tab-count">${readableCount} 篇可读</span>
+      </button>
+      <button class="source-tab ${state.step1Tab === 'upload' ? 'active' : ''}" data-action="step1-tab" data-val="upload">
+        上传自己的 PDF <span class="tab-count">${state.localFiles.length}</span>
+      </button>
+    </div>
+
+    ${tabBody}
+
+    <div class="flat-section">
+      <div class="collapse-bar" data-action="toggle-constraints">
+        <div>
+          <strong style="font-size:14px;color:var(--text);">想限定自己的研究方向、常用数据或计量方法？（可选）</strong>
+          <span style="font-size:13px;color:var(--text-muted);margin-left:8px;">
+            ${constraintCount > 0 ? `已设定 ${constraintCount} 项偏好，将在第 4 步优先推荐匹配选题` : '不填也能直接运行，系统会按文献自动发散'}
+          </span>
+        </div>
+        <span style="font-size:13px;font-weight:600;color:var(--primary);">${state.constraintsOpen ? '收起 ▲' : '展开设定 ▼'}</span>
       </div>
       ${
         state.constraintsOpen
-          ? `<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          ? `<div class="collapse-body">
               <div class="form-group">
-                <label class="form-label">一句话研究兴趣方向 / 关键词</label>
+                <label class="form-label">你最想研究的方向或关键词</label>
                 <input id="interestInput" class="input" style="width:100%;" placeholder="例如：生成式AI对中国青年就业与技能溢价的影响" value="${escapeHtml(state.constraints.research_interest)}" />
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
                 <div>
-                  <label class="form-label">偏好公开数据源（多选）</label>
+                  <label class="form-label">手头能拿到的公开数据（可多选）</label>
                   <div class="chip-group">
                     ${DATA_OPTIONS.map(
                       (d) =>
@@ -1477,7 +1499,7 @@ function renderStep1(): string {
                   </div>
                 </div>
                 <div>
-                  <label class="form-label">偏好计量识别方法（多选）</label>
+                  <label class="form-label">偏好的实证计量方法（可多选）</label>
                   <div class="chip-group">
                     ${METHOD_OPTIONS.map(
                       (m) =>
@@ -1489,7 +1511,7 @@ function renderStep1(): string {
             </div>`
           : ''
       }
-    </section>
+    </div>
   `;
 }
 
@@ -1498,22 +1520,22 @@ function renderStep2(): string {
     const pct = state.progress.total > 0 ? Math.round((state.progress.done / state.progress.total) * 100) : 0;
     const etaLabel =
       state.progress.etaSeconds === null
-        ? '预计耗时估算中…'
-        : `预计剩余约 ${state.progress.etaSeconds} 秒（当前并发度 ${state.progress.effectiveConcurrency}）`;
+        ? '正在估算剩余时间…'
+        : `预计还需约 ${state.progress.etaSeconds} 秒`;
     return `
-      <section class="card" style="max-width:720px;margin:36px auto;padding:28px;">
-        <h2 style="margin:0 0 8px;">正在逐篇抽取经管 9 字段证据矩阵…</h2>
-        <p style="color:var(--text-muted);margin:0 0 12px;">
-          已解析 <strong>${state.progress.done} / ${state.progress.total}</strong> 篇 · ${etaLabel}
-          ${state.progress.downgradedTo1 ? '<span class="badge badge-amber" style="margin-left:6px;">429已自动降并发至1</span>' : ''}
+      <div class="progress-panel">
+        <h2 style="margin:0 0 8px;font-size:18px;">正在为您逐篇整理文献对比表…</h2>
+        <p style="color:var(--text-secondary);margin:0 0 12px;">
+          已完成 <strong>${state.progress.done} / ${state.progress.total}</strong> 篇 · ${etaLabel}
+          ${state.progress.downgradedTo1 ? '<span class="badge badge-amber" style="margin-left:6px;">限流降速保稳中</span>' : ''}
         </p>
         <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-        <div style="font-size:12.5px;color:var(--text-secondary);margin:8px 0 14px;">当前处理：${escapeHtml(state.progress.current)}</div>
-        <div style="max-height:200px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-bottom:16px;font-size:12.5px;">
+        <div style="font-size:13px;color:var(--text-muted);margin:8px 0 16px;">正在处理：${escapeHtml(state.progress.current)}</div>
+        <div style="max-height:200px;overflow-y:auto;border-top:1px solid var(--border);padding-top:8px;margin-bottom:16px;font-size:13px;">
           ${state.progress.items
             .map(
               (it) =>
-                `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--border);">
+                `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--border);">
                   <span>${escapeHtml(it.label)}</span>
                   <span class="badge ${
                     it.status === 'success'
@@ -1523,15 +1545,15 @@ function renderStep2(): string {
                       : it.status === 'running'
                       ? 'badge-blue'
                       : 'badge-gray'
-                  }">${it.status === 'success' ? '完成' : it.status === 'failed' ? `失败:${escapeHtml(it.message || '')}` : it.status === 'running' ? '解析中…' : '排队中'}</span>
+                  }">${it.status === 'success' ? '已完成' : it.status === 'failed' ? `跳过：${escapeHtml(it.message || '')}` : it.status === 'running' ? '整理中…' : '等待中'}</span>
                 </div>`
             )
             .join('')}
         </div>
         <div style="text-align:right;">
-          <button class="btn" data-action="cancel-busy">取消当前解析（AbortController）</button>
+          <button class="btn" data-action="cancel-busy">停止整理</button>
         </div>
-      </section>
+      </div>
     `;
   }
 
@@ -1554,166 +1576,170 @@ function renderStep2(): string {
   const failedItems = state.progress.items.filter((it) => it.status === 'failed');
 
   return `
+    <div class="stage-intro">
+      <div>
+        <h1 class="stage-heading">第 2 步：核对文献对比表（共 ${rows.length} 篇）</h1>
+        <p class="stage-lead">系统已把每篇论文的核心变量、计量方法和结论拉齐到同一张表里，方便横向比较。</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="pill-tabs">
+          <button class="pill-tab ${!isFull ? 'active' : ''}" data-action="matrix-view" data-val="compact">精简 5 列（推荐）</button>
+          <button class="pill-tab ${isFull ? 'active' : ''}" data-action="matrix-view" data-val="full">完整 9 列</button>
+        </div>
+        <button class="btn btn-soft" data-action="export-csv" ${state.matrixCheckedIds.size === 0 ? 'disabled' : ''}>导出 Excel 表格 (.csv)</button>
+      </div>
+    </div>
+
+    <div class="guide-strip">
+      <span><strong>怎么用这一步：</strong>取消勾选不想纳入的文献；点任意蓝色页码按钮（如 <code>A1 · P.1</code>）可随时查看原论文标黄句子，核实绝无编造。</span>
+      <span class="badge badge-green">已纳入下一步：${state.matrixCheckedIds.size} 篇</span>
+    </div>
+
     ${
       state.stale[2]
         ? `<div class="banner banner-amber">
-            <span>⚠ 上游 Step 1 文献清单已变更，当前保留上一版矩阵供对照。</span>
-            <button class="btn btn-sm btn-primary" data-action="recompute-step2">按最新文献重抽矩阵</button>
+            <span>你在第 1 步调整了文献清单，是否按最新清单刷新对比表？</span>
+            <button class="btn btn-sm btn-primary" data-action="recompute-step2">刷新对比表</button>
           </div>`
         : ''
     }
     ${
       failedItems.length > 0
         ? `<div class="banner banner-rose">
-            <span>⚠ ${failedItems.length} 篇文献单篇抽取失败已隔离跳过，其余 ${rows.length} 篇正常保留可用。</span>
+            <span>${failedItems.length} 篇文献整理失败已跳过，其余 ${rows.length} 篇不受影响。</span>
             <button class="btn btn-sm" data-action="retry-failed-docs">重试失败篇目</button>
           </div>`
         : ''
     }
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Step 2 · 经管实证文献证据矩阵（有效 ${rows.length} 篇 · 已勾选进入下游 ${state.matrixCheckedIds.size} 篇）</h2>
-          <p class="section-sub">默认呈现「核心 5 列紧凑视图」适配 1280px 桌面阅读；可一键切换完整 9 列或点击来源徽章抽查物理页原文。</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <div class="pill-tabs">
-            <button class="pill-tab ${!isFull ? 'active' : ''}" data-action="matrix-view" data-val="compact">核心 5 列紧凑视图</button>
-            <button class="pill-tab ${isFull ? 'active' : ''}" data-action="matrix-view" data-val="full">完整 9 列视图</button>
-          </div>
-          <button class="btn btn-soft" data-action="export-csv" ${state.matrixCheckedIds.size === 0 ? 'disabled' : ''}>⬇ 导出完整 11 列 CSV</button>
-        </div>
-      </div>
 
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <select id="matrixLangSelect" class="select">
-            <option value="ALL" ${state.matrixLang === 'ALL' ? 'selected' : ''}>全部语种</option>
-            <option value="zh" ${state.matrixLang === 'zh' ? 'selected' : ''}>中文期刊</option>
-            <option value="en" ${state.matrixLang === 'en' ? 'selected' : ''}>英文工作论文</option>
-          </select>
-          <select id="matrixMethodSelect" class="select">
-            <option value="ALL" ${state.matrixMethod === 'ALL' ? 'selected' : ''}>全部识别方法</option>
-            ${['DID', 'IV', '面板FE', 'OLS', 'RDD', '理论或综述', '其他']
-              .map((m) => `<option value="${m}" ${state.matrixMethod === m ? 'selected' : ''}>${m}</option>`)
-              .join('')}
-          </select>
-          <input id="matrixSearchInput" class="input" style="width:240px;" placeholder="检索变量、样本或结论关键词..." value="${escapeHtml(state.matrixSearch)}" />
-        </div>
-        <div class="toolbar-right" style="font-size:12.5px;color:var(--text-muted);">
-          点击「人工核对」切换未核对 / 已核对 / 存疑
-        </div>
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <select id="matrixLangSelect" class="select">
+          <option value="ALL" ${state.matrixLang === 'ALL' ? 'selected' : ''}>中英文全部</option>
+          <option value="zh" ${state.matrixLang === 'zh' ? 'selected' : ''}>仅中文期刊</option>
+          <option value="en" ${state.matrixLang === 'en' ? 'selected' : ''}>仅英文论文</option>
+        </select>
+        <select id="matrixMethodSelect" class="select">
+          <option value="ALL" ${state.matrixMethod === 'ALL' ? 'selected' : ''}>全部计量方法</option>
+          ${['DID', 'IV', '面板FE', 'OLS', 'RDD', '理论或综述', '其他']
+            .map((m) => `<option value="${m}" ${state.matrixMethod === m ? 'selected' : ''}>${m}</option>`)
+            .join('')}
+        </select>
+        <input id="matrixSearchInput" class="input" style="width:240px;" placeholder="搜变量、样本或结论关键词…" value="${escapeHtml(state.matrixSearch)}" />
       </div>
+      <div class="toolbar-right" style="font-size:13px;color:var(--text-muted);">
+        点最后一列可标记“已核对 / 存疑”
+      </div>
+    </div>
 
-      <div class="table-wrap">
-        <table class="${isFull ? '' : 'compact-matrix'}">
-          <thead>
-            <tr>
-              <th style="width:36px;">选</th>
-              <th style="min-width:155px;">① 文献标识</th>
-              ${isFull ? '<th style="min-width:165px;">研究问题</th>' : ''}
-              <th style="min-width:180px;">② 核心解释变量 X 及测度</th>
-              <th style="min-width:145px;">③ 被解释变量 Y</th>
-              ${isFull ? '<th style="min-width:160px;">数据来源与样本区间</th>' : ''}
-              <th style="min-width:150px;">④ 识别策略与计量方法</th>
-              <th style="min-width:245px;">⑤ 核心结论与原文引证</th>
-              ${isFull ? '<th style="min-width:185px;">机制与异质性</th><th style="min-width:175px;">作者自述局限</th>' : ''}
-              <th style="width:94px;">人工核对</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows
-              .map((r) => {
-                const checked = state.matrixCheckedIds.has(r.doc_id);
-                const dir = DIR_LABELS[r.finding_direction] || DIR_LABELS.heterogeneous;
-                const revKey: ManualReviewStatus = state.manualReview[r.doc_id] || r.manual_review_status || 'unreviewed';
-                const exp = state.expandedRows.has(r.doc_id);
-                return `
-                  <tr>
-                    <td><input type="checkbox" data-action="toggle-matrix-check" data-id="${r.doc_id}" ${checked ? 'checked' : ''} /></td>
-                    <td>
-                      <div style="font-weight:700;color:var(--primary);display:flex;align-items:center;gap:6px;">
-                        ${escapeHtml(r.doc_id)}
-                        ${
-                          state.mode === 'byok'
-                            ? `<button class="btn btn-sm btn-ghost" style="padding:1px 5px;font-size:11px;" title="强制调用BYOK实时重抽此篇" data-action="force-reextract" data-id="${r.doc_id}">↻重抽</button>`
-                            : ''
-                        }
-                      </div>
-                      <div style="font-size:12.5px;font-weight:600;">${escapeHtml(r.citation_label)}</div>
-                      <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">
-                        <span class="badge ${r.language === 'en' ? 'badge-blue' : 'badge-gray'}">${r.language === 'en' ? 'EN' : 'ZH'}</span>
-                        ${r.truncated_info ? `<span class="badge badge-amber">${escapeHtml(r.truncated_info.label)}</span>` : ''}
-                        ${
-                          !isFull
-                            ? `<button class="btn btn-sm btn-ghost" style="padding:1px 6px;font-size:11px;" data-action="toggle-expand" data-id="${r.doc_id}">${
-                                exp ? '收起4列▲' : '展开全部9列▼'
-                              }</button>`
-                            : ''
-                        }
-                      </div>
-                    </td>
-                    ${isFull ? `<td>${escapeHtml(r.research_question)}</td>` : ''}
-                    <td>${escapeHtml(r.x_variable_and_measure)}</td>
-                    <td>${escapeHtml(r.y_variable)}</td>
-                    ${isFull ? `<td>${escapeHtml(r.data_and_sample)}</td>` : ''}
-                    <td>
-                      <div>${escapeHtml(r.identification_strategy)}</div>
-                      <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">
-                        ${(r.method_tags || []).map((m) => `<span class="badge badge-gray">${escapeHtml(m)}</span>`).join('')}
-                      </div>
-                    </td>
-                    <td>
-                      <div style="margin-bottom:4px;"><span class="badge ${dir.cls}">${dir.name}</span></div>
-                      <div>${escapeHtml(r.core_findings)}</div>
-                      <div style="margin-top:6px;">
-                        ${(r.verified_quotes || [])
-                          .map(
-                            (q) =>
-                              `<button class="quote-chip" data-action="open-quote" data-id="${q.quote_id}">
-                                <span class="dot" style="${q.verified_status === 'unverified' ? 'background:var(--rose);' : ''}"></span>
-                                ${escapeHtml(q.doc_id)} · P.${q.matched_page_num ?? q.page_num}
-                              </button>`
-                          )
-                          .join('')}
-                      </div>
-                    </td>
-                    ${isFull ? `<td>${escapeHtml(r.mechanism_and_heterogeneity)}</td><td>${escapeHtml(r.author_limitations)}</td>` : ''}
-                    <td>
-                      <button class="badge ${REVIEW_BADGE_CLS[revKey]}" style="cursor:pointer;" data-action="cycle-review" data-id="${r.doc_id}">${REVIEW_STATUS_NAMES[revKey]}</button>
-                    </td>
-                  </tr>
-                  ${
-                    !isFull && exp
-                      ? `<tr>
-                          <td colspan="7" style="padding:0;">
-                            <div class="expand-detail">
-                              <div><strong>研究问题</strong>${escapeHtml(r.research_question)}</div>
-                              <div><strong>数据来源与样本区间</strong>${escapeHtml(r.data_and_sample)}</div>
-                              <div><strong>机制与异质性发现</strong>${escapeHtml(r.mechanism_and_heterogeneity)}</div>
-                              <div><strong>作者自述局限</strong>${escapeHtml(r.author_limitations)}</div>
-                            </div>
-                          </td>
-                        </tr>`
-                      : ''
-                  }`;
-              })
-              .join('')}
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <div class="table-wrap">
+      <table class="${isFull ? '' : 'compact-matrix'}">
+        <thead>
+          <tr>
+            <th style="width:42px;">纳入</th>
+            <th style="width:${isFull ? '160px' : '17%'};">论文</th>
+            ${isFull ? '<th style="min-width:170px;">研究问题</th>' : ''}
+            <th style="width:${isFull ? '185px' : '19%'};">核心解释变量 X</th>
+            <th style="width:${isFull ? '155px' : '15%'};">被解释变量 Y</th>
+            ${isFull ? '<th style="min-width:165px;">数据与样本</th>' : ''}
+            <th style="width:${isFull ? '155px' : '15%'};">识别方法</th>
+            <th style="width:${isFull ? '260px' : '24%'};">核心结论与原文页码</th>
+            ${isFull ? '<th style="min-width:190px;">机制与异质性</th><th style="min-width:180px;">作者自述局限</th>' : ''}
+            <th style="width:88px;">人工核对</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map((r) => {
+              const checked = state.matrixCheckedIds.has(r.doc_id);
+              const dir = DIR_LABELS[r.finding_direction] || DIR_LABELS.heterogeneous;
+              const revKey: ManualReviewStatus = state.manualReview[r.doc_id] || r.manual_review_status || 'unreviewed';
+              const exp = state.expandedRows.has(r.doc_id);
+              return `
+                <tr>
+                  <td><input type="checkbox" data-action="toggle-matrix-check" data-id="${r.doc_id}" ${checked ? 'checked' : ''} /></td>
+                  <td>
+                    <div style="font-weight:700;color:var(--primary);display:flex;align-items:center;gap:6px;">
+                      ${escapeHtml(r.doc_id)}
+                      ${
+                        state.mode === 'byok'
+                          ? `<button class="btn btn-sm btn-ghost" style="padding:1px 5px;font-size:11.5px;" title="重新调用模型抽取此篇" data-action="force-reextract" data-id="${r.doc_id}">重抽</button>`
+                          : ''
+                      }
+                    </div>
+                    <div style="font-size:13px;font-weight:600;margin-top:2px;">${escapeHtml(r.citation_label)}</div>
+                    <div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                      <span class="badge ${r.language === 'en' ? 'badge-blue' : 'badge-gray'}">${r.language === 'en' ? '英文' : '中文'}</span>
+                      ${r.truncated_info ? `<span class="badge badge-amber">${escapeHtml(r.truncated_info.label)}</span>` : ''}
+                      ${
+                        !isFull
+                          ? `<button class="btn btn-sm btn-ghost" style="padding:2px 6px;font-size:12px;" data-action="toggle-expand" data-id="${r.doc_id}">${
+                              exp ? '收起详情 ▲' : '看全部 9 项 ▼'
+                            }</button>`
+                          : ''
+                      }
+                    </div>
+                  </td>
+                  ${isFull ? `<td>${escapeHtml(r.research_question)}</td>` : ''}
+                  <td>${escapeHtml(r.x_variable_and_measure)}</td>
+                  <td>${escapeHtml(r.y_variable)}</td>
+                  ${isFull ? `<td>${escapeHtml(r.data_and_sample)}</td>` : ''}
+                  <td>
+                    <div>${escapeHtml(r.identification_strategy)}</div>
+                    <div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap;">
+                      ${(r.method_tags || []).map((m) => `<span class="badge badge-gray">${escapeHtml(m)}</span>`).join('')}
+                    </div>
+                  </td>
+                  <td>
+                    <div style="margin-bottom:5px;"><span class="badge ${dir.cls}">${dir.name}</span></div>
+                    <div>${escapeHtml(r.core_findings)}</div>
+                    <div style="margin-top:7px;">
+                      ${(r.verified_quotes || [])
+                        .map(
+                          (q) =>
+                            `<button class="quote-chip" data-action="open-quote" data-id="${q.quote_id}" title="点击查看原论文标黄片段">
+                              <span class="dot" style="${q.verified_status === 'unverified' ? 'background:var(--rose);' : ''}"></span>
+                              查原文 ${escapeHtml(q.doc_id)} · P.${q.matched_page_num ?? q.page_num}
+                            </button>`
+                        )
+                        .join('')}
+                    </div>
+                  </td>
+                  ${isFull ? `<td>${escapeHtml(r.mechanism_and_heterogeneity)}</td><td>${escapeHtml(r.author_limitations)}</td>` : ''}
+                  <td>
+                    <button class="badge ${REVIEW_BADGE_CLS[revKey]}" style="cursor:pointer;" data-action="cycle-review" data-id="${r.doc_id}">${REVIEW_STATUS_NAMES[revKey]}</button>
+                  </td>
+                </tr>
+                ${
+                  !isFull && exp
+                    ? `<tr>
+                        <td colspan="7" style="padding:0;">
+                          <div class="expand-detail">
+                            <div><strong>研究问题</strong>${escapeHtml(r.research_question)}</div>
+                            <div><strong>数据来源与样本区间</strong>${escapeHtml(r.data_and_sample)}</div>
+                            <div><strong>机制与异质性发现</strong>${escapeHtml(r.mechanism_and_heterogeneity)}</div>
+                            <div><strong>作者自述局限</strong>${escapeHtml(r.author_limitations)}</div>
+                          </div>
+                        </td>
+                      </tr>`
+                    : ''
+                }`;
+            })
+            .join('')}
+        </tbody>
+      </table>
+    </div>
   `;
 }
 
 function renderStep3(): string {
   if (state.isBusy && state.busyStage === 'gaps') {
     return `
-      <section class="card" style="max-width:600px;margin:48px auto;text-align:center;padding:34px;">
-        <h2 style="margin:0 0 8px;">正在基于封闭引文白名单挖掘跨篇研究缺口…</h2>
-        <p style="color:var(--text-muted);margin:0 0 18px;">系统严格限定模型仅引用 Step 2 已核验的 quote_id，并对冲突型缺口做双边完整性校验。</p>
-        <button class="btn" data-action="cancel-busy">取消任务</button>
-      </section>
+      <div class="progress-panel" style="text-align:center;">
+        <h2 style="margin:0 0 8px;font-size:18px;">正在交叉比对论文，为您定位研究缺口…</h2>
+        <p style="color:var(--text-secondary);margin:0 0 18px;">每条研究缺口都必须关联至少 2 篇已选论文，并严格绑定真实原文页码。</p>
+        <button class="btn" data-action="cancel-busy">停止分析</button>
+      </div>
     `;
   }
 
@@ -1722,112 +1748,116 @@ function renderStep3(): string {
   const quoteIdx = buildQuoteIndex();
 
   return `
+    <div class="stage-intro">
+      <div>
+        <h1 class="stage-heading">第 3 步：挑选最感兴趣的研究缺口（共 ${allMatched.length} 个）</h1>
+        <p class="stage-lead">系统对比了所选论文的结论矛盾、样本空白、方法局限与机制黑箱，帮您把“还能做什么研究”直接列出来。</p>
+      </div>
+      <span class="badge badge-blue">已勾选 ${state.selectedGapIds.size} / 3 个缺口</span>
+    </div>
+
+    <div class="guide-strip">
+      <span><strong>怎么用这一步：</strong>勾选 <strong>1–3 个</strong>你最想深挖的缺口（也可以在底部写一句你的想法），然后点右下角生成具体开题选题。</span>
+    </div>
+
     ${
       state.stale[3]
         ? `<div class="banner banner-amber">
-            <span>⚠ 上游 Step 2 入选文献已变更，请重算以确保缺口与支撑文献严格对齐。</span>
-            <button class="btn btn-sm btn-primary" data-action="recompute-step3">按最新 ${state.matrixCheckedIds.size} 篇重新挖掘缺口</button>
+            <span>你在第 2 步调整了入选文献，建议刷新研究缺口确保与所选论文一致。</span>
+            <button class="btn btn-sm btn-primary" data-action="recompute-step3">按最新 ${state.matrixCheckedIds.size} 篇刷新缺口</button>
           </div>`
         : ''
     }
     ${
       state.constraintUpdatedBanner
         ? `<div class="banner banner-blue">
-            <span>ℹ 你在 Step 1 更新了研究约束，Step 2 矩阵保持有效未重抽；进入 Step 4 将按新约束排序高亮推荐选题。</span>
+            <span>你的研究偏好已更新，第 2 步对比表无需重跑；进入第 4 步时会按新偏好优先排序选题。</span>
             <button class="btn btn-sm" data-action="dismiss-constraint-banner">知道了</button>
           </div>`
         : ''
     }
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Step 3 · 跨篇研究缺口挖掘（共识别 ${allMatched.length} 个有效缺口 · 已勾选 ${state.selectedGapIds.size} / 3 个锚点）</h2>
-          <p class="section-sub">每条缺口均强制绑定 ≥2 篇当前已勾选文献（结论冲突型双边均 ≥1 篇），点击来源徽章即可对照核验原文。</p>
-        </div>
-      </div>
 
-      <div class="toolbar">
-        <div class="pill-tabs">
-          <button class="pill-tab ${state.gapFilter === 'ALL' ? 'active' : ''}" data-action="gap-filter" data-val="ALL">全部类型 (${allMatched.length})</button>
-          ${(Object.keys(GAP_TYPE_NAMES) as GapType[])
-            .map((k) => {
-              const cnt = allMatched.filter((g) => g.gap_type === k).length;
-              return `<button class="pill-tab ${state.gapFilter === k ? 'active' : ''}" data-action="gap-filter" data-val="${k}">${GAP_TYPE_NAMES[k]} (${cnt})</button>`;
-            })
-            .join('')}
-        </div>
+    <div class="toolbar">
+      <div class="pill-tabs">
+        <button class="pill-tab ${state.gapFilter === 'ALL' ? 'active' : ''}" data-action="gap-filter" data-val="ALL">全部 (${allMatched.length})</button>
+        ${(Object.keys(GAP_TYPE_NAMES) as GapType[])
+          .map((k) => {
+            const cnt = allMatched.filter((g) => g.gap_type === k).length;
+            return `<button class="pill-tab ${state.gapFilter === k ? 'active' : ''}" data-action="gap-filter" data-val="${k}">${GAP_TYPE_NAMES[k]} (${cnt})</button>`;
+          })
+          .join('')}
       </div>
+    </div>
 
-      ${
-        filtered.length === 0
-          ? `<div class="banner banner-rose" style="display:block;padding:18px;">
-              <strong>当前自定义文献组合在免 Key 演示池中无满足「≥2 篇有效交集（且冲突双边非空）」的预置缺口</strong>
-              <p style="margin:6px 0 10px;">建议返回 Step 1 点击任一预设演示包、或在 Step 2 多勾选关联文献；也可切换 BYOK 模式实时推理挖掘。</p>
-              <button class="btn btn-sm btn-primary" data-action="jump-step" data-val="1">返回 Step 1 选预设包</button>
-            </div>`
-          : `<div class="gap-list">
-              ${filtered
-                .map((g) => {
-                  const checked = state.selectedGapIds.has(g.gap_id);
-                  const locked = !checked && state.selectedGapIds.size >= 3;
-                  return `
-                    <div class="gap-card ${checked ? 'selected' : ''}">
-                      <div class="gap-header">
-                        <div style="flex:1;">
-                          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                            <span class="badge ${GAP_BADGE_CLS[g.gap_type]}">${GAP_TYPE_NAMES[g.gap_type]}</span>
-                            <span class="badge badge-gray">支撑文献：${g.related_doc_ids.join('、')}（共 ${g.related_doc_ids.length} 篇）</span>
-                          </div>
-                          <div class="gap-title">${escapeHtml(g.title)}</div>
+    ${
+      filtered.length === 0
+        ? `<div class="banner banner-rose" style="display:block;padding:20px;">
+            <strong>当前这几篇自由组合的论文，在免配置演示库里没有直接成对的预置缺口</strong>
+            <p style="margin:8px 0 12px;">建议回到第 1 步选一套推荐主题文献包（或回第 2 步多勾选几篇），也可以配置模型 API 对任意组合实时推理。</p>
+            <button class="btn btn-sm btn-primary" data-action="jump-step" data-val="1">回到第 1 步选推荐包</button>
+          </div>`
+        : `<div class="gap-list">
+            ${filtered
+              .map((g) => {
+                const checked = state.selectedGapIds.has(g.gap_id);
+                const locked = !checked && state.selectedGapIds.size >= 3;
+                return `
+                  <article class="gap-card ${checked ? 'selected' : ''}">
+                    <div class="gap-header">
+                      <div style="flex:1;">
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <span class="badge ${GAP_BADGE_CLS[g.gap_type]}">${GAP_TYPE_NAMES[g.gap_type]}</span>
+                          <span class="badge badge-gray">涉及 ${g.related_doc_ids.length} 篇：${g.related_doc_ids.join('、')}</span>
                         </div>
-                        <label style="display:flex;align-items:center;gap:6px;font-weight:600;color:${checked ? 'var(--primary)' : 'var(--text-secondary)'};cursor:${locked ? 'not-allowed' : 'pointer'};white-space:nowrap;">
-                          <input type="checkbox" data-action="toggle-gap" data-id="${g.gap_id}" ${checked ? 'checked' : ''} ${locked ? 'disabled' : ''} />
-                          ${checked ? '已选作选题锚点' : locked ? '已达上限(3)' : '勾选此缺口'}
-                        </label>
+                        <h2 class="gap-title">${escapeHtml(g.title)}</h2>
                       </div>
-                      <p style="margin:6px 0 8px;color:var(--text-secondary);font-size:13.5px;">${escapeHtml(g.description)}</p>
-                      ${
-                        g.contrast_sides
-                          ? `<div class="contrast-box">
-                              <div class="contrast-side contrast-a"><strong>立场 A（${g.contrast_sides.side_a_docs.join('、')}）：</strong>${escapeHtml(g.contrast_sides.side_a_label)}</div>
-                              <div class="contrast-side contrast-b"><strong>立场 B（${g.contrast_sides.side_b_docs.join('、')}）：</strong>${escapeHtml(g.contrast_sides.side_b_label)}</div>
-                            </div>`
-                          : ''
-                      }
-                      <div style="margin-top:8px;">
-                        <span style="font-size:12px;color:var(--text-muted);margin-right:6px;">原文引证抽查：</span>
-                        ${(g.quote_ids || [])
-                          .map((qid) => {
-                            const q = quoteIdx[qid];
-                            return q
-                              ? `<button class="quote-chip" data-action="open-quote" data-id="${qid}">
-                                  <span class="dot" style="${q.verified_status === 'unverified' ? 'background:var(--rose);' : ''}"></span>
-                                  ${escapeHtml(q.doc_id)} · P.${q.matched_page_num ?? q.page_num}
-                                </button>`
-                              : '';
-                          })
-                          .join('')}
-                      </div>
-                      <input class="note-input" data-action="gap-note" data-id="${g.gap_id}"
-                        placeholder="可选：为该缺口补充一句话个人研究想法备注（将传递至 Step 4 与导出备忘录）..."
-                        value="${escapeHtml(state.gapNotes[g.gap_id] ?? g.user_note ?? '')}" />
-                    </div>`;
-                })
-                .join('')}
-            </div>`
-      }
-    </section>
+                      <label style="display:flex;align-items:center;gap:7px;font-weight:600;color:${checked ? 'var(--primary)' : 'var(--text-secondary)'};cursor:${locked ? 'not-allowed' : 'pointer'};white-space:nowrap;">
+                        <input type="checkbox" data-action="toggle-gap" data-id="${g.gap_id}" ${checked ? 'checked' : ''} ${locked ? 'disabled' : ''} />
+                        ${checked ? '已选定' : locked ? '最多选 3 个' : '选这个缺口'}
+                      </label>
+                    </div>
+                    <p style="margin:6px 0 10px;color:var(--text-secondary);font-size:14px;">${escapeHtml(g.description)}</p>
+                    ${
+                      g.contrast_sides
+                        ? `<div class="contrast-row">
+                            <div class="contrast-item side-a"><strong>观点 A（${g.contrast_sides.side_a_docs.join('、')}）：</strong>${escapeHtml(g.contrast_sides.side_a_label)}</div>
+                            <div class="contrast-item side-b"><strong>观点 B（${g.contrast_sides.side_b_docs.join('、')}）：</strong>${escapeHtml(g.contrast_sides.side_b_label)}</div>
+                          </div>`
+                        : ''
+                    }
+                    <div style="margin-top:8px;">
+                      <span style="font-size:12.5px;color:var(--text-muted);margin-right:6px;">点此核对双方原文：</span>
+                      ${(g.quote_ids || [])
+                        .map((qid) => {
+                          const q = quoteIdx[qid];
+                          return q
+                            ? `<button class="quote-chip" data-action="open-quote" data-id="${qid}">
+                                <span class="dot" style="${q.verified_status === 'unverified' ? 'background:var(--rose);' : ''}"></span>
+                                ${escapeHtml(q.doc_id)} · P.${q.matched_page_num ?? q.page_num}
+                              </button>`
+                            : '';
+                        })
+                        .join('')}
+                    </div>
+                    <input class="note-input" data-action="gap-note" data-id="${g.gap_id}"
+                      placeholder="可选：记一句你的个人想法（会自动带入第 4 步选题与导出的开题备忘录）…"
+                      value="${escapeHtml(state.gapNotes[g.gap_id] ?? g.user_note ?? '')}" />
+                  </article>`;
+              })
+              .join('')}
+          </div>`
+    }
   `;
 }
 
 function renderStep4(): string {
   if (state.isBusy && state.busyStage === 'topics') {
     return `
-      <section class="card" style="max-width:600px;margin:48px auto;text-align:center;padding:34px;">
-        <h2 style="margin:0 0 8px;">正在生成可落地经管实证选题建议卡片…</h2>
-        <p style="color:var(--text-muted);margin:0 0 18px;">系统正在结合你勾选的缺口、备注与研究偏好构建 4 模块实证设计并校验引文白名单。</p>
-        <button class="btn" data-action="cancel-busy">取消任务</button>
-      </section>
+      <div class="progress-panel" style="text-align:center;">
+        <h2 style="margin:0 0 8px;font-size:18px;">正在为您生成可直接开题的实证选题方案…</h2>
+        <p style="color:var(--text-secondary);margin:0 0 18px;">每个方案都会给出中英文题目、变量与识别策略、公开数据源及审稿内生性应对。</p>
+        <button class="btn" data-action="cancel-busy">停止生成</button>
+      </div>
     `;
   }
 
@@ -1835,108 +1865,108 @@ function renderStep4(): string {
   const quoteIdx = buildQuoteIndex();
 
   return `
+    <div class="stage-intro">
+      <div>
+        <h1 class="stage-heading">第 4 步：拿走可直接汇报的开题选题（共 ${topics.length} 个方案）</h1>
+        <p class="stage-lead">每个选题都配套了变量定义、计量识别策略、公开数据源与审稿风险应对，方便直接写进开题报告或拿给导师讨论。</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="btn" data-action="regenerate-topics" ${state.isBusy ? 'disabled' : ''}>↻ 换一批未收藏选题</button>
+        <label style="display:flex;align-items:center;gap:5px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
+          <input id="exportOnlyStarredToggle" type="checkbox" ${state.exportOnlyStarred ? 'checked' : ''} />
+          仅导出收藏的 (${state.starredTopicIds.size})
+        </label>
+        <button class="btn btn-primary" data-action="export-md">导出开题备忘录 (.md)</button>
+      </div>
+    </div>
+
     ${
       state.stale[4]
         ? `<div class="banner banner-amber">
-            <span>⚠ 上游研究约束、缺口勾选或备注已更新，建议按最新锚点重新生成选题建议。</span>
-            <button class="btn btn-sm btn-primary" data-action="recompute-step4">按最新锚点重新生成</button>
+            <span>你在前面修改了偏好、缺口或备注，建议点击重新生成最新的选题方案。</span>
+            <button class="btn btn-sm btn-primary" data-action="recompute-step4">按最新设置刷新选题</button>
           </div>`
         : ''
     }
-    <section class="card">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Step 4 · 可落地经管实证选题建议（共 ${topics.length} 张 · 已收藏 ${state.starredTopicIds.size} 张）</h2>
-          <p class="section-sub">每张选题卡严格包含中英文题目+RQ、实证设计雏形（Y/X/识别策略/机制/异质性）、具名公开数据源与审稿风险应对及页码级原文引证链。</p>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button class="btn" data-action="regenerate-topics" ${state.isBusy ? 'disabled' : ''}>↻ 重新生成 / 轮换未收藏选题</button>
-          <label style="display:flex;align-items:center;gap:5px;font-size:12.5px;cursor:pointer;">
-            <input id="exportOnlyStarredToggle" type="checkbox" ${state.exportOnlyStarred ? 'checked' : ''} />
-            仅导出已收藏
-          </label>
-          <button class="btn btn-soft" data-action="export-csv">⬇ CSV 矩阵</button>
-          <button class="btn btn-primary" data-action="export-md">⬇ 导出 Markdown 开题备忘录</button>
-        </div>
-      </div>
 
-      <div class="topic-grid">
-        ${topics
-          .map((t) => {
-            const starred = state.starredTopicIds.has(t.topic_id);
-            const ratingCls =
-              t.feasibility_assessment.rating === '高'
-                ? 'badge-green'
-                : t.feasibility_assessment.rating === '中'
-                ? 'badge-amber'
-                : 'badge-red';
-            return `
-              <article class="topic-card ${starred ? 'starred' : ''}">
-                <div class="topic-head">
-                  <div style="flex:1;">
-                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                      <span class="badge badge-blue">关联缺口：${t.linked_gap_ids.join(', ')}</span>
-                      <span class="badge ${ratingCls}">可行性评级：${t.feasibility_assessment.rating}</span>
-                      ${(t.matched_constraint_tags || [])
-                        .map((tag) => `<span class="badge badge-green">✓ 命中约束：${escapeHtml(tag)}</span>`)
+    <div class="topic-grid">
+      ${topics
+        .map((t, idx) => {
+          const starred = state.starredTopicIds.has(t.topic_id);
+          const ratingCls =
+            t.feasibility_assessment.rating === '高'
+              ? 'badge-green'
+              : t.feasibility_assessment.rating === '中'
+              ? 'badge-amber'
+              : 'badge-red';
+          return `
+            <article class="topic-card ${starred ? 'starred' : ''}">
+              <div class="topic-head">
+                <div style="flex:1;">
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                    <span class="badge badge-blue">方案 ${idx + 1} · 对应 ${t.linked_gap_ids.join(', ')}</span>
+                    <span class="badge ${ratingCls}">落地可行性：${t.feasibility_assessment.rating}</span>
+                    ${(t.matched_constraint_tags || [])
+                      .map((tag) => `<span class="badge badge-green">✓ 命中偏好：${escapeHtml(tag)}</span>`)
+                      .join('')}
+                  </div>
+                  <h2 class="topic-title-zh">${escapeHtml(t.title_zh)}</h2>
+                  <div class="topic-title-en">${escapeHtml(t.title_en)}</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0;">
+                  <button class="btn btn-sm ${starred ? 'btn-soft' : ''}" data-action="toggle-star" data-id="${t.topic_id}">
+                    ${starred ? '★ 已收藏' : '☆ 收藏'}
+                  </button>
+                  <button class="btn btn-sm" data-action="copy-topic" data-id="${t.topic_id}">复制文本</button>
+                </div>
+              </div>
+
+              <div class="topic-rq">
+                <strong>核心研究问题：</strong>${escapeHtml(t.research_question)}
+              </div>
+
+              <div class="topic-columns">
+                <div>
+                  <h3 class="topic-col-title">实证设计思路</h3>
+                  <div class="kv-row"><strong>被解释变量（Y）：</strong>${escapeHtml(t.empirical_design.y_var)}</div>
+                  <div class="kv-row"><strong>核心解释变量（X）：</strong>${escapeHtml(t.empirical_design.x_measure)}</div>
+                  <div class="kv-row"><strong>识别策略：</strong>${escapeHtml(t.empirical_design.identification_strategy)}</div>
+                  <div class="kv-row"><strong>机制检验：</strong>${escapeHtml(t.empirical_design.mechanisms)}</div>
+                  <div class="kv-row"><strong>异质性分析：</strong>${escapeHtml(t.empirical_design.heterogeneity)}</div>
+                </div>
+                <div>
+                  <h3 class="topic-col-title">数据来源与导师/审稿风险应对</h3>
+                  <div class="kv-row">
+                    <strong>推荐公开数据：</strong>
+                    <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;">
+                      ${t.feasibility_assessment.suggested_public_data
+                        .map((d) => `<span class="badge badge-blue">${escapeHtml(d)}</span>`)
                         .join('')}
                     </div>
-                    <div class="topic-title-zh">${escapeHtml(t.title_zh)}</div>
-                    <div class="topic-title-en">${escapeHtml(t.title_en)}</div>
                   </div>
-                  <div style="display:flex;gap:6px;flex-shrink:0;">
-                    <button class="btn btn-sm ${starred ? 'btn-soft' : ''}" data-action="toggle-star" data-id="${t.topic_id}">
-                      ${starred ? '★ 已收藏（重生成置顶）' : '☆ 收藏'}
-                    </button>
-                    <button class="btn btn-sm" data-action="copy-topic" data-id="${t.topic_id}">📋 复制单卡</button>
-                  </div>
+                  <div class="kv-row" style="margin-top:10px;"><strong>容易被质疑的风险点：</strong>${escapeHtml(t.feasibility_assessment.endogeneity_and_review_risks)}</div>
+                  <div class="kv-row"><strong>建议怎么回应：</strong>${escapeHtml(t.feasibility_assessment.mitigation_plan)}</div>
                 </div>
+              </div>
 
-                <div class="topic-rq"><strong>核心研究问题（RQ）：</strong>${escapeHtml(t.research_question)}</div>
-
-                <div class="topic-modules">
-                  <div class="module-box">
-                    <h4>模块二 · 经管实证设计雏形</h4>
-                    <div class="kv-row"><strong>被解释变量（Y）：</strong>${escapeHtml(t.empirical_design.y_var)}</div>
-                    <div class="kv-row"><strong>核心解释变量（X 测度）：</strong>${escapeHtml(t.empirical_design.x_measure)}</div>
-                    <div class="kv-row"><strong>识别策略：</strong>${escapeHtml(t.empirical_design.identification_strategy)}</div>
-                    <div class="kv-row"><strong>机制检验：</strong>${escapeHtml(t.empirical_design.mechanisms)}</div>
-                    <div class="kv-row"><strong>异质性检验：</strong>${escapeHtml(t.empirical_design.heterogeneity)}</div>
-                  </div>
-                  <div class="module-box">
-                    <h4>模块三 · 公开数据源与审稿内生性风险应对</h4>
-                    <div class="kv-row">
-                      <strong>推荐具名公开数据源：</strong>
-                      <div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:5px;">
-                        ${t.feasibility_assessment.suggested_public_data
-                          .map((d) => `<span class="badge badge-blue">${escapeHtml(d)}</span>`)
-                          .join('')}
-                      </div>
-                    </div>
-                    <div class="kv-row" style="margin-top:8px;"><strong>潜在审稿质疑/内生性风险：</strong>${escapeHtml(t.feasibility_assessment.endogeneity_and_review_risks)}</div>
-                    <div class="kv-row"><strong>建议应对思路：</strong>${escapeHtml(t.feasibility_assessment.mitigation_plan)}</div>
-                  </div>
-                </div>
-
-                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding-top:8px;border-top:1px dashed var(--border);">
-                  <span style="font-size:12px;color:var(--text-muted);margin-right:6px;">模块四 · 原文引证链（点击抽屉实时回溯物理页）：</span>
-                  ${(t.quote_ids || [])
-                    .map((qid) => {
-                      const q = quoteIdx[qid];
-                      return q
-                        ? `<button class="quote-chip" data-action="open-quote" data-id="${qid}">
-                            <span class="dot" style="${q.verified_status === 'unverified' ? 'background:var(--rose);' : ''}"></span>
-                            ${escapeHtml(q.doc_id)} · P.${q.matched_page_num ?? q.page_num}
-                          </button>`
-                        : '';
-                    })
-                    .join('')}
-                </div>
-              </article>`;
-          })
-          .join('')}
-      </div>
-    </section>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+                <span style="font-size:12.5px;color:var(--text-muted);margin-right:6px;">文献依据（点击抽查原论文）：</span>
+                ${(t.quote_ids || [])
+                  .map((qid) => {
+                    const q = quoteIdx[qid];
+                    return q
+                      ? `<button class="quote-chip" data-action="open-quote" data-id="${qid}">
+                          <span class="dot" style="${q.verified_status === 'unverified' ? 'background:var(--rose);' : ''}"></span>
+                          ${escapeHtml(q.doc_id)} · P.${q.matched_page_num ?? q.page_num}
+                        </button>`
+                      : '';
+                  })
+                  .join('')}
+              </div>
+            </article>`;
+        })
+        .join('')}
+    </div>
   `;
 }
 
@@ -1944,7 +1974,7 @@ function renderEvidenceDrawerContent(): string {
   const q = state.currentQuote;
   if (!q) return '';
   if (state.evidenceDrawerLoading) {
-    return `<p style="color:var(--text-muted);">正在按需加载该文献物理分页切片（data/pages/${escapeHtml(q.doc_id)}.json）并执行防幻觉校验…</p>`;
+    return `<p style="color:var(--text-muted);">正在打开原论文第 ${q.page_num} 页并核对原文…</p>`;
   }
   const cat = state.catalogData?.catalog.find((c) => c.doc_id === q.doc_id);
   const lf = state.localFiles.find((f) => f.doc_id === q.doc_id);
@@ -1961,24 +1991,20 @@ function renderEvidenceDrawerContent(): string {
       <span class="badge badge-blue">PDF 第 ${displayPage} 页 / 共 ${totalPages} 页</span>
       ${
         isVerified
-          ? `<span class="badge badge-green">✓ ${isAdjacent ? `命中相邻页 P.${displayPage}` : '已命中原文'}（${vd?.tier || 'L1'}）</span>`
+          ? `<span class="badge badge-green">✓ ${isAdjacent ? `在相邻第 ${displayPage} 页核对命中` : '已核对原文无编造'}</span>`
           : `<span class="badge badge-red">⚠ 待人工核验${vd?.reason ? `（${escapeHtml(vd.reason)}）` : ''}</span>`
       }
     </div>
-    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">
-      <strong>来源文件：</strong>${escapeHtml(fileName)}
+    <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">
+      <strong>原论文：</strong>${escapeHtml(fileName)}
     </div>
-    <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin:10px 0 6px;">待核验引文摘录</div>
-    <div style="font-size:12.5px;background:var(--surface-subtle);padding:9px 11px;border-radius:6px;margin-bottom:12px;">
-      “${escapeHtml(q.verbatim_quote)}”
-    </div>
-    <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin:10px 0 6px;">PDF 第 ${displayPage} 页完整原文上下文（自动定位高亮）</div>
+    <div style="font-size:12.5px;font-weight:600;color:var(--text-secondary);margin:10px 0 6px;">原论文第 ${displayPage} 页原文（已标黄定位）</div>
     <div class="evidence-context">
       ${state.evidencePageText ? renderHighlightedPage(state.evidencePageText, vd?.highlightRange || null) : '（未加载到该页原文）'}
     </div>
     ${
       lang === 'en' && q.zh_gloss
-        ? `<div class="gloss-box"><strong>中文要点释义（仅英文文献展示）：</strong><br/>${escapeHtml(q.zh_gloss)}</div>`
+        ? `<div class="gloss-box"><strong>英文原文中文大意：</strong><br/>${escapeHtml(q.zh_gloss)}</div>`
         : ''
     }
   `;
@@ -1987,18 +2013,18 @@ function renderEvidenceDrawerContent(): string {
 function renderBottomBar(): string {
   if (state.step === 1) {
     const n = totalSelectedCount();
-    let hint = '请点击上方一键演示包，或在样本库勾选 5–20 篇文献。';
+    let hint = '点击上方任意主题包的「选这个并开始」，或勾选至少 2 篇文献即可进入下一步。';
     let warn = false;
     if (n === 1) {
-      hint = '提示：仅选 1 篇可抽取单篇矩阵，但进入 Step 3 跨篇缺口挖掘至少需 2 篇。';
+      hint = '已选 1 篇：可先生成单篇对比表；但要找出跨论文研究缺口，至少需要 2 篇。';
       warn = true;
     } else if (n >= 2) {
-      hint = `已就绪 ${n} 篇文献（样本库 ${state.selectedSampleIds.size} 篇 + 本地有效PDF ${state.localFiles.filter((f) => f.status === 'ready').length} 篇）。`;
+      hint = `已选好 ${n} 篇文献，点击右侧按钮开始整理对比表。`;
     }
     return `
       <div class="gate-hint ${warn ? 'warn' : ''}">${hint}</div>
       <button class="btn btn-primary" data-action="go-step2" ${n === 0 || state.isBusy ? 'disabled' : ''}>
-        开始抽取证据矩阵（已选 ${n} 篇）→
+        下一步：生成文献对比表（${n} 篇）→
       </button>
     `;
   }
@@ -2007,13 +2033,13 @@ function renderBottomBar(): string {
     const blocked = m < 2;
     return `
       <div style="display:flex;align-items:center;gap:12px;">
-        <button class="btn" data-action="jump-step" data-val="1" ${state.isBusy ? 'disabled' : ''}>← 返回 Step 1 选文</button>
+        <button class="btn" data-action="jump-step" data-val="1" ${state.isBusy ? 'disabled' : ''}>← 上一步：重选文献</button>
         <span class="gate-hint ${blocked ? 'warn' : ''}">
-          ${blocked ? `跨篇研究缺口挖掘至少需保留 2 篇有效文献（当前 ${m} 篇）` : `已勾选 ${m} 篇有效文献纳入跨篇缺口交叉比对`}
+          ${blocked ? `找研究缺口至少需要勾选 2 篇文献（当前 ${m} 篇）` : `已勾选 ${m} 篇文献参与对比分析`}
         </span>
       </div>
       <button class="btn btn-primary" data-action="go-step3" ${blocked || state.isBusy ? 'disabled' : ''}>
-        基于已选 ${m} 篇挖掘研究缺口 →
+        下一步：找出研究缺口（${m} 篇）→
       </button>
     `;
   }
@@ -2022,24 +2048,24 @@ function renderBottomBar(): string {
     const blocked = k === 0;
     return `
       <div style="display:flex;align-items:center;gap:12px;">
-        <button class="btn" data-action="jump-step" data-val="2" ${state.isBusy ? 'disabled' : ''}>← 返回 Step 2 矩阵</button>
+        <button class="btn" data-action="jump-step" data-val="2" ${state.isBusy ? 'disabled' : ''}>← 上一步：看对比表</button>
         <span class="gate-hint ${blocked ? 'warn' : ''}">
-          ${blocked ? '请至少勾选 1 个研究缺口作为选题锚点（最多 3 个）' : `已锁定 ${k} 个研究缺口作为实证选题锚点`}
+          ${blocked ? '请先勾选 1–3 个你感兴趣的研究缺口' : `已选定 ${k} 个研究缺口`}
         </span>
       </div>
       <button class="btn btn-primary" data-action="go-step4" ${blocked || state.isBusy ? 'disabled' : ''}>
-        基于已选 ${k} 个缺口生成实证选题 →
+        下一步：生成开题选题（${k} 个缺口）→
       </button>
     `;
   }
   return `
     <div style="display:flex;align-items:center;gap:12px;">
-      <button class="btn" data-action="jump-step" data-val="3" ${state.isBusy ? 'disabled' : ''}>← 返回 Step 3 调整缺口</button>
-      <span class="gate-hint">全部 4 步漏斗已跑通！可随时抽查来源徽章核验原文，或一键导出开题备忘录与 CSV 矩阵。</span>
+      <button class="btn" data-action="jump-step" data-val="3" ${state.isBusy ? 'disabled' : ''}>← 上一步：重选缺口</button>
+      <span class="gate-hint">全部 4 步已完成！可导出开题备忘录和 Excel 表格直接用于开题汇报。</span>
     </div>
     <div style="display:flex;gap:8px;">
-      <button class="btn btn-soft" data-action="export-csv">⬇ 导出 CSV 矩阵</button>
-      <button class="btn btn-primary" data-action="export-md">⬇ 导出 Markdown 开题备忘录</button>
+      <button class="btn btn-soft" data-action="export-csv">导出 Excel 表格 (.csv)</button>
+      <button class="btn btn-primary" data-action="export-md">导出开题备忘录 (.md)</button>
     </div>
   `;
 }
@@ -2049,10 +2075,10 @@ function render(): void {
   if (!root) return;
 
   const steps = [
-    { num: 1 as const, title: '文献导入与约束', desc: '预设包 / 58篇样本库 / 本地PDF' },
-    { num: 2 as const, title: '经管证据矩阵', desc: '5列紧凑 / 9列完整 · 筛选核对' },
-    { num: 3 as const, title: '研究缺口挖掘', desc: '5类结构化缺口 · 勾选1–3锚点' },
-    { num: 4 as const, title: '实证选题与导出', desc: '4模块设计卡 · 导出MD与CSV' },
+    { num: 1 as const, title: '1. 挑文献', desc: '选主题包或传 PDF' },
+    { num: 2 as const, title: '2. 看对比表', desc: '核对变量方法与结论' },
+    { num: 3 as const, title: '3. 找研究缺口', desc: '挑 1–3 个创新切口' },
+    { num: 4 as const, title: '4. 拿选题方案', desc: '实证设计与一键导出' },
   ];
 
   const mainHtml =
@@ -2069,43 +2095,43 @@ function render(): void {
 
   root.innerHTML = `
     <div class="narrow-banner ${state.narrowDismissed ? '' : 'active'}">
-      <span>当前视口较窄，建议在 ≥1280px 桌面浏览器下查看 9 字段宽表与侧边原文抽屉。</span>
+      <span>当前窗口较窄，建议在宽屏电脑（≥1280px）下查看文献对比表体验更佳。</span>
       <button class="btn btn-sm" data-action="dismiss-narrow">知道了</button>
     </div>
 
     <header class="app-header">
       <div class="brand">
-        <div class="brand-logo">GF</div>
+        <div class="brand-mark">GF</div>
         <div>
           <span class="brand-title">GapFunnel</span>
-          <span class="brand-sub">经管实证文献缺口与选题挖掘助手</span>
+          <span class="brand-sub">经管论文缺口与开题选题助手</span>
         </div>
-        <span class="mvp-pill">MVP v1.1</span>
+        <span class="mvp-pill">v1.2</span>
       </div>
       <div class="header-actions">
-        <div class="mode-switch" role="group" aria-label="运行模式">
-          <button class="mode-btn ${state.mode === 'demo' ? 'active' : ''}" data-action="switch-mode" data-val="demo" ${state.isBusy ? 'disabled' : ''}>免Key演示模式</button>
-          <button class="mode-btn ${state.mode === 'byok' ? 'active' : ''}" data-action="switch-mode" data-val="byok" ${state.isBusy ? 'disabled' : ''}>BYOK实时模式</button>
+        <div class="mode-switch" role="group" aria-label="使用模式">
+          <button class="mode-btn ${state.mode === 'demo' ? 'active' : ''}" data-action="switch-mode" data-val="demo" ${state.isBusy ? 'disabled' : ''}>免配置体验</button>
+          <button class="mode-btn ${state.mode === 'byok' ? 'active' : ''}" data-action="switch-mode" data-val="byok" ${state.isBusy ? 'disabled' : ''}>用自己的 PDF (API)</button>
         </div>
-        <button class="btn" data-action="open-settings">⚙ 模型设置${state.byok.apiKey ? ' · 已配Key' : ''}</button>
+        <button class="btn btn-sm" data-action="open-settings">⚙ 模型设置${state.byok.apiKey ? ' · 已配' : ''}</button>
         <div class="dropdown">
-          <button class="btn" data-action="toggle-quick-export">⬇ 快速导出 ▾</button>
+          <button class="btn btn-sm" data-action="toggle-quick-export">导出 ▾</button>
           <div class="dropdown-menu ${state.quickExportOpen ? 'open' : ''}">
             <button class="dropdown-item" data-action="export-csv" ${csvDisabled ? 'disabled' : ''}>
-              <strong>导出 CSV 文献证据矩阵（11列）</strong>
-              <small>${csvDisabled ? '完成 Step 2 并勾选文献后可用' : 'UTF-8 BOM + RFC 4180 防乱码'}</small>
+              <strong>导出 Excel 文献对比表 (.csv)</strong>
+              <small>${csvDisabled ? '完成第 2 步后可导出' : '含全部 9 项字段与页码汇总'}</small>
             </button>
             <button class="dropdown-item" data-action="export-md" ${mdDisabled ? 'disabled' : ''}>
-              <strong>导出 Markdown 开题备忘录</strong>
-              <small>${mdDisabled ? '完成 Step 4 选题生成后可用' : '含 5 大章节与页码级原文引证附录'}</small>
+              <strong>导出开题研究备忘录 (.md)</strong>
+              <small>${mdDisabled ? '完成第 4 步生成选题后可导出' : '含缺口、实证设计与原文引证附录'}</small>
             </button>
           </div>
         </div>
-        <button class="btn btn-ghost" data-action="confirm-reset" ${state.isBusy ? 'disabled' : ''}>清空工作区</button>
+        <button class="btn btn-sm btn-ghost" data-action="confirm-reset" ${state.isBusy ? 'disabled' : ''}>重置</button>
       </div>
     </header>
 
-    <nav class="stepper-wrap" aria-label="四步漏斗">
+    <nav class="stepper-wrap" aria-label="四步研究流程">
       <div class="stepper">
         ${steps
           .map((s) => {
@@ -2117,10 +2143,10 @@ function render(): void {
               <button class="step-item ${isActive ? 'active' : ''} ${isDone ? 'done' : ''} ${canClick ? 'clickable' : ''}"
                 data-action="jump-step" data-val="${s.num}" ${canClick ? '' : 'disabled'}>
                 <span class="step-num">${isDone ? '✓' : s.num}</span>
-                <span class="step-meta">
-                  <div class="step-title">${s.title} ${isStale ? '<span class="stale-dot">上游已变</span>' : ''}</div>
+                <div>
+                  <div class="step-title">${s.title} ${isStale ? '<span class="stale-dot">需刷新</span>' : ''}</div>
                   <div class="step-desc">${s.desc}</div>
-                </span>
+                </div>
               </button>`;
           })
           .join('')}
@@ -2133,32 +2159,32 @@ function render(): void {
 
     <div class="drawer-backdrop ${state.drawerMode !== 'none' ? 'open' : ''}" data-action="close-drawers"></div>
 
-    <aside class="drawer ${state.drawerMode === 'evidence' ? 'open' : ''}" aria-label="原文证据回溯抽屉">
+    <aside class="drawer ${state.drawerMode === 'evidence' ? 'open' : ''}" aria-label="原文核对抽屉">
       <div class="drawer-head">
         <div>
-          <div style="font-weight:700;font-size:15px;">原文证据回溯抽屉</div>
-          <div style="font-size:12px;color:var(--text-muted);">确定性三级防幻觉校验 · 物理页定位</div>
+          <div style="font-weight:700;font-size:15.5px;">原文核对</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">直接对照原 PDF 物理页，杜绝编造</div>
         </div>
-        <button class="btn btn-sm" data-action="close-drawers">✕ 关闭</button>
+        <button class="btn btn-sm" data-action="close-drawers">关闭</button>
       </div>
       <div class="drawer-body">${renderEvidenceDrawerContent()}</div>
       <div class="drawer-foot">
-        <span style="font-size:12px;color:var(--text-muted);">中文≥8字 / 英文≥4词红线</span>
-        <button class="btn btn-primary btn-sm" data-action="copy-quote">📋 复制标准引文</button>
+        <span style="font-size:12px;color:var(--text-muted);">所有结论均可点回原文</span>
+        <button class="btn btn-primary btn-sm" data-action="copy-quote">复制标准引文</button>
       </div>
     </aside>
 
-    <aside class="drawer ${state.drawerMode === 'settings' ? 'open' : ''}" aria-label="模型设置抽屉">
+    <aside class="drawer ${state.drawerMode === 'settings' ? 'open' : ''}" aria-label="模型设置">
       <div class="drawer-head">
         <div>
-          <div style="font-weight:700;font-size:15px;">模型设置（BYOK 兼容网关）</div>
-          <div style="font-size:12px;color:var(--text-muted);">Key 仅存浏览器本地 localStorage，日志与报错严格脱敏</div>
+          <div style="font-weight:700;font-size:15.5px;">模型 API 设置</div>
+          <div style="font-size:12.5px;color:var(--text-muted);">密钥仅存在你的本机浏览器里，可随时清除</div>
         </div>
-        <button class="btn btn-sm" data-action="close-drawers">✕ 关闭</button>
+        <button class="btn btn-sm" data-action="close-drawers">关闭</button>
       </div>
       <div class="drawer-body">
         <div class="form-group">
-          <label class="form-label">实测支持浏览器 CORS 预设端点</label>
+          <label class="form-label">一键填入常用大模型接口</label>
           <div class="chip-group">
             <button class="filter-chip" data-action="preset-gw" data-val="deepseek">DeepSeek</button>
             <button class="filter-chip" data-action="preset-gw" data-val="openai">OpenAI</button>
@@ -2167,7 +2193,7 @@ function render(): void {
           </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Base URL（OpenAI 兼容端点）</label>
+          <label class="form-label">接口地址（Base URL）</label>
           <input id="cfgBaseUrl" class="input" style="width:100%;" value="${escapeHtml(state.byok.baseUrl)}" />
         </div>
         <div class="form-group">
@@ -2179,25 +2205,25 @@ function render(): void {
           <input id="cfgModel" class="input" style="width:100%;" value="${escapeHtml(state.byok.model)}" />
         </div>
         <div class="form-group">
-          <label class="form-label">批量抽取并发度（默认 3，连续 429 自动降为 1）：<span id="cfgConcVal">${state.byok.concurrency}</span></label>
+          <label class="form-label">同时解析篇数（默认 3，遇限流自动放慢）：<span id="cfgConcVal">${state.byok.concurrency}</span></label>
           <input id="cfgConc" type="range" min="1" max="5" value="${state.byok.concurrency}" style="width:100%;" />
         </div>
         ${
           PROXY_AVAILABLE
             ? `<div class="form-group">
-                <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-secondary);">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);">
                   <input id="cfgProxy" type="checkbox" ${state.byok.useProxy ? 'checked' : ''} />
-                  遇到浏览器 CORS 跨域拦截时启用无状态同源代理 (/api/llm-proxy)
+                  遇到跨域拦截时启用同源转发代理 (/api/llm-proxy)
                 </label>
               </div>`
-            : `<div class="banner banner-blue" style="display:block;font-size:12px;">
-                当前为纯静态托管（无 Serverless 运行时），请使用原生支持浏览器 CORS 的网关（DeepSeek / OpenAI / OpenRouter）或按 README 本地运行 npm run dev。
+            : `<div class="banner banner-blue" style="display:block;font-size:12.5px;">
+                当前为纯静态网页版，推荐使用支持浏览器直连的 DeepSeek / OpenAI / OpenRouter 接口。
               </div>`
         }
       </div>
       <div class="drawer-foot">
-        <button class="btn btn-sm" style="color:var(--rose);" data-action="clear-key">清除本地 Key</button>
-        <button class="btn btn-primary btn-sm" data-action="save-settings">保存并切换 BYOK</button>
+        <button class="btn btn-sm" style="color:var(--rose);" data-action="clear-key">清除本地密钥</button>
+        <button class="btn btn-primary btn-sm" data-action="save-settings">保存并启用</button>
       </div>
     </aside>
 
@@ -2304,7 +2330,6 @@ function bindDynamicInputs(): void {
   }
 }
 
-// Delegated event listener
 document.addEventListener('click', (e) => {
   const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-action]');
   if (!target) {
@@ -2326,6 +2351,10 @@ document.addEventListener('click', (e) => {
     case 'switch-mode':
       switchMode(val as RunMode);
       break;
+    case 'step1-tab':
+      state.step1Tab = val as 'packs' | 'library' | 'upload';
+      render();
+      break;
     case 'open-settings':
       state.drawerMode = 'settings';
       state.quickExportOpen = false;
@@ -2340,9 +2369,9 @@ document.addEventListener('click', (e) => {
       render();
       break;
     case 'confirm-reset':
-      openModal('清空并新建工作区？', '将清空当前已选文献、矩阵、缺口备注、收藏记录并同步清理 IndexedDB 本地 PDF 缓存。', [
+      openModal('重置当前工作区？', '将清空已选文献、核对记录、研究备注和收藏，并清理本地 PDF 缓存，回到第 1 步重新开始。', [
         { label: '取消' },
-        { label: '确认清空', primary: true, onClick: () => void resetWorkspace() },
+        { label: '确认重置', primary: true, onClick: () => void resetWorkspace() },
       ]);
       break;
     case 'jump-step': {
@@ -2355,7 +2384,10 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'select-pack':
-      selectPresetPack(id);
+      selectPresetPack(id, false);
+      break;
+    case 'select-pack-and-go':
+      selectPresetPack(id, true);
       break;
     case 'remove-local':
       void removeLocalFile(id);
@@ -2445,7 +2477,7 @@ document.addEventListener('click', (e) => {
       break;
     case 'copy-topic': {
       const t = getCurrentDisplayedTopics().find((x) => x.topic_id === id);
-      if (t) copyText(buildSingleTopicMarkdown(t, state.starredTopicIds.has(id), buildQuoteIndex()), '已复制该选题卡片 Markdown');
+      if (t) copyText(buildSingleTopicMarkdown(t, state.starredTopicIds.has(id), buildQuoteIndex()), '已复制该选题方案文本');
       break;
     }
     case 'open-quote':
@@ -2455,7 +2487,7 @@ document.addEventListener('click', (e) => {
       if (state.currentQuote) {
         const q = state.currentQuote;
         const p = state.evidenceVerifyDetail?.matchedPage ?? q.page_num;
-        copyText(`[${q.doc_id} · PDF 第 ${p} 页] “${q.verbatim_quote}”`, '已复制带物理页码的标准引文');
+        copyText(`[${q.doc_id} · PDF 第 ${p} 页] “${q.verbatim_quote}”`, '已复制带页码的标准引文');
       }
       break;
     case 'export-csv':
@@ -2481,13 +2513,13 @@ document.addEventListener('click', (e) => {
         const md = document.getElementById('cfgModel') as HTMLInputElement | null;
         if (bu) bu.value = p.baseUrl;
         if (md) md.value = p.model;
-        toast(`已填充 ${val.toUpperCase()} 兼容端点预设`);
+        toast(`已填入 ${val.toUpperCase()} 接口预设`);
       }
       break;
     }
     case 'clear-key':
       state.byok = clearByokApiKey();
-      toast('已彻底清除浏览器 localStorage 中的 API Key', 'ok');
+      toast('已彻底清除本机保存的 API Key', 'ok');
       render();
       break;
     case 'save-settings': {
@@ -2500,7 +2532,7 @@ document.addEventListener('click', (e) => {
       saveByokSettings(state.byok);
       state.drawerMode = 'none';
       switchMode('byok');
-      toast('模型设置已保存至本地 localStorage', 'ok');
+      toast('模型配置已保存至本机浏览器', 'ok');
       break;
     }
     case 'modal-btn': {
@@ -2535,7 +2567,7 @@ document.addEventListener('change', (e) => {
     } else {
       if (state.selectedGapIds.size >= 3) {
         target.checked = false;
-        toast('单次最多勾选 3 个缺口以保证选题聚焦', 'warn');
+        toast('一次最多勾选 3 个缺口，聚焦度更高', 'warn');
         return;
       }
       state.selectedGapIds.add(id);
@@ -2569,7 +2601,6 @@ async function boot(): Promise<void> {
   render();
   try {
     await loadCatalog();
-    // If user refreshed on Step >= 2 in demo mode, lazily hydrate preset-evidence.json
     if (state.mode === 'demo' && state.step >= 2) {
       await ensurePresetEvidenceLoaded();
     }

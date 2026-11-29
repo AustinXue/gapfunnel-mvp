@@ -1,6 +1,6 @@
 {
   "name": "gapfunnel-mvp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "GapFunnel · 经管实证文献缺口与选题挖掘助手（MVP v1.0）",
