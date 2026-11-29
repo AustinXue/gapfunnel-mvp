@@ -59,18 +59,24 @@ const PROXY_AVAILABLE = String(import.meta.env.VITE_PROXY_AVAILABLE ?? 'true') !
 const DATA_OPTIONS = ['上市公司年报', 'CFPS/CHIP微观调查', '在线招聘数据', '城市面板'];
 const METHOD_OPTIONS = ['DID', 'IV', '面板FE', '任务暴露指数测度'];
 
-const PACK_PLAIN_HOOKS: Record<string, { kicker: string; hook: string }> = {
+const PACK_COVERS: Record<string, { title: string; question: string; image: string; language: string }> = {
   pack_genai_skill: {
-    kicker: '推荐首次体验 · 10 篇中英文',
-    hook: '同样研究生成式 AI，为什么有的论文发现薪资下降、有的发现薪资和门槛上升？适合快速找到“结论冲突型”开题切口。',
+    title: '生成式 AI 与技能溢价',
+    question: '同样是生成式 AI，为什么有的研究发现薪资下降，有的却发现技能溢价上升？',
+    image: 'skills',
+    language: '中英对读',
   },
   pack_robot_share: {
-    kicker: '收入分配与方法 · 8 篇中英文',
-    hook: '对比工业机器人、企业市场势力与规模分化三条机制，检验早期制造业分配结论能否外推到今天的大模型时代。',
+    title: '工业机器人与收入分配',
+    question: '机器人改变了生产效率。企业规模和市场势力，又如何影响劳动者分到的收入？',
+    image: 'robots',
+    language: '中英对读',
   },
   pack_gender_health: {
-    kicker: '细分群体与非工资福利 · 6 篇中文',
-    hook: '聚焦性别分工、经验价值与劳动者健康：为什么 AI 缩小了职场工资差距，却反而强化了传统家庭分工观念？',
+    title: 'AI 就业与群体差异',
+    question: '工资之外，技术变革如何影响不同群体的家庭分工、职业安全与健康？',
+    image: 'workers',
+    language: '中文',
   },
 };
 
@@ -107,7 +113,7 @@ interface AppState {
   maxCompletedStep: number;
   stale: { 2: boolean; 3: boolean; 4: boolean };
   constraintUpdatedBanner: boolean;
-  narrowDismissed: boolean;
+  workspaceToolsOpen: boolean;
 
   activePackId: string | null;
   selectedSampleIds: Set<string>;
@@ -185,7 +191,7 @@ const state: AppState = {
   maxCompletedStep: 0,
   stale: { 2: false, 3: false, 4: false },
   constraintUpdatedBanner: false,
-  narrowDismissed: false,
+  workspaceToolsOpen: false,
 
   activePackId: null,
   selectedSampleIds: new Set(),
@@ -1281,8 +1287,6 @@ function renderStep1(): string {
     return `<div style="padding:48px 0;text-align:center;color:var(--text-muted);">正在加载文献目录…</div>`;
   }
   const totalSel = totalSelectedCount();
-  const readableCount = cat.catalog.filter((c) => c.text_quality === 'ok').length;
-  const unreadableCount = cat.catalog.length - readableCount;
 
   const filteredCatalog = cat.catalog.filter((c: CatalogItem) => {
     if (state.onlyShowDemo24 && !c.has_preparsed_evidence) return false;
@@ -1305,21 +1309,19 @@ function renderStep1(): string {
       <div class="pack-grid">
         ${cat.presetPacks
           .map((p) => {
-            const plain = PACK_PLAIN_HOOKS[p.id] || { kicker: `${p.count} 篇文献`, hook: p.desc };
+            const cover = PACK_COVERS[p.id];
             const isSel = state.activePackId === p.id;
             return `
               <article class="pack-card ${isSel ? 'selected' : ''}">
-                <div>
-                  <div class="pack-kicker">
-                    <span>${escapeHtml(plain.kicker)}</span>
-                    ${isSel ? '<span class="badge badge-green">已选中</span>' : ''}
+                ${cover ? `<img class="pack-cover" src="./covers/${cover.image}.webp" alt="" />` : ''}
+                <div class="pack-body">
+                  <h2 class="pack-name">${escapeHtml(cover?.title ?? p.name)}</h2>
+                  <div class="pack-meta">${p.count} 篇文献<span aria-hidden="true">·</span>${cover?.language ?? '主题文献包'}</div>
+                  <p class="pack-question">${escapeHtml(cover?.question ?? p.desc)}</p>
+                  <div class="pack-actions">
+                    <button class="btn btn-sm btn-ghost" data-action="select-pack" data-id="${p.id}" aria-pressed="${isSel}">${isSel ? '已选择' : '仅选择'}</button>
+                    <button class="btn btn-sm btn-primary" data-action="select-pack-and-go" data-id="${p.id}">开始分析 <span aria-hidden="true">→</span></button>
                   </div>
-                  <h2 class="pack-name">${escapeHtml(p.name.replace(/^包\s*\d+：/, ''))}</h2>
-                  <p class="pack-question">${escapeHtml(plain.hook)}</p>
-                </div>
-                <div class="pack-actions">
-                  <button class="btn btn-sm btn-ghost" data-action="select-pack" data-id="${p.id}">仅勾选 (${p.count}篇)</button>
-                  <button class="btn btn-sm btn-primary" data-action="select-pack-and-go" data-id="${p.id}">选这个并开始 →</button>
                 </div>
               </article>`;
           })
@@ -1340,12 +1342,12 @@ function renderStep1(): string {
               )
               .join('')}
           </div>
-          <input id="catSearchInput" class="input" style="width:260px;" placeholder="搜论文标题、作者、年份或编号…" value="${escapeHtml(state.catalogSearch)}" />
+          <input id="catSearchInput" class="input" style="width:260px;" aria-label="搜索文献" placeholder="标题、作者、年份或编号" value="${escapeHtml(state.catalogSearch)}" />
         </div>
         <div class="toolbar-right">
           <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
             <input id="onlyDemoToggle" type="checkbox" ${state.onlyShowDemo24 ? 'checked' : ''} />
-            只看免配置可体验的 24 篇（共 ${cat.catalog.length} 篇，${unreadableCount} 篇扫描件已自动屏蔽）
+            仅看免配置文献（24 篇）
           </label>
         </div>
       </div>
@@ -1412,7 +1414,7 @@ function renderStep1(): string {
       ${
         state.mode === 'demo'
           ? `<div class="banner banner-blue" style="margin-top:14px;">
-              <span>提示：解析你自己的新 PDF 需要先在右上角填写大模型 API Key（如 DeepSeek / OpenAI）。</span>
+              <span>解析自备 PDF 需要在模型设置中填写 API Key。</span>
               <button class="btn btn-sm btn-soft" data-action="open-settings">去填写 API Key</button>
             </div>`
           : ''
@@ -1445,10 +1447,9 @@ function renderStep1(): string {
   return `
     <div class="stage-intro">
       <div>
-        <h1 class="stage-heading">第 1 步：挑选一批要分析的文献</h1>
-        <p class="stage-lead">第一次用？直接点下面任意一套主题文献包的<strong>「选这个并开始 →」</strong>，无需配置即可在 1 分钟内走完「整理对比表 → 找研究缺口 → 生成开题选题」。</p>
+        <h1 class="stage-heading">选择研究文献</h1>
+        <p class="stage-lead">选择一组文献，比较研究结论，寻找可以写进开题报告的问题。</p>
       </div>
-      <span class="badge ${totalSel > 0 ? 'badge-green' : 'badge-gray'}">当前已选 ${totalSel} 篇（建议 5–20 篇）</span>
     </div>
 
     ${
@@ -1457,30 +1458,25 @@ function renderStep1(): string {
         : ''
     }
 
-    <div class="source-tabs" role="tablist">
-      <button class="source-tab ${state.step1Tab === 'packs' ? 'active' : ''}" data-action="step1-tab" data-val="packs">
-        推荐主题文献包 <span class="tab-count">3 套</span>
+    <div class="source-tabs" role="group" aria-label="文献来源">
+      <button class="source-tab ${state.step1Tab === 'packs' ? 'active' : ''}" data-action="step1-tab" data-val="packs" aria-pressed="${state.step1Tab === 'packs'}">
+        主题文献包 <span class="tab-count">${cat.presetPacks.length}</span>
       </button>
-      <button class="source-tab ${state.step1Tab === 'library' ? 'active' : ''}" data-action="step1-tab" data-val="library">
-        自选课程文献库 <span class="tab-count">${readableCount} 篇可读</span>
+      <button class="source-tab ${state.step1Tab === 'library' ? 'active' : ''}" data-action="step1-tab" data-val="library" aria-pressed="${state.step1Tab === 'library'}">
+        课程文献库 <span class="tab-count">${cat.catalog.length}</span>
       </button>
-      <button class="source-tab ${state.step1Tab === 'upload' ? 'active' : ''}" data-action="step1-tab" data-val="upload">
-        上传自己的 PDF <span class="tab-count">${state.localFiles.length}</span>
+      <button class="source-tab ${state.step1Tab === 'upload' ? 'active' : ''}" data-action="step1-tab" data-val="upload" aria-pressed="${state.step1Tab === 'upload'}">
+        导入 PDF ${state.localFiles.length ? `<span class="tab-count">${state.localFiles.length}</span>` : ''}
       </button>
     </div>
 
     ${tabBody}
 
     <div class="flat-section">
-      <div class="collapse-bar" data-action="toggle-constraints">
-        <div>
-          <strong style="font-size:14px;color:var(--text);">想限定自己的研究方向、常用数据或计量方法？（可选）</strong>
-          <span style="font-size:13px;color:var(--text-muted);margin-left:8px;">
-            ${constraintCount > 0 ? `已设定 ${constraintCount} 项偏好，将在第 4 步优先推荐匹配选题` : '不填也能直接运行，系统会按文献自动发散'}
-          </span>
-        </div>
-        <span style="font-size:13px;font-weight:600;color:var(--primary);">${state.constraintsOpen ? '收起 ▲' : '展开设定 ▼'}</span>
-      </div>
+      <button class="collapse-bar" data-action="toggle-constraints" aria-expanded="${state.constraintsOpen}">
+        <span><strong>研究偏好</strong><span class="constraint-summary">${constraintCount ? `已设定 ${constraintCount} 项` : '可选 · 限定研究方向、数据或方法'}</span></span>
+        <span class="disclosure-arrow" aria-hidden="true"></span>
+      </button>
       ${
         state.constraintsOpen
           ? `<div class="collapse-body">
@@ -1578,21 +1574,16 @@ function renderStep2(): string {
   return `
     <div class="stage-intro">
       <div>
-        <h1 class="stage-heading">第 2 步：核对文献对比表（共 ${rows.length} 篇）</h1>
-        <p class="stage-lead">系统已把每篇论文的核心变量、计量方法和结论拉齐到同一张表里，方便横向比较。</p>
+        <h1 class="stage-heading">文献对比表</h1>
+        <p class="stage-lead">比较各篇论文的变量、方法与结论。点击页码核对原文，勾选要继续分析的文献。</p>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <div class="pill-tabs">
-          <button class="pill-tab ${!isFull ? 'active' : ''}" data-action="matrix-view" data-val="compact">精简 5 列（推荐）</button>
-          <button class="pill-tab ${isFull ? 'active' : ''}" data-action="matrix-view" data-val="full">完整 9 列</button>
+      <div class="result-actions">
+        <div class="pill-tabs" role="group" aria-label="表格视图">
+          <button class="pill-tab ${!isFull ? 'active' : ''}" aria-pressed="${!isFull}" data-action="matrix-view" data-val="compact">精简视图</button>
+          <button class="pill-tab ${isFull ? 'active' : ''}" aria-pressed="${isFull}" data-action="matrix-view" data-val="full">完整视图</button>
         </div>
-        <button class="btn btn-soft" data-action="export-csv" ${state.matrixCheckedIds.size === 0 ? 'disabled' : ''}>导出 Excel 表格 (.csv)</button>
+        <button class="btn btn-soft" data-action="export-csv" ${state.matrixCheckedIds.size === 0 ? 'disabled' : ''}>导出 CSV</button>
       </div>
-    </div>
-
-    <div class="guide-strip">
-      <span><strong>怎么用这一步：</strong>取消勾选不想纳入的文献；点任意蓝色页码按钮（如 <code>A1 · P.1</code>）可随时查看原论文标黄句子，核实绝无编造。</span>
-      <span class="badge badge-green">已纳入下一步：${state.matrixCheckedIds.size} 篇</span>
     </div>
 
     ${
@@ -1612,28 +1603,26 @@ function renderStep2(): string {
         : ''
     }
 
-    <div class="toolbar">
+    <div class="toolbar matrix-filters">
       <div class="toolbar-left">
-        <select id="matrixLangSelect" class="select">
+        <select id="matrixLangSelect" class="select" aria-label="文献语种">
           <option value="ALL" ${state.matrixLang === 'ALL' ? 'selected' : ''}>中英文全部</option>
           <option value="zh" ${state.matrixLang === 'zh' ? 'selected' : ''}>仅中文期刊</option>
           <option value="en" ${state.matrixLang === 'en' ? 'selected' : ''}>仅英文论文</option>
         </select>
-        <select id="matrixMethodSelect" class="select">
+        <select id="matrixMethodSelect" class="select" aria-label="计量方法">
           <option value="ALL" ${state.matrixMethod === 'ALL' ? 'selected' : ''}>全部计量方法</option>
           ${['DID', 'IV', '面板FE', 'OLS', 'RDD', '理论或综述', '其他']
             .map((m) => `<option value="${m}" ${state.matrixMethod === m ? 'selected' : ''}>${m}</option>`)
             .join('')}
         </select>
-        <input id="matrixSearchInput" class="input" style="width:240px;" placeholder="搜变量、样本或结论关键词…" value="${escapeHtml(state.matrixSearch)}" />
+        <input id="matrixSearchInput" class="input" aria-label="搜索文献对比表" placeholder="搜索论文、变量或结论" value="${escapeHtml(state.matrixSearch)}" />
       </div>
-      <div class="toolbar-right" style="font-size:13px;color:var(--text-muted);">
-        点最后一列可标记“已核对 / 存疑”
-      </div>
+      <span class="result-count">显示 ${rows.length} 篇 · 已勾选 ${state.matrixCheckedIds.size} 篇</span>
     </div>
 
-    <div class="table-wrap">
-      <table class="${isFull ? '' : 'compact-matrix'}">
+    <div class="table-wrap result-table" tabindex="0" role="region" aria-label="文献对比表，可横向滚动">
+      <table class="${isFull ? 'full-matrix' : 'compact-matrix'}">
         <thead>
           <tr>
             <th style="width:42px;">纳入</th>
@@ -1657,7 +1646,7 @@ function renderStep2(): string {
               const exp = state.expandedRows.has(r.doc_id);
               return `
                 <tr>
-                  <td><input type="checkbox" data-action="toggle-matrix-check" data-id="${r.doc_id}" ${checked ? 'checked' : ''} /></td>
+                  <td><input type="checkbox" aria-label="纳入 ${escapeHtml(r.doc_id)}" data-action="toggle-matrix-check" data-id="${r.doc_id}" ${checked ? 'checked' : ''} /></td>
                   <td>
                     <div style="font-weight:700;color:var(--primary);display:flex;align-items:center;gap:6px;">
                       ${escapeHtml(r.doc_id)}
@@ -1726,6 +1715,7 @@ function renderStep2(): string {
                 }`;
             })
             .join('')}
+          ${rows.length === 0 ? `<tr><td colspan="${isFull ? 11 : 7}" class="matrix-empty">没有符合条件的文献。请调整筛选条件或搜索词。</td></tr>` : ''}
         </tbody>
       </table>
     </div>
@@ -1750,14 +1740,10 @@ function renderStep3(): string {
   return `
     <div class="stage-intro">
       <div>
-        <h1 class="stage-heading">第 3 步：挑选最感兴趣的研究缺口（共 ${allMatched.length} 个）</h1>
-        <p class="stage-lead">系统对比了所选论文的结论矛盾、样本空白、方法局限与机制黑箱，帮您把“还能做什么研究”直接列出来。</p>
+        <h1 class="stage-heading">研究缺口</h1>
+        <p class="stage-lead">选择 1–3 个值得继续研究的缺口，可添加自己的想法，一起带入开题方案。</p>
       </div>
-      <span class="badge badge-blue">已勾选 ${state.selectedGapIds.size} / 3 个缺口</span>
-    </div>
-
-    <div class="guide-strip">
-      <span><strong>怎么用这一步：</strong>勾选 <strong>1–3 个</strong>你最想深挖的缺口（也可以在底部写一句你的想法），然后点右下角生成具体开题选题。</span>
+      <span class="result-count">已选 ${state.selectedGapIds.size} / 3 个缺口</span>
     </div>
 
     ${
@@ -1777,20 +1763,22 @@ function renderStep3(): string {
         : ''
     }
 
-    <div class="toolbar">
-      <div class="pill-tabs">
-        <button class="pill-tab ${state.gapFilter === 'ALL' ? 'active' : ''}" data-action="gap-filter" data-val="ALL">全部 (${allMatched.length})</button>
+    <div class="toolbar gap-filters">
+      <div class="pill-tabs" role="group" aria-label="按缺口类型筛选">
+        <button class="pill-tab ${state.gapFilter === 'ALL' ? 'active' : ''}" aria-pressed="${state.gapFilter === 'ALL'}" data-action="gap-filter" data-val="ALL">全部 (${allMatched.length})</button>
         ${(Object.keys(GAP_TYPE_NAMES) as GapType[])
           .map((k) => {
             const cnt = allMatched.filter((g) => g.gap_type === k).length;
-            return `<button class="pill-tab ${state.gapFilter === k ? 'active' : ''}" data-action="gap-filter" data-val="${k}">${GAP_TYPE_NAMES[k]} (${cnt})</button>`;
+            return `<button class="pill-tab ${state.gapFilter === k ? 'active' : ''}" aria-pressed="${state.gapFilter === k}" data-action="gap-filter" data-val="${k}">${GAP_TYPE_NAMES[k]} (${cnt})</button>`;
           })
           .join('')}
       </div>
     </div>
 
     ${
-      filtered.length === 0
+      filtered.length === 0 && allMatched.length > 0
+        ? `<div class="results-empty">当前文献没有这一类型的缺口。<button class="btn btn-sm" data-action="gap-filter" data-val="ALL">查看全部缺口</button></div>`
+        : filtered.length === 0
         ? `<div class="banner banner-rose" style="display:block;padding:20px;">
             <strong>当前这几篇自由组合的论文，在免配置演示库里没有直接成对的预置缺口</strong>
             <p style="margin:8px 0 12px;">建议回到第 1 步选一套推荐主题文献包（或回第 2 步多勾选几篇），也可以配置模型 API 对任意组合实时推理。</p>
@@ -1807,7 +1795,7 @@ function renderStep3(): string {
                       <div style="flex:1;">
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                           <span class="badge ${GAP_BADGE_CLS[g.gap_type]}">${GAP_TYPE_NAMES[g.gap_type]}</span>
-                          <span class="badge badge-gray">涉及 ${g.related_doc_ids.length} 篇：${g.related_doc_ids.join('、')}</span>
+                          <span class="result-meta">${g.related_doc_ids.length} 篇文献 · ${g.related_doc_ids.map(escapeHtml).join('、')}</span>
                         </div>
                         <h2 class="gap-title">${escapeHtml(g.title)}</h2>
                       </div>
@@ -1826,7 +1814,7 @@ function renderStep3(): string {
                         : ''
                     }
                     <div style="margin-top:8px;">
-                      <span style="font-size:12.5px;color:var(--text-muted);margin-right:6px;">点此核对双方原文：</span>
+                      <span class="result-meta">原文依据</span>
                       ${(g.quote_ids || [])
                         .map((qid) => {
                           const q = quoteIdx[qid];
@@ -1840,7 +1828,7 @@ function renderStep3(): string {
                         .join('')}
                     </div>
                     <input class="note-input" data-action="gap-note" data-id="${g.gap_id}"
-                      placeholder="可选：记一句你的个人想法（会自动带入第 4 步选题与导出的开题备忘录）…"
+                      aria-label="关于${escapeHtml(g.title)}的个人备注" placeholder="添加研究想法（可选，将随方案导出）"
                       value="${escapeHtml(state.gapNotes[g.gap_id] ?? g.user_note ?? '')}" />
                   </article>`;
               })
@@ -1867,11 +1855,11 @@ function renderStep4(): string {
   return `
     <div class="stage-intro">
       <div>
-        <h1 class="stage-heading">第 4 步：拿走可直接汇报的开题选题（共 ${topics.length} 个方案）</h1>
-        <p class="stage-lead">每个选题都配套了变量定义、计量识别策略、公开数据源与审稿风险应对，方便直接写进开题报告或拿给导师讨论。</p>
+        <h1 class="stage-heading">开题选题方案</h1>
+        <p class="stage-lead">共 ${topics.length} 个方案。比较研究问题、识别策略与数据来源，收藏要和导师讨论的选题。</p>
       </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <button class="btn" data-action="regenerate-topics" ${state.isBusy ? 'disabled' : ''}>↻ 换一批未收藏选题</button>
+      <div class="result-actions">
+        <button class="btn" data-action="regenerate-topics" ${state.isBusy ? 'disabled' : ''}>更换未收藏选题</button>
         <label style="display:flex;align-items:center;gap:5px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
           <input id="exportOnlyStarredToggle" type="checkbox" ${state.exportOnlyStarred ? 'checked' : ''} />
           仅导出收藏的 (${state.starredTopicIds.size})
@@ -1903,9 +1891,9 @@ function renderStep4(): string {
             <article class="topic-card ${starred ? 'starred' : ''}">
               <div class="topic-head">
                 <div style="flex:1;">
-                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-                    <span class="badge badge-blue">方案 ${idx + 1} · 对应 ${t.linked_gap_ids.join(', ')}</span>
-                    <span class="badge ${ratingCls}">落地可行性：${t.feasibility_assessment.rating}</span>
+                  <div class="topic-meta">
+                    <span class="result-meta">方案 ${idx + 1} · 缺口 ${t.linked_gap_ids.map(escapeHtml).join(', ')}</span>
+                    <span class="badge ${ratingCls}">可行性 · ${escapeHtml(t.feasibility_assessment.rating)}</span>
                     ${(t.matched_constraint_tags || [])
                       .map((tag) => `<span class="badge badge-green">✓ 命中偏好：${escapeHtml(tag)}</span>`)
                       .join('')}
@@ -1914,15 +1902,15 @@ function renderStep4(): string {
                   <div class="topic-title-en">${escapeHtml(t.title_en)}</div>
                 </div>
                 <div style="display:flex;gap:6px;flex-shrink:0;">
-                  <button class="btn btn-sm ${starred ? 'btn-soft' : ''}" data-action="toggle-star" data-id="${t.topic_id}">
-                    ${starred ? '★ 已收藏' : '☆ 收藏'}
+                  <button class="btn btn-sm ${starred ? 'btn-soft' : ''}" aria-pressed="${starred}" data-action="toggle-star" data-id="${t.topic_id}">
+                    ${starred ? '已收藏' : '收藏'}
                   </button>
                   <button class="btn btn-sm" data-action="copy-topic" data-id="${t.topic_id}">复制文本</button>
                 </div>
               </div>
 
               <div class="topic-rq">
-                <strong>核心研究问题：</strong>${escapeHtml(t.research_question)}
+                <strong>研究问题</strong>${escapeHtml(t.research_question)}
               </div>
 
               <div class="topic-columns">
@@ -1935,7 +1923,7 @@ function renderStep4(): string {
                   <div class="kv-row"><strong>异质性分析：</strong>${escapeHtml(t.empirical_design.heterogeneity)}</div>
                 </div>
                 <div>
-                  <h3 class="topic-col-title">数据来源与导师/审稿风险应对</h3>
+                  <h3 class="topic-col-title">数据来源与研究风险</h3>
                   <div class="kv-row">
                     <strong>推荐公开数据：</strong>
                     <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:5px;">
@@ -1950,7 +1938,7 @@ function renderStep4(): string {
               </div>
 
               <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
-                <span style="font-size:12.5px;color:var(--text-muted);margin-right:6px;">文献依据（点击抽查原论文）：</span>
+                <span class="result-meta">原文依据</span>
                 ${(t.quote_ids || [])
                   .map((qid) => {
                     const q = quoteIdx[qid];
@@ -2013,18 +2001,18 @@ function renderEvidenceDrawerContent(): string {
 function renderBottomBar(): string {
   if (state.step === 1) {
     const n = totalSelectedCount();
-    let hint = '点击上方任意主题包的「选这个并开始」，或勾选至少 2 篇文献即可进入下一步。';
+    let hint = '选择文献后即可生成对比表。';
     let warn = false;
     if (n === 1) {
       hint = '已选 1 篇：可先生成单篇对比表；但要找出跨论文研究缺口，至少需要 2 篇。';
       warn = true;
     } else if (n >= 2) {
-      hint = `已选好 ${n} 篇文献，点击右侧按钮开始整理对比表。`;
+      hint = `已选 ${n} 篇文献`;
     }
     return `
       <div class="gate-hint ${warn ? 'warn' : ''}">${hint}</div>
       <button class="btn btn-primary" data-action="go-step2" ${n === 0 || state.isBusy ? 'disabled' : ''}>
-        下一步：生成文献对比表（${n} 篇）→
+        生成文献对比表 →
       </button>
     `;
   }
@@ -2078,22 +2066,22 @@ function render(): void {
   const steps = [
     {
       num: 1 as const,
-      title: '1. 挑文献',
+      title: '选择文献',
       desc: activeDocs.length > 0 ? `已选 ${activeDocs.length} 篇文献` : '选主题包或上传 PDF',
     },
     {
       num: 2 as const,
-      title: '2. 看对比表',
+      title: '文献对比',
       desc: state.maxCompletedStep >= 2 ? `已纳入 ${state.matrixCheckedIds.size} 篇对比` : '变量、方法与核心结论',
     },
     {
       num: 3 as const,
-      title: '3. 找研究缺口',
+      title: '研究缺口',
       desc: state.maxCompletedStep >= 3 ? `已勾选 ${state.selectedGapIds.size} 个缺口` : '挑 1–3 个创新切口',
     },
     {
       num: 4 as const,
-      title: '4. 拿选题方案',
+      title: '选题方案',
       desc:
         state.maxCompletedStep >= 4
           ? `${state.displayedTopicIds.length} 个方案 · 收藏 ${state.starredTopicIds.size}`
@@ -2101,6 +2089,7 @@ function render(): void {
     },
   ];
 
+  const previousStep = root.querySelector('main')?.dataset.step;
   const mainHtml =
     state.step === 1
       ? renderStep1()
@@ -2116,27 +2105,22 @@ function render(): void {
   const moreCount = Math.max(0, activeDocs.length - previewIds.length);
 
   root.innerHTML = `
-    <div class="narrow-banner ${state.narrowDismissed ? '' : 'active'}">
-      <span>当前窗口较窄，建议在宽屏电脑（≥1280px）下查看文献对比表体验更佳。</span>
-      <button class="btn btn-sm" data-action="dismiss-narrow">知道了</button>
-    </div>
-
-    <div class="app-shell">
+    <div class="app-shell ${state.workspaceToolsOpen ? 'tools-open' : ''}">
       <aside class="sidebar" aria-label="研究工作台导航">
         <div class="sidebar-top">
           <div class="brand">
-            <div class="brand-mark">GF</div>
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
             <div>
               <div class="brand-row">
                 <span class="brand-title">GapFunnel</span>
-                <span class="mvp-pill">v1.3</span>
               </div>
-              <span class="brand-sub">经管论文缺口与选题助手</span>
+              <span class="brand-sub">经管文献研究台 <span class="mvp-pill">v1.3</span></span>
             </div>
+            <button class="mobile-tools" data-action="toggle-tools" aria-expanded="${state.workspaceToolsOpen}">${state.workspaceToolsOpen ? '收起工具' : '工作区工具'}</button>
           </div>
 
           <nav aria-label="四步研究流程">
-            <div class="side-label">四步研究漏斗</div>
+            <div class="side-label">研究流程</div>
             <div class="side-steps">
               ${steps
                 .map((s) => {
@@ -2146,7 +2130,7 @@ function render(): void {
                   const isStale = s.num >= 2 ? state.stale[s.num as 2 | 3 | 4] : false;
                   return `
                     <button class="step-item ${isActive ? 'active' : ''} ${isDone ? 'done' : ''} ${canClick ? 'clickable' : ''}"
-                      data-action="jump-step" data-val="${s.num}" ${canClick ? '' : 'disabled'}>
+                      aria-current="${isActive ? 'step' : 'false'}" data-action="jump-step" data-val="${s.num}" ${canClick ? '' : 'disabled'}>
                       <span class="step-num">${isDone ? '✓' : s.num}</span>
                       <div>
                         <div class="step-title">${s.title} ${isStale ? '<span class="stale-dot">需刷新</span>' : ''}</div>
@@ -2159,10 +2143,10 @@ function render(): void {
           </nav>
 
           <div class="side-section">
-            <div class="side-label">当前已选文献（${activeDocs.length} 篇）</div>
+            <div class="side-label">已选文献 <span class="side-count">${activeDocs.length}</span></div>
             ${
               activeDocs.length === 0
-                ? `<div style="padding:0 6px;font-size:12.5px;color:var(--text-muted);">尚未选定文献，请在右侧点选推荐文献包或自选论文。</div>`
+                ? `<p class="side-empty">选中的文献会显示在这里。</p>`
                 : `<div class="side-corpus-chips">
                     ${previewIds.map((id) => `<span class="doc-mini">${escapeHtml(id)}</span>`).join('')}
                     ${moreCount > 0 ? `<span class="doc-mini">+${moreCount}</span>` : ''}
@@ -2170,8 +2154,8 @@ function render(): void {
             }
           </div>
 
-          <div class="side-section">
-            <div class="side-label">成果一键导出</div>
+          <div class="side-section" ${csvDisabled && mdDisabled ? 'hidden' : ''}>
+            <div class="side-label">导出研究成果</div>
             <div class="side-export-list">
               <button class="btn btn-sm btn-block" data-action="export-csv" ${csvDisabled ? 'disabled' : ''}>
                 导出 Excel 对比表 (.csv)
@@ -2190,21 +2174,24 @@ function render(): void {
             <button class="mode-btn ${state.mode === 'byok' ? 'active' : ''}" data-action="switch-mode" data-val="byok" ${state.isBusy ? 'disabled' : ''}>自备 API</button>
           </div>
           <div class="side-bottom-row">
-            <button class="btn btn-sm" style="flex:1;" data-action="open-settings">⚙ 模型设置${state.byok.apiKey ? ' · 已配' : ''}</button>
-            <button class="btn btn-sm btn-ghost" data-action="confirm-reset" ${state.isBusy ? 'disabled' : ''}>重置</button>
+            <button class="btn btn-sm btn-ghost" data-action="confirm-reset" ${state.isBusy ? 'disabled' : ''}>重置工作区</button>
           </div>
         </div>
       </aside>
 
       <div class="workspace-main">
-        <main class="container">${mainHtml}</main>
-        <div class="bottom-bar"><div class="bottom-bar-inner">${renderBottomBar()}</div></div>
+        <header class="workspace-bar">
+          <div class="workspace-path">研究工作台<span aria-hidden="true">/</span><strong>${steps[state.step - 1].title}</strong></div>
+          <button class="settings-link" data-action="open-settings">模型设置${state.byok.apiKey ? ' · 已配置' : ''}</button>
+        </header>
+        <main class="container" data-step="${state.step}">${mainHtml}</main>
+        ${state.step === 1 && state.step1Tab === 'packs' && totalSelectedCount() === 0 ? '' : `<div class="bottom-bar"><div class="bottom-bar-inner">${renderBottomBar()}</div></div>`}
       </div>
     </div>
 
     <div class="drawer-backdrop ${state.drawerMode !== 'none' ? 'open' : ''}" data-action="close-drawers"></div>
 
-    <aside class="drawer ${state.drawerMode === 'evidence' ? 'open' : ''}" aria-label="原文核对抽屉">
+    <aside class="drawer ${state.drawerMode === 'evidence' ? 'open' : ''}" ${state.drawerMode === 'evidence' ? '' : 'inert'} aria-label="原文核对抽屉">
       <div class="drawer-head">
         <div>
           <div style="font-weight:700;font-size:15.5px;">原文核对</div>
@@ -2219,7 +2206,7 @@ function render(): void {
       </div>
     </aside>
 
-    <aside class="drawer ${state.drawerMode === 'settings' ? 'open' : ''}" aria-label="模型设置">
+    <aside class="drawer ${state.drawerMode === 'settings' ? 'open' : ''}" ${state.drawerMode === 'settings' ? '' : 'inert'} aria-label="模型设置">
       <div class="drawer-head">
         <div>
           <div style="font-weight:700;font-size:15.5px;">模型 API 设置</div>
@@ -2293,6 +2280,7 @@ function render(): void {
   `;
 
   bindDynamicInputs();
+  if (previousStep && Number(previousStep) !== state.step) window.scrollTo(0, 0);
 }
 
 function bindDynamicInputs(): void {
@@ -2389,9 +2377,10 @@ document.addEventListener('click', (e) => {
   const val = target.dataset.val || '';
 
   switch (action) {
-    case 'dismiss-narrow':
-      state.narrowDismissed = true;
+    case 'toggle-tools':
+      state.workspaceToolsOpen = !state.workspaceToolsOpen;
       render();
+      document.querySelector<HTMLButtonElement>('.mobile-tools')?.focus();
       break;
     case 'switch-mode':
       switchMode(val as RunMode);
